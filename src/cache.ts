@@ -67,10 +67,7 @@ export async function restoreCache(cacheHash: string) {
 }
 
 function resolveDefaultCacheKey(): Promise<string> {
-  return hashFiles(
-    "**/deno.lock",
-    process.env.GITHUB_WORKSPACE,
-  );
+  return hashFiles("**/deno.lock", process.env.GITHUB_WORKSPACE);
 }
 
 async function resolveDenoDir(): Promise<string> {
@@ -94,6 +91,6 @@ async function resolveDenoDir(): Promise<string> {
 async function exec(command: string) {
   const { exec } = await import("node:child_process");
   return await new Promise<string>((res, rej) => {
-    exec(command, (err, stdout) => err ? rej(err) : res(stdout));
+    exec(command, (err, stdout) => (err ? rej(err) : res(stdout)));
   });
 }

@@ -1,27 +1,19 @@
 import { build } from "tsdown";
 import { join } from "node:path";
-
-// Ensure `deno install` has run before building
-await new Deno.Command(Deno.execPath(), {
-  args: ["install"],
-  cwd: join(import.meta.dirname!, ".."),
-  stdout: "inherit",
-  stderr: "inherit",
-}).output();
+import { rmSync } from "node:fs";
 
 try {
-  Deno.removeSync(join(import.meta.dirname!, "../dist"), { recursive: true });
-} catch {
-  // ignore
-}
+  rmSync(join(import.meta.dirname!, "../dist"), { recursive: true, force: true });
+} catch {}
 
 await build({
   entry: {
     main: "src/main.ts",
     post: "src/post.ts",
   },
-  target: "node20.19",
+  target: "node24",
   platform: "node",
   format: "esm",
   fixedExtension: true,
+  noExternal: [/.*/],
 });

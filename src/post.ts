@@ -6,7 +6,7 @@ async function main() {
   try {
     await saveCache();
   } catch (err) {
-    core.setFailed((err instanceof Error) ? err : String(err));
+    core.setFailed(err instanceof Error ? err : String(err));
     process.exit();
   }
 }

@@ -7,7 +7,7 @@ import {
   resolveVersion,
 } from "./version.ts";
 import { install } from "./install.ts";
-import { validateSubscription } from './subscription';
+import { validateSubscription } from "./subscription";
 
 declare global {
   interface ImportMeta {
@@ -22,8 +22,9 @@ function exit(message: string): never {
 }
 
 function isCachingEnabled() {
-  return core.getInput("cache") === "true" ||
-    core.getInput("cache-hash").length > 0;
+  return (
+    core.getInput("cache") === "true" || core.getInput("cache-hash").length > 0
+  );
 }
 
 async function main() {
@@ -50,13 +51,11 @@ async function main() {
     await install(version);
 
     core.info(
-      `::add-matcher::${
-        path.join(
-          import.meta.dirname ?? ".",
-          "..",
-          "deno-problem-matchers.json",
-        )
-      }`,
+      `::add-matcher::${path.join(
+        import.meta.dirname ?? ".",
+        "..",
+        "deno-problem-matchers.json",
+      )}`,
     );
 
     core.setOutput("deno-version", version.version);
@@ -69,7 +68,7 @@ async function main() {
       await restoreCache(core.getInput("cache-hash"));
     }
   } catch (err) {
-    core.setFailed((err instanceof Error) ? err : String(err));
+    core.setFailed(err instanceof Error ? err : String(err));
     process.exit();
   }
 }

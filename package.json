@@ -7,6 +7,12 @@
   "publisher": "step-security",
   "license": "MIT",
   "type": "module",
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "lint": "eslint src/",
+    "fmt": "prettier --write src/",
+    "fmt:check": "prettier --check src/"
+  },
   "devDependencies": {
     "@actions/cache": "4.0.3",
     "@actions/glob": "^0.5.0",
@@ -15,7 +21,11 @@
     "undici": "^7.8.0",
     "@types/node": "^24",
     "@types/semver": "^7.7.0",
-    "tsdown": "0.10.1"
+    "tsdown": "0.10.1",
+    "tsx": "^4.0.0",
+    "eslint": "^9.0.0",
+    "typescript-eslint": "^8.0.0",
+    "prettier": "^3.0.0"
   },
   "homepage": "https://github.com/step-security/setup-deno#readme",
   "repository": {

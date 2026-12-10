@@ -29,8 +29,7 @@ export async function install(version: Version) {
       break;
     case "stable":
     case "lts":
-      url =
-        `https://github.com/denoland/deno/releases/download/v${version.version}/${zip}`;
+      url = `https://github.com/denoland/deno/releases/download/v${version.version}/${zip}`;
       break;
   }
 
@@ -60,8 +59,8 @@ export async function install(version: Version) {
   );
   core.info(`Cached Deno to ${newCachedPath}.`);
   core.addPath(newCachedPath);
-  const denoInstallRoot = process.env.DENO_INSTALL_ROOT ||
-    path.join(os.homedir(), ".deno", "bin");
+  const denoInstallRoot =
+    process.env.DENO_INSTALL_ROOT || path.join(os.homedir(), ".deno", "bin");
   core.addPath(denoInstallRoot);
 }
 

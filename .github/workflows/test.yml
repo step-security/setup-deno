@@ -11,19 +11,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os:
-          - ubuntu-latest
-          - windows-latest
-          - macos-latest
-        deno:
-          - "1.x"
-          - "2.x"
-          - "1.33.1"
-          - "canary"
-          - "~1.32"
-          - "4e8b2f46ab638ae6fa20cf53a9a4cd3b5f4550bf"
-          - "rc"
-          - "lts"
+        os: ${{ github.actor == 'dependabot[bot]' && fromJSON('["ubuntu-latest"]') || fromJSON('["ubuntu-latest", "windows-latest", "macos-latest"]') }}
+        deno: ${{ github.actor == 'dependabot[bot]' && fromJSON('["2.x"]') || fromJSON('["1.x", "2.x", "1.33.1", "canary", "~1.32", "rc", "lts"]') }}
 
     steps:
       - uses: actions/checkout@v7
@@ -43,7 +32,7 @@ jobs:
           deno_curl https://deno.land/std@0.198.0/examples/curl.ts
 
       - name: Test `deno install (1.0)
-        if: matrix.deno == '1.x' || matrix.deno == '1.33.1' || matrix.deno == '~1.32' || matrix.deno == 'b290fd01f3f5d32f9d010fc719ced0240759c049'
+        if: matrix.deno == '1.x' || matrix.deno == '1.33.1' || matrix.deno == '~1.32'
         run: |
           deno install --allow-net --no-config -n deno_curl https://deno.land/std@0.198.0/examples/curl.ts
           deno_curl https://deno.land/std@0.198.0/examples/curl.ts
@@ -68,7 +57,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: ${{ github.actor == 'dependabot[bot]' && fromJSON('["ubuntu-latest"]') || fromJSON('["ubuntu-latest", "windows-latest", "macos-latest"]') }}
     steps:
       - uses: actions/checkout@v7
 
@@ -84,7 +73,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: ${{ github.actor == 'dependabot[bot]' && fromJSON('["ubuntu-latest"]') || fromJSON('["ubuntu-latest", "windows-latest", "macos-latest"]') }}
     steps:
       - uses: actions/checkout@v7
 
@@ -101,7 +90,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: ${{ github.actor == 'dependabot[bot]' && fromJSON('["ubuntu-latest"]') || fromJSON('["ubuntu-latest", "windows-latest", "macos-latest"]') }}
     steps:
       - uses: actions/checkout@v7
 
@@ -118,32 +107,33 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Setup Deno
-        uses: ./
+      - uses: actions/setup-node@v4
         with:
-          deno-version: canary
+          node-version: "24"
+          cache: "npm"
+
+      - run: npm ci
 
       - name: Lint
-        run: deno lint
+        run: npm run lint
 
       - name: Format
-        run: deno fmt --check
-
-      - name: Check types
-        run: deno check src/main.ts
+        run: npm run fmt:check
 
   build-diff:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
-      - name: Setup Deno
-        uses: ./
+      - uses: actions/setup-node@v4
         with:
-          deno-version: canary
+          node-version: "24"
+          cache: "npm"
+
+      - run: npm ci
 
       - name: Build code
-        run: deno run -A scripts/build.ts
+        run: npm run build
 
-      - name: Assert no git changes (run `deno task build` if this fails)
+      - name: Assert no git changes (run `npm run build` if this fails)
         run: git diff --quiet

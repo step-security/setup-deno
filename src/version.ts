@@ -78,9 +78,10 @@ export function getDenoVersionFromFile(
   return denoVersionInToolVersions?.groups?.version || contents.trim();
 }
 
-export function resolveVersion(
-  { range, kind }: VersionRange,
-): Promise<Version | null> {
+export function resolveVersion({
+  range,
+  kind,
+}: VersionRange): Promise<Version | null> {
   if (kind === "canary") {
     return resolveCanary(range);
   } else if (kind === "rc") {
