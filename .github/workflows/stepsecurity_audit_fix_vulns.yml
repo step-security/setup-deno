@@ -18,7 +18,7 @@ on:
       script:
         description: "Command to build/bundle the action"
         required: false
-        default: "deno run -A scripts/build.ts"
+        default: "npm run build"
   schedule:
     - cron: "0 0 * * 1"
 
@@ -29,7 +29,7 @@ jobs:
       force: ${{ inputs.force || false }}
       base_branch: ${{ inputs.base_branch || 'main' }}
       node_version: ${{ inputs.node_version || '24' }}
-      script: ${{ inputs.script || 'deno run -A scripts/build.ts' }}
+      script: ${{ inputs.script || 'npm run build' }}
 
 permissions:
   contents: write

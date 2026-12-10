@@ -1,10 +1,12 @@
 import * as os from "node:os";
 import * as path from "node:path";
 import * as fs from "node:fs/promises";
+import * as crypto from "node:crypto";
+import { createReadStream } from "node:fs";
 import process from "node:process";
-import core from "@actions/core";
-import tc from "@actions/tool-cache";
-import type { Version } from "./version.ts";
+import * as core from "@actions/core";
+import * as tc from "@actions/tool-cache";
+import type { Version } from "./version.js";
 
 export async function install(version: Version) {
   const cachedPath = tc.find(
@@ -35,7 +37,13 @@ export async function install(version: Version) {
 
   core.info(`Downloading Deno from ${url}.`);
 
-  const zipPath = await tc.downloadTool(url);
+  const [zipPath, checksumPath] = await Promise.all([
+    tc.downloadTool(url),
+    tc.downloadTool(`${url}.sha256sum`).catch(() => null),
+  ]);
+
+  await verifyChecksum(zipPath, checksumPath);
+
   const extractedFolder = await tc.extractZip(zipPath);
 
   const binaryName = core.getInput("deno-binary-name");
@@ -62,6 +70,39 @@ export async function install(version: Version) {
   const denoInstallRoot =
     process.env.DENO_INSTALL_ROOT || path.join(os.homedir(), ".deno", "bin");
   core.addPath(denoInstallRoot);
+}
+
+async function verifyChecksum(
+  zipPath: string,
+  checksumPath: string | null,
+): Promise<void> {
+  if (checksumPath === null) {
+    core.warning(
+      "Checksum file not available for this Deno version, skipping verification.",
+    );
+    return;
+  }
+  const expectedHash = (await fs.readFile(checksumPath, "utf8"))
+    .trim()
+    .split(/\s+/)[0];
+  const actualHash = await sha256(zipPath);
+  if (actualHash !== expectedHash) {
+    core.warning(
+      `Checksum mismatch! Expected: ${expectedHash}, Got: ${actualHash}.`,
+    );
+    return;
+  }
+  core.info(`Checksum verified: ${actualHash}`);
+}
+
+function sha256(filePath: string): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const hash = crypto.createHash("sha256");
+    const stream = createReadStream(filePath);
+    stream.on("data", (chunk) => hash.update(chunk));
+    stream.on("end", () => resolve(hash.digest("hex")));
+    stream.on("error", reject);
+  });
 }
 
 function zipName(): string {

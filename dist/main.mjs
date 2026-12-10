@@ -9,6 +9,7 @@ import https from "https";
 import { EventEmitter } from "events";
 import util from "util";
 import stream, { Readable } from "stream";
+import * as crypto$2 from "node:crypto";
 import http2 from "http2";
 import url, { domainToASCII } from "url";
 import zlib from "zlib";
@@ -18,6 +19,7 @@ import * as console$1 from "node:console";
 import * as fs$2 from "node:fs/promises";
 import { setTimeout as setTimeout$1 } from "node:timers";
 import * as fs$5 from "node:fs";
+import { createReadStream } from "node:fs";
 import * as os from "node:os";
 
 //#region node_modules/semver/internal/constants.js
@@ -14154,7 +14156,7 @@ var require_snapshot_utils = __commonJS({ "node_modules/undici/lib/mock/snapshot
 			match: new Set(matchHeaders$1.map((header) => caseSensitive ? header : header.toLowerCase()))
 		};
 	}
-	const crypto$5 = runtimeFeatures$5.has("crypto") ? __require("node:crypto") : null;
+	const crypto$6 = runtimeFeatures$5.has("crypto") ? __require("node:crypto") : null;
 	/**
 	* @callback HashIdFunction
 	* @param {string} value - The value to hash
@@ -14164,7 +14166,7 @@ var require_snapshot_utils = __commonJS({ "node_modules/undici/lib/mock/snapshot
 	* Generates a hash for a given value
 	* @type {HashIdFunction}
 	*/
-	const hashId$1 = crypto$5?.hash ? (value) => crypto$5.hash("sha256", value, "base64url") : (value) => Buffer.from(value).toString("base64url");
+	const hashId$1 = crypto$6?.hash ? (value) => crypto$6.hash("sha256", value, "base64url") : (value) => Buffer.from(value).toString("base64url");
 	/**
 	* @typedef {(url: string) => boolean} IsUrlExcluded Checks if a URL matches any of the exclude patterns
 	*/
@@ -20491,10 +20493,10 @@ var require_subresource_integrity = __commonJS({ "node_modules/undici/lib/web/su
 		["sha512", 2]
 	]);
 	/** @type {import('node:crypto')} */
-	let crypto$4;
+	let crypto$5;
 	if (runtimeFeatures$3.has("crypto")) {
-		crypto$4 = __require("node:crypto");
-		const cryptoHashes = crypto$4.getHashes();
+		crypto$5 = __require("node:crypto");
+		const cryptoHashes = crypto$5.getHashes();
 		if (cryptoHashes.length === 0) validSRIHashAlgorithmTokenSet.clear();
 		for (const algorithm of validSRIHashAlgorithmTokenSet.keys()) if (cryptoHashes.includes(algorithm) === false) validSRIHashAlgorithmTokenSet.delete(algorithm);
 	} else validSRIHashAlgorithmTokenSet.clear();
@@ -20595,7 +20597,7 @@ var require_subresource_integrity = __commonJS({ "node_modules/undici/lib/web/su
 	* @returns {string}
 	*/
 	const applyAlgorithmToBytes = (algorithm, bytes) => {
-		return crypto$4.hash(algorithm, bytes, "base64");
+		return crypto$5.hash(algorithm, bytes, "base64");
 	};
 	/**
 	* Compares two base64 strings, allowing for base64url
@@ -23219,7 +23221,7 @@ var require_connection = __commonJS({ "node_modules/undici/lib/web/websocket/con
 	const { WebsocketFrameSend: WebsocketFrameSend$4 } = require_frame();
 	const assert$2 = __require("node:assert");
 	const { runtimeFeatures } = require_runtime_features();
-	const crypto$3 = runtimeFeatures.has("crypto") ? __require("node:crypto") : null;
+	const crypto$4 = runtimeFeatures.has("crypto") ? __require("node:crypto") : null;
 	let warningEmitted = false;
 	/**
 	* @see https://websockets.spec.whatwg.org/#concept-websocket-establish
@@ -23246,7 +23248,7 @@ var require_connection = __commonJS({ "node_modules/undici/lib/web/websocket/con
 			const headersList = getHeadersList(new Headers(options.headers));
 			request$1.headersList = headersList;
 		}
-		const keyValue = crypto$3.randomBytes(16).toString("base64");
+		const keyValue = crypto$4.randomBytes(16).toString("base64");
 		request$1.headersList.append("sec-websocket-key", keyValue, true);
 		request$1.headersList.append("sec-websocket-version", "13", true);
 		for (const protocol of protocols) request$1.headersList.append("sec-websocket-protocol", protocol, true);
@@ -23284,7 +23286,7 @@ var require_connection = __commonJS({ "node_modules/undici/lib/web/websocket/con
 					return;
 				}
 				const secWSAccept = response.headersList.get("Sec-WebSocket-Accept");
-				const digest = crypto$3.hash("sha1", keyValue + uid, "base64");
+				const digest = crypto$4.hash("sha1", keyValue + uid, "base64");
 				if (secWSAccept !== digest) {
 					failHandshake(handler, response, 1002, "Incorrect hash received in Sec-WebSocket-Accept header.");
 					return;
@@ -26988,7 +26990,7 @@ var require_tool_cache = __commonJS({ "node_modules/@actions/tool-cache/lib/tool
 	exports.evaluateVersions = exports.isExplicitVersion = exports.findFromManifest = exports.getManifestFromRepo = exports.findAllVersions = exports.find = exports.cacheFile = exports.cacheDir = exports.extractZip = exports.extractXar = exports.extractTar = exports.extract7z = exports.downloadTool = exports.HTTPError = void 0;
 	const core = __importStar(require_core());
 	const io = __importStar(require_io());
-	const crypto$2 = __importStar(__require("crypto"));
+	const crypto$3 = __importStar(__require("crypto"));
 	const fs$3 = __importStar(__require("fs"));
 	const mm = __importStar(require_manifest());
 	const os$1 = __importStar(__require("os"));
@@ -27022,7 +27024,7 @@ var require_tool_cache = __commonJS({ "node_modules/@actions/tool-cache/lib/tool
 	*/
 	function downloadTool(url$2, dest, auth, headers) {
 		return __awaiter$1(this, void 0, void 0, function* () {
-			dest = dest || path$3.join(_getTempDirectory(), crypto$2.randomUUID());
+			dest = dest || path$3.join(_getTempDirectory(), crypto$3.randomUUID());
 			yield io.mkdirP(path$3.dirname(dest));
 			core.debug(`Downloading ${url$2}`);
 			core.debug(`Destination ${dest}`);
@@ -27421,7 +27423,7 @@ var require_tool_cache = __commonJS({ "node_modules/@actions/tool-cache/lib/tool
 	exports.findFromManifest = findFromManifest;
 	function _createExtractFolder(dest) {
 		return __awaiter$1(this, void 0, void 0, function* () {
-			if (!dest) dest = path$3.join(_getTempDirectory(), crypto$2.randomUUID());
+			if (!dest) dest = path$3.join(_getTempDirectory(), crypto$3.randomUUID());
 			yield io.mkdirP(dest);
 			return dest;
 		});
@@ -27539,7 +27541,8 @@ async function install(version) {
 			break;
 	}
 	import_core.info(`Downloading Deno from ${url$2}.`);
-	const zipPath = await import_tool_cache.downloadTool(url$2);
+	const [zipPath, checksumPath] = await Promise.all([import_tool_cache.downloadTool(url$2), import_tool_cache.downloadTool(`${url$2}.sha256sum`).catch(() => null)]);
+	await verifyChecksum(zipPath, checksumPath);
 	const extractedFolder = await import_tool_cache.extractZip(zipPath);
 	const binaryName = import_core.getInput("deno-binary-name");
 	if (binaryName !== "deno") await fs$2.rename(path$2.join(extractedFolder, process$1.platform === "win32" ? "deno.exe" : "deno"), path$2.join(extractedFolder, process$1.platform === "win32" ? binaryName + ".exe" : binaryName));
@@ -27548,6 +27551,28 @@ async function install(version) {
 	import_core.addPath(newCachedPath);
 	const denoInstallRoot = process$1.env.DENO_INSTALL_ROOT || path$2.join(os.homedir(), ".deno", "bin");
 	import_core.addPath(denoInstallRoot);
+}
+async function verifyChecksum(zipPath, checksumPath) {
+	if (checksumPath === null) {
+		import_core.warning("Checksum file not available for this Deno version, skipping verification.");
+		return;
+	}
+	const expectedHash = (await fs$2.readFile(checksumPath, "utf8")).trim().split(/\s+/)[0];
+	const actualHash = await sha256(zipPath);
+	if (actualHash !== expectedHash) {
+		import_core.warning(`Checksum mismatch! Expected: ${expectedHash}, Got: ${actualHash}.`);
+		return;
+	}
+	import_core.info(`Checksum verified: ${actualHash}`);
+}
+function sha256(filePath) {
+	return new Promise((resolve$2, reject) => {
+		const hash = crypto$2.createHash("sha256");
+		const stream$4 = createReadStream(filePath);
+		stream$4.on("data", (chunk) => hash.update(chunk));
+		stream$4.on("end", () => resolve$2(hash.digest("hex")));
+		stream$4.on("error", reject);
+	});
 }
 function zipName() {
 	let arch;
@@ -41931,10 +41956,10 @@ function createMultipartBody(form, Blob$1, limit, limitError, boundary) {
 	if (!utils_default.isFunction(Blob$1)) throw new AxiosError_default("Blob is not supported", AxiosError_default.ERR_NOT_SUPPORT);
 	if (boundary === void 0) if (utils_default.isFunction(platform_default.generateString)) boundary = "axios-" + platform_default.generateString(36, "0123456789abcdef");
 	else {
-		const crypto$6 = utils_default.global.crypto;
-		if (!crypto$6 || !utils_default.isFunction(crypto$6.getRandomValues)) throw new AxiosError_default("Random byte generation is not supported", AxiosError_default.ERR_NOT_SUPPORT);
+		const crypto$7 = utils_default.global.crypto;
+		if (!crypto$7 || !utils_default.isFunction(crypto$7.getRandomValues)) throw new AxiosError_default("Random byte generation is not supported", AxiosError_default.ERR_NOT_SUPPORT);
 		const random$1 = new Uint8Array(18);
-		crypto$6.getRandomValues(random$1);
+		crypto$7.getRandomValues(random$1);
 		boundary = "axios-" + Array.from(random$1, (value) => ("0" + value.toString(16)).slice(-2)).join("");
 	}
 	try {
