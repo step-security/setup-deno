@@ -1,27 +1,16 @@
-import { __commonJS, __esm, __export, __toESM } from "./chunk-DHrxjQsR.mjs";
-import { import_tslib } from "./tslib-DL9u4tx0.mjs";
-import { Duplex, Readable } from "node:stream";
-
-//#region node_modules/tslib/modules/index.js
-var __extends, __assign, __rest, __decorate, __param, __esDecorate, __runInitializers, __propKey, __setFunctionName, __metadata, __awaiter, __generator, __exportStar, __createBinding, __values, __read, __spread, __spreadArrays, __spreadArray, __await, __asyncGenerator, __asyncDelegator, __asyncValues, __makeTemplateObject, __importStar, __importDefault, __classPrivateFieldGet, __classPrivateFieldSet, __classPrivateFieldIn, __addDisposableResource, __disposeResources, __rewriteRelativeImportExtension;
-var init_modules = __esm({ "node_modules/tslib/modules/index.js"() {
-	({__extends, __assign, __rest, __decorate, __param, __esDecorate, __runInitializers, __propKey, __setFunctionName, __metadata, __awaiter, __generator, __exportStar, __createBinding, __values, __read, __spread, __spreadArrays, __spreadArray, __await, __asyncGenerator, __asyncDelegator, __asyncValues, __makeTemplateObject, __importStar, __importDefault, __classPrivateFieldGet, __classPrivateFieldSet, __classPrivateFieldIn, __addDisposableResource, __disposeResources, __rewriteRelativeImportExtension} = import_tslib.default);
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/util/utf8.mjs
+import { c as __esmMin, f as __toESM, s as __commonJSMin } from "./src-168cefc0.mjs";
+import { a as __asyncValues, c as init_tslib_es6, i as __asyncGenerator, o as __await, r as __asyncDelegator, s as __awaiter } from "./cache-011d8147.mjs";
+// node_modules/apache-arrow/util/utf8.mjs
 var decoder, decodeUtf8, encoder, encodeUtf8;
-var init_utf8$2 = __esm({ "node_modules/apache-arrow/util/utf8.mjs"() {
+var init_utf8$1 = __esmMin((() => {
 	decoder = new TextDecoder("utf-8");
 	decodeUtf8 = decoder.decode.bind(decoder);
 	encoder = new TextEncoder();
 	encodeUtf8 = (value) => encoder.encode(value);
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/util/compat.mjs
-var isNumber, isBoolean, isFunction, isObject, isPromise, isIterable, isAsyncIterable, isArrowJSON, isIteratorResult, isFileHandle, isFetchResponse, isReadableInterop, isWritableDOMStream, isReadableDOMStream, isWritableNodeStream, isReadableNodeStream, isFlatbuffersByteBuffer;
-var init_compat = __esm({ "node_modules/apache-arrow/util/compat.mjs"() {
+}));
+// node_modules/apache-arrow/util/compat.mjs
+var isNumber, isBoolean, isFunction, isObject, isPromise, isIterable, isAsyncIterable, isArrowJSON, isIteratorResult, isFileHandle, isFetchResponse, isReadableInterop, isReadableDOMStream, isReadableNodeStream, isFlatbuffersByteBuffer;
+var init_compat = __esmMin((() => {
 	isNumber = (x) => typeof x === "number";
 	isBoolean = (x) => typeof x === "boolean";
 	isFunction = (x) => typeof x === "function";
@@ -48,14 +37,8 @@ var init_compat = __esm({ "node_modules/apache-arrow/util/compat.mjs"() {
 		return isObject(x) && isReadableDOMStream(x["body"]);
 	};
 	isReadableInterop = (x) => "_getDOMStream" in x && "_getNodeStream" in x;
-	isWritableDOMStream = (x) => {
-		return isObject(x) && isFunction(x["abort"]) && isFunction(x["getWriter"]) && !isReadableInterop(x);
-	};
 	isReadableDOMStream = (x) => {
 		return isObject(x) && isFunction(x["cancel"]) && isFunction(x["getReader"]) && !isReadableInterop(x);
-	};
-	isWritableNodeStream = (x) => {
-		return isObject(x) && isFunction(x["end"]) && isFunction(x["write"]) && isBoolean(x["writable"]) && !isReadableInterop(x);
 	};
 	isReadableNodeStream = (x) => {
 		return isObject(x) && isFunction(x["read"]) && isFunction(x["pipe"]) && isBoolean(x["readable"]) && !isReadableInterop(x);
@@ -63,49 +46,8 @@ var init_compat = __esm({ "node_modules/apache-arrow/util/compat.mjs"() {
 	isFlatbuffersByteBuffer = (x) => {
 		return isObject(x) && isFunction(x["clear"]) && isFunction(x["bytes"]) && isFunction(x["position"]) && isFunction(x["setPosition"]) && isFunction(x["capacity"]) && isFunction(x["getBufferIdentifier"]) && isFunction(x["createLong"]);
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/util/buffer.mjs
-var buffer_exports = {};
-__export(buffer_exports, {
-	compareArrayLike: () => compareArrayLike,
-	joinUint8Arrays: () => joinUint8Arrays,
-	memcpy: () => memcpy,
-	rebaseValueOffsets: () => rebaseValueOffsets,
-	toArrayBufferView: () => toArrayBufferView,
-	toArrayBufferViewAsyncIterator: () => toArrayBufferViewAsyncIterator,
-	toArrayBufferViewIterator: () => toArrayBufferViewIterator,
-	toBigInt64Array: () => toBigInt64Array,
-	toBigUint64Array: () => toBigUint64Array,
-	toFloat32Array: () => toFloat32Array,
-	toFloat32ArrayAsyncIterator: () => toFloat32ArrayAsyncIterator,
-	toFloat32ArrayIterator: () => toFloat32ArrayIterator,
-	toFloat64Array: () => toFloat64Array,
-	toFloat64ArrayAsyncIterator: () => toFloat64ArrayAsyncIterator,
-	toFloat64ArrayIterator: () => toFloat64ArrayIterator,
-	toInt16Array: () => toInt16Array,
-	toInt16ArrayAsyncIterator: () => toInt16ArrayAsyncIterator,
-	toInt16ArrayIterator: () => toInt16ArrayIterator,
-	toInt32Array: () => toInt32Array,
-	toInt32ArrayAsyncIterator: () => toInt32ArrayAsyncIterator,
-	toInt32ArrayIterator: () => toInt32ArrayIterator,
-	toInt8Array: () => toInt8Array,
-	toInt8ArrayAsyncIterator: () => toInt8ArrayAsyncIterator,
-	toInt8ArrayIterator: () => toInt8ArrayIterator,
-	toUint16Array: () => toUint16Array,
-	toUint16ArrayAsyncIterator: () => toUint16ArrayAsyncIterator,
-	toUint16ArrayIterator: () => toUint16ArrayIterator,
-	toUint32Array: () => toUint32Array,
-	toUint32ArrayAsyncIterator: () => toUint32ArrayAsyncIterator,
-	toUint32ArrayIterator: () => toUint32ArrayIterator,
-	toUint8Array: () => toUint8Array,
-	toUint8ArrayAsyncIterator: () => toUint8ArrayAsyncIterator,
-	toUint8ArrayIterator: () => toUint8ArrayIterator,
-	toUint8ClampedArray: () => toUint8ClampedArray,
-	toUint8ClampedArrayAsyncIterator: () => toUint8ClampedArrayAsyncIterator,
-	toUint8ClampedArrayIterator: () => toUint8ClampedArrayIterator
-});
+}));
+// node_modules/apache-arrow/util/buffer.mjs
 /** @ignore */
 function collapseContiguousByteRanges(chunks) {
 	const result = chunks[0] ? [chunks[0]] : [];
@@ -155,7 +97,7 @@ function joinUint8Arrays(chunks, size) {
 		offset += sliced.length;
 	}
 	return [
-		buffer || new Uint8Array(0),
+		buffer || /* @__PURE__ */ new Uint8Array(0),
 		result.slice(index),
 		byteLength - (buffer ? buffer.byteLength : 0)
 	];
@@ -180,12 +122,12 @@ function* toArrayBufferViewIterator(ArrayCtor, source) {
 		yield x;
 	};
 	const buffers = typeof source === "string" ? wrap(source) : ArrayBuffer.isView(source) ? wrap(source) : source instanceof ArrayBuffer ? wrap(source) : source instanceof SharedArrayBuf ? wrap(source) : !isIterable(source) ? wrap(source) : source;
-	yield* pump$1(function* (it) {
+	yield* pump$1((function* (it) {
 		let r = null;
 		do
 			r = it.next(yield toArrayBufferView(ArrayCtor, r));
 		while (!r.done);
-	}(buffers[Symbol.iterator]()));
+	})(buffers[Symbol.iterator]()));
 	return new ArrayCtor();
 }
 /** @ignore */
@@ -197,38 +139,27 @@ function toArrayBufferViewAsyncIterator(ArrayCtor, source) {
 				yield yield __await(yield __await(x));
 			});
 		};
-		const emit = function(source$1) {
+		const emit = function(source) {
 			return __asyncGenerator(this, arguments, function* () {
-				yield __await(yield* __asyncDelegator(__asyncValues(pump$1(function* (it) {
+				yield __await(yield* __asyncDelegator(__asyncValues(pump$1((function* (it) {
 					let r = null;
 					do
 						r = it.next(yield r === null || r === void 0 ? void 0 : r.value);
 					while (!r.done);
-				}(source$1[Symbol.iterator]())))));
+				})(source[Symbol.iterator]())))));
 			});
 		};
 		const buffers = typeof source === "string" ? wrap(source) : ArrayBuffer.isView(source) ? wrap(source) : source instanceof ArrayBuffer ? wrap(source) : source instanceof SharedArrayBuf ? wrap(source) : isIterable(source) ? emit(source) : !isAsyncIterable(source) ? wrap(source) : source;
-		yield __await(
-			// otherwise if AsyncIterable, use it
-			yield* __asyncDelegator(__asyncValues(pump$1(function(it) {
-				return __asyncGenerator(this, arguments, function* () {
-					let r = null;
-					do
-						r = yield __await(it.next(yield yield __await(toArrayBufferView(ArrayCtor, r))));
-					while (!r.done);
-				});
-			}(buffers[Symbol.asyncIterator]()))))
-);
+		yield __await(yield* __asyncDelegator(__asyncValues(pump$1((function(it) {
+			return __asyncGenerator(this, arguments, function* () {
+				let r = null;
+				do
+					r = yield __await(it.next(yield yield __await(toArrayBufferView(ArrayCtor, r))));
+				while (!r.done);
+			});
+		})(buffers[Symbol.asyncIterator]())))));
 		return yield __await(new ArrayCtor());
 	});
-}
-function rebaseValueOffsets(offset, length, valueOffsets) {
-	if (offset !== 0) {
-		valueOffsets = valueOffsets.slice(0, length);
-		const delta = typeof valueOffsets[0] === "bigint" ? BigInt(offset) : offset;
-		for (let i = -1, n = valueOffsets.length; ++i < n;) valueOffsets[i] += delta;
-	}
-	return valueOffsets.subarray(0, length);
 }
 /** @ignore */
 function compareArrayLike(a, b) {
@@ -240,49 +171,23 @@ function compareArrayLike(a, b) {
 	while (++i < n);
 	return true;
 }
-var SharedArrayBuf, toInt8Array, toInt16Array, toInt32Array, toBigInt64Array, toUint8Array, toUint16Array, toUint32Array, toBigUint64Array, toFloat32Array, toFloat64Array, toUint8ClampedArray, pump$1, toInt8ArrayIterator, toInt16ArrayIterator, toInt32ArrayIterator, toUint8ArrayIterator, toUint16ArrayIterator, toUint32ArrayIterator, toFloat32ArrayIterator, toFloat64ArrayIterator, toUint8ClampedArrayIterator, toInt8ArrayAsyncIterator, toInt16ArrayAsyncIterator, toInt32ArrayAsyncIterator, toUint8ArrayAsyncIterator, toUint16ArrayAsyncIterator, toUint32ArrayAsyncIterator, toFloat32ArrayAsyncIterator, toFloat64ArrayAsyncIterator, toUint8ClampedArrayAsyncIterator;
-var init_buffer$2 = __esm({ "node_modules/apache-arrow/util/buffer.mjs"() {
-	init_modules();
-	init_utf8$2();
+var SharedArrayBuf, toInt32Array, toBigInt64Array, toUint8Array, pump$1, toUint8ArrayIterator, toUint8ArrayAsyncIterator;
+var init_buffer$1 = __esmMin((() => {
+	init_tslib_es6();
+	init_utf8$1();
 	init_compat();
 	SharedArrayBuf = typeof SharedArrayBuffer !== "undefined" ? SharedArrayBuffer : ArrayBuffer;
-	toInt8Array = (input) => toArrayBufferView(Int8Array, input);
-	toInt16Array = (input) => toArrayBufferView(Int16Array, input);
 	toInt32Array = (input) => toArrayBufferView(Int32Array, input);
 	toBigInt64Array = (input) => toArrayBufferView(BigInt64Array, input);
 	toUint8Array = (input) => toArrayBufferView(Uint8Array, input);
-	toUint16Array = (input) => toArrayBufferView(Uint16Array, input);
-	toUint32Array = (input) => toArrayBufferView(Uint32Array, input);
-	toBigUint64Array = (input) => toArrayBufferView(BigUint64Array, input);
-	toFloat32Array = (input) => toArrayBufferView(Float32Array, input);
-	toFloat64Array = (input) => toArrayBufferView(Float64Array, input);
-	toUint8ClampedArray = (input) => toArrayBufferView(Uint8ClampedArray, input);
 	pump$1 = (iterator) => {
 		iterator.next();
 		return iterator;
 	};
-	toInt8ArrayIterator = (input) => toArrayBufferViewIterator(Int8Array, input);
-	toInt16ArrayIterator = (input) => toArrayBufferViewIterator(Int16Array, input);
-	toInt32ArrayIterator = (input) => toArrayBufferViewIterator(Int32Array, input);
 	toUint8ArrayIterator = (input) => toArrayBufferViewIterator(Uint8Array, input);
-	toUint16ArrayIterator = (input) => toArrayBufferViewIterator(Uint16Array, input);
-	toUint32ArrayIterator = (input) => toArrayBufferViewIterator(Uint32Array, input);
-	toFloat32ArrayIterator = (input) => toArrayBufferViewIterator(Float32Array, input);
-	toFloat64ArrayIterator = (input) => toArrayBufferViewIterator(Float64Array, input);
-	toUint8ClampedArrayIterator = (input) => toArrayBufferViewIterator(Uint8ClampedArray, input);
-	toInt8ArrayAsyncIterator = (input) => toArrayBufferViewAsyncIterator(Int8Array, input);
-	toInt16ArrayAsyncIterator = (input) => toArrayBufferViewAsyncIterator(Int16Array, input);
-	toInt32ArrayAsyncIterator = (input) => toArrayBufferViewAsyncIterator(Int32Array, input);
 	toUint8ArrayAsyncIterator = (input) => toArrayBufferViewAsyncIterator(Uint8Array, input);
-	toUint16ArrayAsyncIterator = (input) => toArrayBufferViewAsyncIterator(Uint16Array, input);
-	toUint32ArrayAsyncIterator = (input) => toArrayBufferViewAsyncIterator(Uint32Array, input);
-	toFloat32ArrayAsyncIterator = (input) => toArrayBufferViewAsyncIterator(Float32Array, input);
-	toFloat64ArrayAsyncIterator = (input) => toArrayBufferViewAsyncIterator(Float64Array, input);
-	toUint8ClampedArrayAsyncIterator = (input) => toArrayBufferViewAsyncIterator(Uint8ClampedArray, input);
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/io/adapters.mjs
+}));
+// node_modules/apache-arrow/io/adapters.mjs
 /** @ignore */
 function* fromIterable(source) {
 	let done, threw = false;
@@ -348,7 +253,7 @@ function fromAsyncIterable(source) {
 			threw = true;
 			typeof it.throw === "function" && (yield __await(it.throw(e)));
 		} finally {
-			threw === false && typeof it.return === "function" && (yield __await(it.return(new Uint8Array(0))));
+			threw === false && typeof it.return === "function" && (yield __await(it.return(/* @__PURE__ */ new Uint8Array(0))));
 		}
 		return yield __await(null);
 	});
@@ -407,7 +312,7 @@ function fromNodeStream(stream) {
 			size: 0
 		});
 		if (stream["isTTY"]) {
-			yield yield __await(new Uint8Array(0));
+			yield yield __await(/* @__PURE__ */ new Uint8Array(0));
 			return yield __await(null);
 		}
 		try {
@@ -436,27 +341,27 @@ function fromNodeStream(stream) {
 			yield __await(cleanup(events, event === "error" ? err : null));
 		}
 		return yield __await(null);
-		function cleanup(events$1, err$1) {
+		function cleanup(events, err) {
 			buffer = buffers = null;
 			return new Promise((resolve, reject) => {
-				for (const [evt, fn] of events$1) stream["off"](evt, fn);
+				for (const [evt, fn] of events) stream["off"](evt, fn);
 				try {
 					const destroy = stream["destroy"];
-					destroy && destroy.call(stream, err$1);
-					err$1 = void 0;
+					destroy && destroy.call(stream, err);
+					err = void 0;
 				} catch (e) {
-					err$1 = e || err$1;
+					err = e || err;
 				} finally {
-					err$1 != null ? reject(err$1) : resolve();
+					err != null ? reject(err) : resolve();
 				}
 			});
 		}
 	});
 }
 var adapters_default, pump, AdaptiveByteReader, onEvent;
-var init_adapters = __esm({ "node_modules/apache-arrow/io/adapters.mjs"() {
-	init_modules();
-	init_buffer$2();
+var init_adapters = __esmMin((() => {
+	init_tslib_es6();
+	init_buffer$1();
 	adapters_default = {
 		fromIterable(source) {
 			return pump(fromIterable(source));
@@ -506,7 +411,7 @@ var init_adapters = __esm({ "node_modules/apache-arrow/io/adapters.mjs"() {
 			return __awaiter(this, void 0, void 0, function* () {
 				if (size === 0) return {
 					done: this.reader == null,
-					value: new Uint8Array(0)
+					value: /* @__PURE__ */ new Uint8Array(0)
 				};
 				const result = yield this.reader.read();
 				!result.done && (result.value = toUint8Array(result));
@@ -523,29 +428,27 @@ var init_adapters = __esm({ "node_modules/apache-arrow/io/adapters.mjs"() {
 			new Promise((r) => (resolve = r) && stream["once"](event, handler))
 		];
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/metadata-version.mjs
+}));
+// node_modules/apache-arrow/fb/metadata-version.mjs
 var MetadataVersion;
-var init_metadata_version = __esm({ "node_modules/apache-arrow/fb/metadata-version.mjs"() {
-	(function(MetadataVersion$1) {
+var init_metadata_version = __esmMin((() => {
+	(function(MetadataVersion) {
 		/**
 		* 0.1.0 (October 2016).
 		*/
-		MetadataVersion$1[MetadataVersion$1["V1"] = 0] = "V1";
+		MetadataVersion[MetadataVersion["V1"] = 0] = "V1";
 		/**
 		* 0.2.0 (February 2017). Non-backwards compatible with V1.
 		*/
-		MetadataVersion$1[MetadataVersion$1["V2"] = 1] = "V2";
+		MetadataVersion[MetadataVersion["V2"] = 1] = "V2";
 		/**
 		* 0.3.0 -> 0.7.1 (May - December 2017). Non-backwards compatible with V2.
 		*/
-		MetadataVersion$1[MetadataVersion$1["V3"] = 2] = "V3";
+		MetadataVersion[MetadataVersion["V3"] = 2] = "V3";
 		/**
 		* >= 0.8.0 (December 2017). Non-backwards compatible with V3.
 		*/
-		MetadataVersion$1[MetadataVersion$1["V4"] = 3] = "V4";
+		MetadataVersion[MetadataVersion["V4"] = 3] = "V4";
 		/**
 		* >= 1.0.0 (July 2020. Backwards compatible with V4 (V5 readers can read V4
 		* metadata and IPC messages). Implementations are recommended to provide a
@@ -555,107 +458,89 @@ var init_metadata_version = __esm({ "node_modules/apache-arrow/fb/metadata-versi
 		* - Union buffer layout has changed. In V5, Unions don't have a validity
 		*   bitmap buffer.
 		*/
-		MetadataVersion$1[MetadataVersion$1["V5"] = 4] = "V5";
+		MetadataVersion[MetadataVersion["V5"] = 4] = "V5";
 	})(MetadataVersion || (MetadataVersion = {}));
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/union-mode.mjs
+}));
+// node_modules/apache-arrow/fb/union-mode.mjs
 var UnionMode;
-var init_union_mode = __esm({ "node_modules/apache-arrow/fb/union-mode.mjs"() {
-	(function(UnionMode$1) {
-		UnionMode$1[UnionMode$1["Sparse"] = 0] = "Sparse";
-		UnionMode$1[UnionMode$1["Dense"] = 1] = "Dense";
+var init_union_mode = __esmMin((() => {
+	(function(UnionMode) {
+		UnionMode[UnionMode["Sparse"] = 0] = "Sparse";
+		UnionMode[UnionMode["Dense"] = 1] = "Dense";
 	})(UnionMode || (UnionMode = {}));
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/precision.mjs
+}));
+// node_modules/apache-arrow/fb/precision.mjs
 var Precision;
-var init_precision = __esm({ "node_modules/apache-arrow/fb/precision.mjs"() {
-	(function(Precision$1) {
-		Precision$1[Precision$1["HALF"] = 0] = "HALF";
-		Precision$1[Precision$1["SINGLE"] = 1] = "SINGLE";
-		Precision$1[Precision$1["DOUBLE"] = 2] = "DOUBLE";
+var init_precision = __esmMin((() => {
+	(function(Precision) {
+		Precision[Precision["HALF"] = 0] = "HALF";
+		Precision[Precision["SINGLE"] = 1] = "SINGLE";
+		Precision[Precision["DOUBLE"] = 2] = "DOUBLE";
 	})(Precision || (Precision = {}));
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/date-unit.mjs
+}));
+// node_modules/apache-arrow/fb/date-unit.mjs
 var DateUnit;
-var init_date_unit = __esm({ "node_modules/apache-arrow/fb/date-unit.mjs"() {
-	(function(DateUnit$1) {
-		DateUnit$1[DateUnit$1["DAY"] = 0] = "DAY";
-		DateUnit$1[DateUnit$1["MILLISECOND"] = 1] = "MILLISECOND";
+var init_date_unit = __esmMin((() => {
+	(function(DateUnit) {
+		DateUnit[DateUnit["DAY"] = 0] = "DAY";
+		DateUnit[DateUnit["MILLISECOND"] = 1] = "MILLISECOND";
 	})(DateUnit || (DateUnit = {}));
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/time-unit.mjs
+}));
+// node_modules/apache-arrow/fb/time-unit.mjs
 var TimeUnit;
-var init_time_unit = __esm({ "node_modules/apache-arrow/fb/time-unit.mjs"() {
-	(function(TimeUnit$1) {
-		TimeUnit$1[TimeUnit$1["SECOND"] = 0] = "SECOND";
-		TimeUnit$1[TimeUnit$1["MILLISECOND"] = 1] = "MILLISECOND";
-		TimeUnit$1[TimeUnit$1["MICROSECOND"] = 2] = "MICROSECOND";
-		TimeUnit$1[TimeUnit$1["NANOSECOND"] = 3] = "NANOSECOND";
+var init_time_unit = __esmMin((() => {
+	(function(TimeUnit) {
+		TimeUnit[TimeUnit["SECOND"] = 0] = "SECOND";
+		TimeUnit[TimeUnit["MILLISECOND"] = 1] = "MILLISECOND";
+		TimeUnit[TimeUnit["MICROSECOND"] = 2] = "MICROSECOND";
+		TimeUnit[TimeUnit["NANOSECOND"] = 3] = "NANOSECOND";
 	})(TimeUnit || (TimeUnit = {}));
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/interval-unit.mjs
+}));
+// node_modules/apache-arrow/fb/interval-unit.mjs
 var IntervalUnit;
-var init_interval_unit = __esm({ "node_modules/apache-arrow/fb/interval-unit.mjs"() {
-	(function(IntervalUnit$1) {
-		IntervalUnit$1[IntervalUnit$1["YEAR_MONTH"] = 0] = "YEAR_MONTH";
-		IntervalUnit$1[IntervalUnit$1["DAY_TIME"] = 1] = "DAY_TIME";
-		IntervalUnit$1[IntervalUnit$1["MONTH_DAY_NANO"] = 2] = "MONTH_DAY_NANO";
+var init_interval_unit = __esmMin((() => {
+	(function(IntervalUnit) {
+		IntervalUnit[IntervalUnit["YEAR_MONTH"] = 0] = "YEAR_MONTH";
+		IntervalUnit[IntervalUnit["DAY_TIME"] = 1] = "DAY_TIME";
+		IntervalUnit[IntervalUnit["MONTH_DAY_NANO"] = 2] = "MONTH_DAY_NANO";
 	})(IntervalUnit || (IntervalUnit = {}));
-} });
-
-//#endregion
-//#region node_modules/flatbuffers/js/constants.js
-var require_constants = __commonJS({ "node_modules/flatbuffers/js/constants.js"(exports) {
+}));
+// node_modules/flatbuffers/js/constants.js
+var require_constants = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.SIZE_PREFIX_LENGTH = exports.FILE_IDENTIFIER_LENGTH = exports.SIZEOF_INT = exports.SIZEOF_SHORT = void 0;
 	exports.SIZEOF_SHORT = 2;
 	exports.SIZEOF_INT = 4;
 	exports.FILE_IDENTIFIER_LENGTH = 4;
 	exports.SIZE_PREFIX_LENGTH = 4;
-} });
-
-//#endregion
-//#region node_modules/flatbuffers/js/utils.js
-var require_utils = __commonJS({ "node_modules/flatbuffers/js/utils.js"(exports) {
+}));
+// node_modules/flatbuffers/js/utils.js
+var require_utils = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.isLittleEndian = exports.float64 = exports.float32 = exports.int32 = void 0;
-	exports.int32 = new Int32Array(2);
+	exports.int32 = /* @__PURE__ */ new Int32Array(2);
 	exports.float32 = new Float32Array(exports.int32.buffer);
 	exports.float64 = new Float64Array(exports.int32.buffer);
 	exports.isLittleEndian = new Uint16Array(new Uint8Array([1, 0]).buffer)[0] === 1;
-} });
-
-//#endregion
-//#region node_modules/flatbuffers/js/encoding.js
-var require_encoding = __commonJS({ "node_modules/flatbuffers/js/encoding.js"(exports) {
+}));
+// node_modules/flatbuffers/js/encoding.js
+var require_encoding = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Encoding = void 0;
 	var Encoding;
-	(function(Encoding$1) {
-		Encoding$1[Encoding$1["UTF8_BYTES"] = 1] = "UTF8_BYTES";
-		Encoding$1[Encoding$1["UTF16_STRING"] = 2] = "UTF16_STRING";
+	(function(Encoding) {
+		Encoding[Encoding["UTF8_BYTES"] = 1] = "UTF8_BYTES";
+		Encoding[Encoding["UTF16_STRING"] = 2] = "UTF16_STRING";
 	})(Encoding || (exports.Encoding = Encoding = {}));
-} });
-
-//#endregion
-//#region node_modules/flatbuffers/js/byte-buffer.js
-var require_byte_buffer = __commonJS({ "node_modules/flatbuffers/js/byte-buffer.js"(exports) {
+}));
+// node_modules/flatbuffers/js/byte-buffer.js
+var require_byte_buffer = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.ByteBuffer = void 0;
-	const constants_js_1$2 = require_constants();
-	const encoding_js_1$1 = require_encoding();
-	const utils_js_1$1 = require_utils();
-	var ByteBuffer$2 = class ByteBuffer$2 {
+	const constants_js_1 = require_constants();
+	const encoding_js_1 = require_encoding();
+	const utils_js_1 = require_utils();
+	exports.ByteBuffer = class ByteBuffer {
 		/**
 		* Create a new ByteBuffer with a given array of bytes (`Uint8Array`)
 		*/
@@ -668,7 +553,7 @@ var require_byte_buffer = __commonJS({ "node_modules/flatbuffers/js/byte-buffer.
 		* Create and allocate a new ByteBuffer with a given size.
 		*/
 		static allocate(byte_size) {
-			return new ByteBuffer$2(new Uint8Array(byte_size));
+			return new ByteBuffer(new Uint8Array(byte_size));
 		}
 		clear() {
 			this.position_ = 0;
@@ -722,13 +607,13 @@ var require_byte_buffer = __commonJS({ "node_modules/flatbuffers/js/byte-buffer.
 			return BigInt.asUintN(64, BigInt(this.readUint32(offset)) + (BigInt(this.readUint32(offset + 4)) << BigInt(32)));
 		}
 		readFloat32(offset) {
-			utils_js_1$1.int32[0] = this.readInt32(offset);
-			return utils_js_1$1.float32[0];
+			utils_js_1.int32[0] = this.readInt32(offset);
+			return utils_js_1.float32[0];
 		}
 		readFloat64(offset) {
-			utils_js_1$1.int32[utils_js_1$1.isLittleEndian ? 0 : 1] = this.readInt32(offset);
-			utils_js_1$1.int32[utils_js_1$1.isLittleEndian ? 1 : 0] = this.readInt32(offset + 4);
-			return utils_js_1$1.float64[0];
+			utils_js_1.int32[utils_js_1.isLittleEndian ? 0 : 1] = this.readInt32(offset);
+			utils_js_1.int32[utils_js_1.isLittleEndian ? 1 : 0] = this.readInt32(offset + 4);
+			return utils_js_1.float64[0];
 		}
 		writeInt8(offset, value) {
 			this.bytes_[offset] = value;
@@ -765,13 +650,13 @@ var require_byte_buffer = __commonJS({ "node_modules/flatbuffers/js/byte-buffer.
 			this.writeUint32(offset + 4, Number(BigInt.asUintN(32, value >> BigInt(32))));
 		}
 		writeFloat32(offset, value) {
-			utils_js_1$1.float32[0] = value;
-			this.writeInt32(offset, utils_js_1$1.int32[0]);
+			utils_js_1.float32[0] = value;
+			this.writeInt32(offset, utils_js_1.int32[0]);
 		}
 		writeFloat64(offset, value) {
-			utils_js_1$1.float64[0] = value;
-			this.writeInt32(offset, utils_js_1$1.int32[utils_js_1$1.isLittleEndian ? 0 : 1]);
-			this.writeInt32(offset + 4, utils_js_1$1.int32[utils_js_1$1.isLittleEndian ? 1 : 0]);
+			utils_js_1.float64[0] = value;
+			this.writeInt32(offset, utils_js_1.int32[utils_js_1.isLittleEndian ? 0 : 1]);
+			this.writeInt32(offset + 4, utils_js_1.int32[utils_js_1.isLittleEndian ? 1 : 0]);
 		}
 		/**
 		* Return the file identifier.   Behavior is undefined for FlatBuffers whose
@@ -779,9 +664,9 @@ var require_byte_buffer = __commonJS({ "node_modules/flatbuffers/js/byte-buffer.
 		* start of a the root vtable).
 		*/
 		getBufferIdentifier() {
-			if (this.bytes_.length < this.position_ + constants_js_1$2.SIZEOF_INT + constants_js_1$2.FILE_IDENTIFIER_LENGTH) throw new Error("FlatBuffers: ByteBuffer is too short to contain an identifier.");
+			if (this.bytes_.length < this.position_ + constants_js_1.SIZEOF_INT + constants_js_1.FILE_IDENTIFIER_LENGTH) throw new Error("FlatBuffers: ByteBuffer is too short to contain an identifier.");
 			let result = "";
-			for (let i = 0; i < constants_js_1$2.FILE_IDENTIFIER_LENGTH; i++) result += String.fromCharCode(this.readInt8(this.position_ + constants_js_1$2.SIZEOF_INT + i));
+			for (let i = 0; i < constants_js_1.FILE_IDENTIFIER_LENGTH; i++) result += String.fromCharCode(this.readInt8(this.position_ + constants_js_1.SIZEOF_INT + i));
 			return result;
 		}
 		/**
@@ -814,9 +699,9 @@ var require_byte_buffer = __commonJS({ "node_modules/flatbuffers/js/byte-buffer.
 		__string(offset, opt_encoding) {
 			offset += this.readInt32(offset);
 			const length = this.readInt32(offset);
-			offset += constants_js_1$2.SIZEOF_INT;
+			offset += constants_js_1.SIZEOF_INT;
 			const utf8bytes = this.bytes_.subarray(offset, offset + length);
-			if (opt_encoding === encoding_js_1$1.Encoding.UTF8_BYTES) return utf8bytes;
+			if (opt_encoding === encoding_js_1.Encoding.UTF8_BYTES) return utf8bytes;
 			else return this.text_decoder_.decode(utf8bytes);
 		}
 		/**
@@ -840,7 +725,7 @@ var require_byte_buffer = __commonJS({ "node_modules/flatbuffers/js/byte-buffer.
 		* Get the start of data of a vector whose offset is stored at "offset" in this object.
 		*/
 		__vector(offset) {
-			return offset + this.readInt32(offset) + constants_js_1$2.SIZEOF_INT;
+			return offset + this.readInt32(offset) + constants_js_1.SIZEOF_INT;
 		}
 		/**
 		* Get the length of a vector whose offset is stored at "offset" in this object.
@@ -849,8 +734,8 @@ var require_byte_buffer = __commonJS({ "node_modules/flatbuffers/js/byte-buffer.
 			return this.readInt32(offset + this.readInt32(offset));
 		}
 		__has_identifier(ident) {
-			if (ident.length != constants_js_1$2.FILE_IDENTIFIER_LENGTH) throw new Error("FlatBuffers: file identifier must be length " + constants_js_1$2.FILE_IDENTIFIER_LENGTH);
-			for (let i = 0; i < constants_js_1$2.FILE_IDENTIFIER_LENGTH; i++) if (ident.charCodeAt(i) != this.readInt8(this.position() + constants_js_1$2.SIZEOF_INT + i)) return false;
+			if (ident.length != constants_js_1.FILE_IDENTIFIER_LENGTH) throw new Error("FlatBuffers: file identifier must be length " + constants_js_1.FILE_IDENTIFIER_LENGTH);
+			for (let i = 0; i < constants_js_1.FILE_IDENTIFIER_LENGTH; i++) if (ident.charCodeAt(i) != this.readInt8(this.position() + constants_js_1.SIZEOF_INT + i)) return false;
 			return true;
 		}
 		/**
@@ -879,17 +764,14 @@ var require_byte_buffer = __commonJS({ "node_modules/flatbuffers/js/byte-buffer.
 			return ret;
 		}
 	};
-	exports.ByteBuffer = ByteBuffer$2;
-} });
-
-//#endregion
-//#region node_modules/flatbuffers/js/builder.js
-var require_builder = __commonJS({ "node_modules/flatbuffers/js/builder.js"(exports) {
+}));
+// node_modules/flatbuffers/js/builder.js
+var require_builder = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Builder = void 0;
-	const byte_buffer_js_1$1 = require_byte_buffer();
-	const constants_js_1$1 = require_constants();
-	var Builder$3 = class Builder$3 {
+	const byte_buffer_js_1 = require_byte_buffer();
+	const constants_js_1 = require_constants();
+	exports.Builder = class Builder {
 		/**
 		* Create a FlatBufferBuilder.
 		*/
@@ -919,7 +801,7 @@ var require_builder = __commonJS({ "node_modules/flatbuffers/js/builder.js"(expo
 			* @type {ByteBuffer}
 			* @private
 			*/
-			this.bb = byte_buffer_js_1$1.ByteBuffer.allocate(initial_size);
+			this.bb = byte_buffer_js_1.ByteBuffer.allocate(initial_size);
 			this.space = initial_size;
 		}
 		clear() {
@@ -974,7 +856,7 @@ var require_builder = __commonJS({ "node_modules/flatbuffers/js/builder.js"(expo
 			const align_size = ~(this.bb.capacity() - this.space + additional_bytes) + 1 & size - 1;
 			while (this.space < align_size + size + additional_bytes) {
 				const old_buf_size = this.bb.capacity();
-				this.bb = Builder$3.growByteBuffer(this.bb);
+				this.bb = Builder.growByteBuffer(this.bb);
 				this.space += this.bb.capacity() - old_buf_size;
 			}
 			this.pad(align_size);
@@ -1140,9 +1022,9 @@ var require_builder = __commonJS({ "node_modules/flatbuffers/js/builder.js"(expo
 		*/
 		static growByteBuffer(bb) {
 			const old_buf_size = bb.capacity();
-			if (old_buf_size & 3221225472) throw new Error("FlatBuffers: cannot grow buffer beyond 2 gigabytes.");
+			if (old_buf_size & 0xc0000000) throw new Error("FlatBuffers: cannot grow buffer beyond 2 gigabytes.");
 			const new_buf_size = old_buf_size << 1;
-			const nbb = byte_buffer_js_1$1.ByteBuffer.allocate(new_buf_size);
+			const nbb = byte_buffer_js_1.ByteBuffer.allocate(new_buf_size);
 			nbb.setPosition(new_buf_size - old_buf_size);
 			nbb.bytes().set(bb.bytes(), new_buf_size - old_buf_size);
 			return nbb;
@@ -1153,8 +1035,8 @@ var require_builder = __commonJS({ "node_modules/flatbuffers/js/builder.js"(expo
 		* @param offset The offset to add.
 		*/
 		addOffset(offset) {
-			this.prep(constants_js_1$1.SIZEOF_INT, 0);
-			this.writeInt32(this.offset() - offset + constants_js_1$1.SIZEOF_INT);
+			this.prep(constants_js_1.SIZEOF_INT, 0);
+			this.writeInt32(this.offset() - offset + constants_js_1.SIZEOF_INT);
 		}
 		/**
 		* Start encoding a new object in the buffer.  Users will not usually need to
@@ -1184,14 +1066,14 @@ var require_builder = __commonJS({ "node_modules/flatbuffers/js/builder.js"(expo
 			for (; i >= 0; i--) this.addInt16(this.vtable[i] != 0 ? vtableloc - this.vtable[i] : 0);
 			const standard_fields = 2;
 			this.addInt16(vtableloc - this.object_start);
-			const len = (trimmed_size + standard_fields) * constants_js_1$1.SIZEOF_SHORT;
+			const len = (trimmed_size + standard_fields) * constants_js_1.SIZEOF_SHORT;
 			this.addInt16(len);
 			let existing_vtable = 0;
 			const vt1 = this.space;
 			outer_loop: for (i = 0; i < this.vtables.length; i++) {
 				const vt2 = this.bb.capacity() - this.vtables[i];
 				if (len == this.bb.readInt16(vt2)) {
-					for (let j = constants_js_1$1.SIZEOF_SHORT; j < len; j += constants_js_1$1.SIZEOF_SHORT) if (this.bb.readInt16(vt1 + j) != this.bb.readInt16(vt2 + j)) continue outer_loop;
+					for (let j = constants_js_1.SIZEOF_SHORT; j < len; j += constants_js_1.SIZEOF_SHORT) if (this.bb.readInt16(vt1 + j) != this.bb.readInt16(vt2 + j)) continue outer_loop;
 					existing_vtable = this.vtables[i];
 					break;
 				}
@@ -1210,14 +1092,14 @@ var require_builder = __commonJS({ "node_modules/flatbuffers/js/builder.js"(expo
 		* Finalize a buffer, poiting to the given `root_table`.
 		*/
 		finish(root_table, opt_file_identifier, opt_size_prefix) {
-			const size_prefix = opt_size_prefix ? constants_js_1$1.SIZE_PREFIX_LENGTH : 0;
+			const size_prefix = opt_size_prefix ? constants_js_1.SIZE_PREFIX_LENGTH : 0;
 			if (opt_file_identifier) {
 				const file_identifier = opt_file_identifier;
-				this.prep(this.minalign, constants_js_1$1.SIZEOF_INT + constants_js_1$1.FILE_IDENTIFIER_LENGTH + size_prefix);
-				if (file_identifier.length != constants_js_1$1.FILE_IDENTIFIER_LENGTH) throw new TypeError("FlatBuffers: file identifier must be length " + constants_js_1$1.FILE_IDENTIFIER_LENGTH);
-				for (let i = constants_js_1$1.FILE_IDENTIFIER_LENGTH - 1; i >= 0; i--) this.writeInt8(file_identifier.charCodeAt(i));
+				this.prep(this.minalign, constants_js_1.SIZEOF_INT + constants_js_1.FILE_IDENTIFIER_LENGTH + size_prefix);
+				if (file_identifier.length != constants_js_1.FILE_IDENTIFIER_LENGTH) throw new TypeError("FlatBuffers: file identifier must be length " + constants_js_1.FILE_IDENTIFIER_LENGTH);
+				for (let i = constants_js_1.FILE_IDENTIFIER_LENGTH - 1; i >= 0; i--) this.writeInt8(file_identifier.charCodeAt(i));
 			}
-			this.prep(this.minalign, constants_js_1$1.SIZEOF_INT + size_prefix);
+			this.prep(this.minalign, constants_js_1.SIZEOF_INT + size_prefix);
 			this.addOffset(root_table);
 			if (size_prefix) this.addInt32(this.bb.capacity() - this.space);
 			this.bb.setPosition(this.space);
@@ -1235,8 +1117,7 @@ var require_builder = __commonJS({ "node_modules/flatbuffers/js/builder.js"(expo
 		requiredField(table, field) {
 			const table_start = this.bb.capacity() - table;
 			const vtable_start = table_start - this.bb.readInt32(table_start);
-			const ok = field < this.bb.readInt16(vtable_start) && this.bb.readInt16(vtable_start + field) != 0;
-			if (!ok) throw new TypeError("FlatBuffers: field " + field + " must be set");
+			if (!(field < this.bb.readInt16(vtable_start) && this.bb.readInt16(vtable_start + field) != 0)) throw new TypeError("FlatBuffers: field " + field + " must be set");
 		}
 		/**
 		* Start a new array/vector of objects.  Users usually will not call
@@ -1250,7 +1131,7 @@ var require_builder = __commonJS({ "node_modules/flatbuffers/js/builder.js"(expo
 		startVector(elem_size, num_elems, alignment) {
 			this.notNested();
 			this.vector_num_elems = num_elems;
-			this.prep(constants_js_1$1.SIZEOF_INT, elem_size * num_elems);
+			this.prep(constants_js_1.SIZEOF_INT, elem_size * num_elems);
 			this.prep(alignment, elem_size * num_elems);
 		}
 		/**
@@ -1273,7 +1154,7 @@ var require_builder = __commonJS({ "node_modules/flatbuffers/js/builder.js"(expo
 		*/
 		createSharedString(s) {
 			if (!s) return 0;
-			if (!this.string_maps) this.string_maps = new Map();
+			if (!this.string_maps) this.string_maps = /* @__PURE__ */ new Map();
 			if (this.string_maps.has(s)) return this.string_maps.get(s);
 			const offset = this.createString(s);
 			this.string_maps.set(s, offset);
@@ -1340,12 +1221,9 @@ var require_builder = __commonJS({ "node_modules/flatbuffers/js/builder.js"(expo
 			return this.endVector();
 		}
 	};
-	exports.Builder = Builder$3;
-} });
-
-//#endregion
-//#region node_modules/flatbuffers/js/flatbuffers.js
-var require_flatbuffers = __commonJS({ "node_modules/flatbuffers/js/flatbuffers.js"(exports) {
+}));
+// node_modules/flatbuffers/js/flatbuffers.js
+var require_flatbuffers = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Encoding = exports.ByteBuffer = exports.Builder = exports.isLittleEndian = exports.int32 = exports.float64 = exports.float32 = exports.SIZE_PREFIX_LENGTH = exports.SIZEOF_SHORT = exports.SIZEOF_INT = exports.FILE_IDENTIFIER_LENGTH = void 0;
 	var constants_js_1 = require_constants();
@@ -1419,14 +1297,11 @@ var require_flatbuffers = __commonJS({ "node_modules/flatbuffers/js/flatbuffers.
 			return encoding_js_1.Encoding;
 		}
 	});
-} });
-var import_flatbuffers = __toESM(require_flatbuffers(), 1);
-
-//#endregion
-//#region node_modules/apache-arrow/fb/body-compression-method.mjs
+}));
+// node_modules/apache-arrow/fb/body-compression-method.mjs
 var BodyCompressionMethod;
-var init_body_compression_method = __esm({ "node_modules/apache-arrow/fb/body-compression-method.mjs"() {
-	(function(BodyCompressionMethod$1) {
+var init_body_compression_method = __esmMin((() => {
+	(function(BodyCompressionMethod) {
 		/**
 		* Each constituent buffer is first compressed with the indicated
 		* compressor, and then written with the uncompressed length in the first 8
@@ -1436,27 +1311,24 @@ var init_body_compression_method = __esm({ "node_modules/apache-arrow/fb/body-co
 		* follows is not compressed, which can be useful for cases where
 		* compression does not yield appreciable savings.
 		*/
-		BodyCompressionMethod$1[BodyCompressionMethod$1["BUFFER"] = 0] = "BUFFER";
+		BodyCompressionMethod[BodyCompressionMethod["BUFFER"] = 0] = "BUFFER";
 	})(BodyCompressionMethod || (BodyCompressionMethod = {}));
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/compression-type.mjs
+}));
+// node_modules/apache-arrow/fb/compression-type.mjs
 var CompressionType;
-var init_compression_type = __esm({ "node_modules/apache-arrow/fb/compression-type.mjs"() {
-	(function(CompressionType$1) {
-		CompressionType$1[CompressionType$1["LZ4_FRAME"] = 0] = "LZ4_FRAME";
-		CompressionType$1[CompressionType$1["ZSTD"] = 1] = "ZSTD";
+var init_compression_type = __esmMin((() => {
+	(function(CompressionType) {
+		CompressionType[CompressionType["LZ4_FRAME"] = 0] = "LZ4_FRAME";
+		CompressionType[CompressionType["ZSTD"] = 1] = "ZSTD";
 	})(CompressionType || (CompressionType = {}));
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/body-compression.mjs
-var BodyCompression;
-var init_body_compression = __esm({ "node_modules/apache-arrow/fb/body-compression.mjs"() {
+}));
+// node_modules/apache-arrow/fb/body-compression.mjs
+var import_flatbuffers$35, BodyCompression$1;
+var init_body_compression = __esmMin((() => {
+	import_flatbuffers$35 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	init_body_compression_method();
 	init_compression_type();
-	BodyCompression = class BodyCompression {
+	BodyCompression$1 = class BodyCompression$1 {
 		constructor() {
 			this.bb = null;
 			this.bb_pos = 0;
@@ -1467,11 +1339,11 @@ var init_body_compression = __esm({ "node_modules/apache-arrow/fb/body-compressi
 			return this;
 		}
 		static getRootAsBodyCompression(bb, obj) {
-			return (obj || new BodyCompression()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
+			return (obj || new BodyCompression$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsBodyCompression(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
-			return (obj || new BodyCompression()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
+			bb.setPosition(bb.position() + import_flatbuffers$35.SIZE_PREFIX_LENGTH);
+			return (obj || new BodyCompression$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		/**
 		* Compressor library.
@@ -1498,22 +1370,19 @@ var init_body_compression = __esm({ "node_modules/apache-arrow/fb/body-compressi
 			builder.addFieldInt8(1, method, BodyCompressionMethod.BUFFER);
 		}
 		static endBodyCompression(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createBodyCompression(builder, codec, method) {
-			BodyCompression.startBodyCompression(builder);
-			BodyCompression.addCodec(builder, codec);
-			BodyCompression.addMethod(builder, method);
-			return BodyCompression.endBodyCompression(builder);
+			BodyCompression$1.startBodyCompression(builder);
+			BodyCompression$1.addCodec(builder, codec);
+			BodyCompression$1.addMethod(builder, method);
+			return BodyCompression$1.endBodyCompression(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/buffer.mjs
+}));
+// node_modules/apache-arrow/fb/buffer.mjs
 var Buffer;
-var init_buffer$1 = __esm({ "node_modules/apache-arrow/fb/buffer.mjs"() {
+var init_buffer = __esmMin((() => {
 	Buffer = class {
 		constructor() {
 			this.bb = null;
@@ -1551,12 +1420,10 @@ var init_buffer$1 = __esm({ "node_modules/apache-arrow/fb/buffer.mjs"() {
 			return builder.offset();
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/field-node.mjs
+}));
+// node_modules/apache-arrow/fb/field-node.mjs
 var FieldNode$1;
-var init_field_node = __esm({ "node_modules/apache-arrow/fb/field-node.mjs"() {
+var init_field_node = __esmMin((() => {
 	FieldNode$1 = class {
 		constructor() {
 			this.bb = null;
@@ -1592,16 +1459,15 @@ var init_field_node = __esm({ "node_modules/apache-arrow/fb/field-node.mjs"() {
 			return builder.offset();
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/record-batch.mjs
-var RecordBatch$1;
-var init_record_batch = __esm({ "node_modules/apache-arrow/fb/record-batch.mjs"() {
+}));
+// node_modules/apache-arrow/fb/record-batch.mjs
+var import_flatbuffers$34, RecordBatch$2;
+var init_record_batch = __esmMin((() => {
+	import_flatbuffers$34 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	init_body_compression();
-	init_buffer$1();
+	init_buffer();
 	init_field_node();
-	RecordBatch$1 = class RecordBatch$1 {
+	RecordBatch$2 = class RecordBatch$2 {
 		constructor() {
 			this.bb = null;
 			this.bb_pos = 0;
@@ -1612,11 +1478,11 @@ var init_record_batch = __esm({ "node_modules/apache-arrow/fb/record-batch.mjs"(
 			return this;
 		}
 		static getRootAsRecordBatch(bb, obj) {
-			return (obj || new RecordBatch$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
+			return (obj || new RecordBatch$2()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsRecordBatch(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
-			return (obj || new RecordBatch$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
+			bb.setPosition(bb.position() + import_flatbuffers$34.SIZE_PREFIX_LENGTH);
+			return (obj || new RecordBatch$2()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		/**
 		* number of records / rows. The arrays in the batch should all have this
@@ -1658,7 +1524,7 @@ var init_record_batch = __esm({ "node_modules/apache-arrow/fb/record-batch.mjs"(
 		*/
 		compression(obj) {
 			const offset = this.bb.__offset(this.bb_pos, 10);
-			return offset ? (obj || new BodyCompression()).__init(this.bb.__indirect(this.bb_pos + offset), this.bb) : null;
+			return offset ? (obj || new BodyCompression$1()).__init(this.bb.__indirect(this.bb_pos + offset), this.bb) : null;
 		}
 		/**
 		* Some types such as Utf8View are represented using a variable number of buffers.
@@ -1717,18 +1583,16 @@ var init_record_batch = __esm({ "node_modules/apache-arrow/fb/record-batch.mjs"(
 			builder.startVector(8, numElems, 8);
 		}
 		static endRecordBatch(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/dictionary-batch.mjs
-var DictionaryBatch;
-var init_dictionary_batch = __esm({ "node_modules/apache-arrow/fb/dictionary-batch.mjs"() {
+}));
+// node_modules/apache-arrow/fb/dictionary-batch.mjs
+var import_flatbuffers$33, DictionaryBatch$1;
+var init_dictionary_batch = __esmMin((() => {
+	import_flatbuffers$33 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	init_record_batch();
-	DictionaryBatch = class DictionaryBatch {
+	DictionaryBatch$1 = class DictionaryBatch$1 {
 		constructor() {
 			this.bb = null;
 			this.bb_pos = 0;
@@ -1739,11 +1603,11 @@ var init_dictionary_batch = __esm({ "node_modules/apache-arrow/fb/dictionary-bat
 			return this;
 		}
 		static getRootAsDictionaryBatch(bb, obj) {
-			return (obj || new DictionaryBatch()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
+			return (obj || new DictionaryBatch$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsDictionaryBatch(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
-			return (obj || new DictionaryBatch()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
+			bb.setPosition(bb.position() + import_flatbuffers$33.SIZE_PREFIX_LENGTH);
+			return (obj || new DictionaryBatch$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		id() {
 			const offset = this.bb.__offset(this.bb_pos, 4);
@@ -1751,7 +1615,7 @@ var init_dictionary_batch = __esm({ "node_modules/apache-arrow/fb/dictionary-bat
 		}
 		data(obj) {
 			const offset = this.bb.__offset(this.bb_pos, 6);
-			return offset ? (obj || new RecordBatch$1()).__init(this.bb.__indirect(this.bb_pos + offset), this.bb) : null;
+			return offset ? (obj || new RecordBatch$2()).__init(this.bb.__indirect(this.bb_pos + offset), this.bb) : null;
 		}
 		/**
 		* If isDelta is true the values in the dictionary are to be appended to a
@@ -1775,35 +1639,29 @@ var init_dictionary_batch = __esm({ "node_modules/apache-arrow/fb/dictionary-bat
 			builder.addFieldInt8(2, +isDelta, 0);
 		}
 		static endDictionaryBatch(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/endianness.mjs
+}));
+// node_modules/apache-arrow/fb/endianness.mjs
 var Endianness;
-var init_endianness = __esm({ "node_modules/apache-arrow/fb/endianness.mjs"() {
-	(function(Endianness$1) {
-		Endianness$1[Endianness$1["Little"] = 0] = "Little";
-		Endianness$1[Endianness$1["Big"] = 1] = "Big";
+var init_endianness = __esmMin((() => {
+	(function(Endianness) {
+		Endianness[Endianness["Little"] = 0] = "Little";
+		Endianness[Endianness["Big"] = 1] = "Big";
 	})(Endianness || (Endianness = {}));
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/dictionary-kind.mjs
+}));
+// node_modules/apache-arrow/fb/dictionary-kind.mjs
 var DictionaryKind;
-var init_dictionary_kind = __esm({ "node_modules/apache-arrow/fb/dictionary-kind.mjs"() {
-	(function(DictionaryKind$1) {
-		DictionaryKind$1[DictionaryKind$1["DenseArray"] = 0] = "DenseArray";
+var init_dictionary_kind = __esmMin((() => {
+	(function(DictionaryKind) {
+		DictionaryKind[DictionaryKind["DenseArray"] = 0] = "DenseArray";
 	})(DictionaryKind || (DictionaryKind = {}));
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/int.mjs
-var Int;
-var init_int$2 = __esm({ "node_modules/apache-arrow/fb/int.mjs"() {
+}));
+// node_modules/apache-arrow/fb/int.mjs
+var import_flatbuffers$32, Int;
+var init_int$1 = __esmMin((() => {
+	import_flatbuffers$32 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	Int = class Int {
 		constructor() {
 			this.bb = null;
@@ -1818,7 +1676,7 @@ var init_int$2 = __esm({ "node_modules/apache-arrow/fb/int.mjs"() {
 			return (obj || new Int()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsInt(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$32.SIZE_PREFIX_LENGTH);
 			return (obj || new Int()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		bitWidth() {
@@ -1839,8 +1697,7 @@ var init_int$2 = __esm({ "node_modules/apache-arrow/fb/int.mjs"() {
 			builder.addFieldInt8(1, +isSigned, 0);
 		}
 		static endInt(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createInt(builder, bitWidth, isSigned) {
 			Int.startInt(builder);
@@ -1849,14 +1706,13 @@ var init_int$2 = __esm({ "node_modules/apache-arrow/fb/int.mjs"() {
 			return Int.endInt(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/dictionary-encoding.mjs
-var DictionaryEncoding;
-var init_dictionary_encoding = __esm({ "node_modules/apache-arrow/fb/dictionary-encoding.mjs"() {
+}));
+// node_modules/apache-arrow/fb/dictionary-encoding.mjs
+var import_flatbuffers$31, DictionaryEncoding;
+var init_dictionary_encoding = __esmMin((() => {
+	import_flatbuffers$31 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	init_dictionary_kind();
-	init_int$2();
+	init_int$1();
 	DictionaryEncoding = class DictionaryEncoding {
 		constructor() {
 			this.bb = null;
@@ -1871,7 +1727,7 @@ var init_dictionary_encoding = __esm({ "node_modules/apache-arrow/fb/dictionary-
 			return (obj || new DictionaryEncoding()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsDictionaryEncoding(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$31.SIZE_PREFIX_LENGTH);
 			return (obj || new DictionaryEncoding()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		/**
@@ -1924,16 +1780,14 @@ var init_dictionary_encoding = __esm({ "node_modules/apache-arrow/fb/dictionary-
 			builder.addFieldInt16(3, dictionaryKind, DictionaryKind.DenseArray);
 		}
 		static endDictionaryEncoding(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/key-value.mjs
-var KeyValue;
-var init_key_value = __esm({ "node_modules/apache-arrow/fb/key-value.mjs"() {
+}));
+// node_modules/apache-arrow/fb/key-value.mjs
+var import_flatbuffers$30, KeyValue;
+var init_key_value = __esmMin((() => {
+	import_flatbuffers$30 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	KeyValue = class KeyValue {
 		constructor() {
 			this.bb = null;
@@ -1948,7 +1802,7 @@ var init_key_value = __esm({ "node_modules/apache-arrow/fb/key-value.mjs"() {
 			return (obj || new KeyValue()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsKeyValue(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$30.SIZE_PREFIX_LENGTH);
 			return (obj || new KeyValue()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		key(optionalEncoding) {
@@ -1969,8 +1823,7 @@ var init_key_value = __esm({ "node_modules/apache-arrow/fb/key-value.mjs"() {
 			builder.addFieldOffset(1, valueOffset, 0);
 		}
 		static endKeyValue(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createKeyValue(builder, keyOffset, valueOffset) {
 			KeyValue.startKeyValue(builder);
@@ -1979,12 +1832,11 @@ var init_key_value = __esm({ "node_modules/apache-arrow/fb/key-value.mjs"() {
 			return KeyValue.endKeyValue(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/binary.mjs
-var Binary$1;
-var init_binary$1 = __esm({ "node_modules/apache-arrow/fb/binary.mjs"() {
+}));
+// node_modules/apache-arrow/fb/binary.mjs
+var import_flatbuffers$29, Binary$1;
+var init_binary = __esmMin((() => {
+	import_flatbuffers$29 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	Binary$1 = class Binary$1 {
 		constructor() {
 			this.bb = null;
@@ -1999,27 +1851,25 @@ var init_binary$1 = __esm({ "node_modules/apache-arrow/fb/binary.mjs"() {
 			return (obj || new Binary$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsBinary(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$29.SIZE_PREFIX_LENGTH);
 			return (obj || new Binary$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static startBinary(builder) {
 			builder.startObject(0);
 		}
 		static endBinary(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createBinary(builder) {
 			Binary$1.startBinary(builder);
 			return Binary$1.endBinary(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/binary-view.mjs
-var BinaryView$1;
-var init_binary_view = __esm({ "node_modules/apache-arrow/fb/binary-view.mjs"() {
+}));
+// node_modules/apache-arrow/fb/binary-view.mjs
+var import_flatbuffers$28, BinaryView$1;
+var init_binary_view = __esmMin((() => {
+	import_flatbuffers$28 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	BinaryView$1 = class BinaryView$1 {
 		constructor() {
 			this.bb = null;
@@ -2034,27 +1884,25 @@ var init_binary_view = __esm({ "node_modules/apache-arrow/fb/binary-view.mjs"() 
 			return (obj || new BinaryView$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsBinaryView(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$28.SIZE_PREFIX_LENGTH);
 			return (obj || new BinaryView$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static startBinaryView(builder) {
 			builder.startObject(0);
 		}
 		static endBinaryView(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createBinaryView(builder) {
 			BinaryView$1.startBinaryView(builder);
 			return BinaryView$1.endBinaryView(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/bool.mjs
-var Bool$1;
-var init_bool$1 = __esm({ "node_modules/apache-arrow/fb/bool.mjs"() {
+}));
+// node_modules/apache-arrow/fb/bool.mjs
+var import_flatbuffers$27, Bool$1;
+var init_bool = __esmMin((() => {
+	import_flatbuffers$27 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	Bool$1 = class Bool$1 {
 		constructor() {
 			this.bb = null;
@@ -2069,27 +1917,25 @@ var init_bool$1 = __esm({ "node_modules/apache-arrow/fb/bool.mjs"() {
 			return (obj || new Bool$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsBool(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$27.SIZE_PREFIX_LENGTH);
 			return (obj || new Bool$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static startBool(builder) {
 			builder.startObject(0);
 		}
 		static endBool(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createBool(builder) {
 			Bool$1.startBool(builder);
 			return Bool$1.endBool(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/date.mjs
-var Date$1;
-var init_date$1 = __esm({ "node_modules/apache-arrow/fb/date.mjs"() {
+}));
+// node_modules/apache-arrow/fb/date.mjs
+var import_flatbuffers$26, Date$1;
+var init_date = __esmMin((() => {
+	import_flatbuffers$26 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	init_date_unit();
 	Date$1 = class Date$1 {
 		constructor() {
@@ -2105,7 +1951,7 @@ var init_date$1 = __esm({ "node_modules/apache-arrow/fb/date.mjs"() {
 			return (obj || new Date$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsDate(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$26.SIZE_PREFIX_LENGTH);
 			return (obj || new Date$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		unit() {
@@ -2119,8 +1965,7 @@ var init_date$1 = __esm({ "node_modules/apache-arrow/fb/date.mjs"() {
 			builder.addFieldInt16(0, unit, DateUnit.MILLISECOND);
 		}
 		static endDate(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createDate(builder, unit) {
 			Date$1.startDate(builder);
@@ -2128,12 +1973,11 @@ var init_date$1 = __esm({ "node_modules/apache-arrow/fb/date.mjs"() {
 			return Date$1.endDate(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/decimal.mjs
-var Decimal$1;
-var init_decimal$1 = __esm({ "node_modules/apache-arrow/fb/decimal.mjs"() {
+}));
+// node_modules/apache-arrow/fb/decimal.mjs
+var import_flatbuffers$25, Decimal$1;
+var init_decimal = __esmMin((() => {
+	import_flatbuffers$25 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	Decimal$1 = class Decimal$1 {
 		constructor() {
 			this.bb = null;
@@ -2148,7 +1992,7 @@ var init_decimal$1 = __esm({ "node_modules/apache-arrow/fb/decimal.mjs"() {
 			return (obj || new Decimal$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsDecimal(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$25.SIZE_PREFIX_LENGTH);
 			return (obj || new Decimal$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		/**
@@ -2186,8 +2030,7 @@ var init_decimal$1 = __esm({ "node_modules/apache-arrow/fb/decimal.mjs"() {
 			builder.addFieldInt32(2, bitWidth, 128);
 		}
 		static endDecimal(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createDecimal(builder, precision, scale, bitWidth) {
 			Decimal$1.startDecimal(builder);
@@ -2197,12 +2040,11 @@ var init_decimal$1 = __esm({ "node_modules/apache-arrow/fb/decimal.mjs"() {
 			return Decimal$1.endDecimal(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/duration.mjs
-var Duration$1;
-var init_duration$1 = __esm({ "node_modules/apache-arrow/fb/duration.mjs"() {
+}));
+// node_modules/apache-arrow/fb/duration.mjs
+var import_flatbuffers$24, Duration$1;
+var init_duration = __esmMin((() => {
+	import_flatbuffers$24 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	init_time_unit();
 	Duration$1 = class Duration$1 {
 		constructor() {
@@ -2218,7 +2060,7 @@ var init_duration$1 = __esm({ "node_modules/apache-arrow/fb/duration.mjs"() {
 			return (obj || new Duration$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsDuration(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$24.SIZE_PREFIX_LENGTH);
 			return (obj || new Duration$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		unit() {
@@ -2232,8 +2074,7 @@ var init_duration$1 = __esm({ "node_modules/apache-arrow/fb/duration.mjs"() {
 			builder.addFieldInt16(0, unit, TimeUnit.MILLISECOND);
 		}
 		static endDuration(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createDuration(builder, unit) {
 			Duration$1.startDuration(builder);
@@ -2241,12 +2082,11 @@ var init_duration$1 = __esm({ "node_modules/apache-arrow/fb/duration.mjs"() {
 			return Duration$1.endDuration(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/fixed-size-binary.mjs
-var FixedSizeBinary$1;
-var init_fixed_size_binary = __esm({ "node_modules/apache-arrow/fb/fixed-size-binary.mjs"() {
+}));
+// node_modules/apache-arrow/fb/fixed-size-binary.mjs
+var import_flatbuffers$23, FixedSizeBinary$1;
+var init_fixed_size_binary = __esmMin((() => {
+	import_flatbuffers$23 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	FixedSizeBinary$1 = class FixedSizeBinary$1 {
 		constructor() {
 			this.bb = null;
@@ -2261,7 +2101,7 @@ var init_fixed_size_binary = __esm({ "node_modules/apache-arrow/fb/fixed-size-bi
 			return (obj || new FixedSizeBinary$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsFixedSizeBinary(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$23.SIZE_PREFIX_LENGTH);
 			return (obj || new FixedSizeBinary$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		/**
@@ -2278,8 +2118,7 @@ var init_fixed_size_binary = __esm({ "node_modules/apache-arrow/fb/fixed-size-bi
 			builder.addFieldInt32(0, byteWidth, 0);
 		}
 		static endFixedSizeBinary(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createFixedSizeBinary(builder, byteWidth) {
 			FixedSizeBinary$1.startFixedSizeBinary(builder);
@@ -2287,12 +2126,11 @@ var init_fixed_size_binary = __esm({ "node_modules/apache-arrow/fb/fixed-size-bi
 			return FixedSizeBinary$1.endFixedSizeBinary(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/fixed-size-list.mjs
-var FixedSizeList$1;
-var init_fixed_size_list = __esm({ "node_modules/apache-arrow/fb/fixed-size-list.mjs"() {
+}));
+// node_modules/apache-arrow/fb/fixed-size-list.mjs
+var import_flatbuffers$22, FixedSizeList$1;
+var init_fixed_size_list = __esmMin((() => {
+	import_flatbuffers$22 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	FixedSizeList$1 = class FixedSizeList$1 {
 		constructor() {
 			this.bb = null;
@@ -2307,7 +2145,7 @@ var init_fixed_size_list = __esm({ "node_modules/apache-arrow/fb/fixed-size-list
 			return (obj || new FixedSizeList$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsFixedSizeList(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$22.SIZE_PREFIX_LENGTH);
 			return (obj || new FixedSizeList$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		/**
@@ -2324,8 +2162,7 @@ var init_fixed_size_list = __esm({ "node_modules/apache-arrow/fb/fixed-size-list
 			builder.addFieldInt32(0, listSize, 0);
 		}
 		static endFixedSizeList(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createFixedSizeList(builder, listSize) {
 			FixedSizeList$1.startFixedSizeList(builder);
@@ -2333,12 +2170,11 @@ var init_fixed_size_list = __esm({ "node_modules/apache-arrow/fb/fixed-size-list
 			return FixedSizeList$1.endFixedSizeList(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/floating-point.mjs
-var FloatingPoint;
-var init_floating_point = __esm({ "node_modules/apache-arrow/fb/floating-point.mjs"() {
+}));
+// node_modules/apache-arrow/fb/floating-point.mjs
+var import_flatbuffers$21, FloatingPoint;
+var init_floating_point = __esmMin((() => {
+	import_flatbuffers$21 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	init_precision();
 	FloatingPoint = class FloatingPoint {
 		constructor() {
@@ -2354,7 +2190,7 @@ var init_floating_point = __esm({ "node_modules/apache-arrow/fb/floating-point.m
 			return (obj || new FloatingPoint()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsFloatingPoint(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$21.SIZE_PREFIX_LENGTH);
 			return (obj || new FloatingPoint()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		precision() {
@@ -2368,8 +2204,7 @@ var init_floating_point = __esm({ "node_modules/apache-arrow/fb/floating-point.m
 			builder.addFieldInt16(0, precision, Precision.HALF);
 		}
 		static endFloatingPoint(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createFloatingPoint(builder, precision) {
 			FloatingPoint.startFloatingPoint(builder);
@@ -2377,12 +2212,11 @@ var init_floating_point = __esm({ "node_modules/apache-arrow/fb/floating-point.m
 			return FloatingPoint.endFloatingPoint(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/interval.mjs
-var Interval;
-var init_interval$2 = __esm({ "node_modules/apache-arrow/fb/interval.mjs"() {
+}));
+// node_modules/apache-arrow/fb/interval.mjs
+var import_flatbuffers$20, Interval;
+var init_interval$1 = __esmMin((() => {
+	import_flatbuffers$20 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	init_interval_unit();
 	Interval = class Interval {
 		constructor() {
@@ -2398,7 +2232,7 @@ var init_interval$2 = __esm({ "node_modules/apache-arrow/fb/interval.mjs"() {
 			return (obj || new Interval()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsInterval(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$20.SIZE_PREFIX_LENGTH);
 			return (obj || new Interval()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		unit() {
@@ -2412,8 +2246,7 @@ var init_interval$2 = __esm({ "node_modules/apache-arrow/fb/interval.mjs"() {
 			builder.addFieldInt16(0, unit, IntervalUnit.YEAR_MONTH);
 		}
 		static endInterval(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createInterval(builder, unit) {
 			Interval.startInterval(builder);
@@ -2421,12 +2254,11 @@ var init_interval$2 = __esm({ "node_modules/apache-arrow/fb/interval.mjs"() {
 			return Interval.endInterval(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/large-binary.mjs
-var LargeBinary$1;
-var init_large_binary = __esm({ "node_modules/apache-arrow/fb/large-binary.mjs"() {
+}));
+// node_modules/apache-arrow/fb/large-binary.mjs
+var import_flatbuffers$19, LargeBinary$1;
+var init_large_binary = __esmMin((() => {
+	import_flatbuffers$19 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	LargeBinary$1 = class LargeBinary$1 {
 		constructor() {
 			this.bb = null;
@@ -2441,27 +2273,25 @@ var init_large_binary = __esm({ "node_modules/apache-arrow/fb/large-binary.mjs"(
 			return (obj || new LargeBinary$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsLargeBinary(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$19.SIZE_PREFIX_LENGTH);
 			return (obj || new LargeBinary$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static startLargeBinary(builder) {
 			builder.startObject(0);
 		}
 		static endLargeBinary(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createLargeBinary(builder) {
 			LargeBinary$1.startLargeBinary(builder);
 			return LargeBinary$1.endLargeBinary(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/large-list.mjs
-var LargeList$1;
-var init_large_list = __esm({ "node_modules/apache-arrow/fb/large-list.mjs"() {
+}));
+// node_modules/apache-arrow/fb/large-list.mjs
+var import_flatbuffers$18, LargeList$1;
+var init_large_list = __esmMin((() => {
+	import_flatbuffers$18 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	LargeList$1 = class LargeList$1 {
 		constructor() {
 			this.bb = null;
@@ -2476,31 +2306,25 @@ var init_large_list = __esm({ "node_modules/apache-arrow/fb/large-list.mjs"() {
 			return (obj || new LargeList$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsLargeList(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$18.SIZE_PREFIX_LENGTH);
 			return (obj || new LargeList$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static startLargeList(builder) {
 			builder.startObject(0);
 		}
 		static endLargeList(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createLargeList(builder) {
 			LargeList$1.startLargeList(builder);
 			return LargeList$1.endLargeList(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/large-list-view.mjs
-var init_large_list_view = __esm({ "node_modules/apache-arrow/fb/large-list-view.mjs"() {} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/large-utf8.mjs
-var LargeUtf8$1;
-var init_large_utf8 = __esm({ "node_modules/apache-arrow/fb/large-utf8.mjs"() {
+}));
+// node_modules/apache-arrow/fb/large-utf8.mjs
+var import_flatbuffers$17, LargeUtf8$1;
+var init_large_utf8 = __esmMin((() => {
+	import_flatbuffers$17 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	LargeUtf8$1 = class LargeUtf8$1 {
 		constructor() {
 			this.bb = null;
@@ -2515,27 +2339,25 @@ var init_large_utf8 = __esm({ "node_modules/apache-arrow/fb/large-utf8.mjs"() {
 			return (obj || new LargeUtf8$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsLargeUtf8(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$17.SIZE_PREFIX_LENGTH);
 			return (obj || new LargeUtf8$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static startLargeUtf8(builder) {
 			builder.startObject(0);
 		}
 		static endLargeUtf8(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createLargeUtf8(builder) {
 			LargeUtf8$1.startLargeUtf8(builder);
 			return LargeUtf8$1.endLargeUtf8(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/list.mjs
-var List$1;
-var init_list$1 = __esm({ "node_modules/apache-arrow/fb/list.mjs"() {
+}));
+// node_modules/apache-arrow/fb/list.mjs
+var import_flatbuffers$16, List$1;
+var init_list = __esmMin((() => {
+	import_flatbuffers$16 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	List$1 = class List$1 {
 		constructor() {
 			this.bb = null;
@@ -2550,31 +2372,25 @@ var init_list$1 = __esm({ "node_modules/apache-arrow/fb/list.mjs"() {
 			return (obj || new List$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsList(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$16.SIZE_PREFIX_LENGTH);
 			return (obj || new List$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static startList(builder) {
 			builder.startObject(0);
 		}
 		static endList(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createList(builder) {
 			List$1.startList(builder);
 			return List$1.endList(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/list-view.mjs
-var init_list_view = __esm({ "node_modules/apache-arrow/fb/list-view.mjs"() {} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/map.mjs
-var Map$1;
-var init_map$2 = __esm({ "node_modules/apache-arrow/fb/map.mjs"() {
+}));
+// node_modules/apache-arrow/fb/map.mjs
+var import_flatbuffers$15, Map$1;
+var init_map$1 = __esmMin((() => {
+	import_flatbuffers$15 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	Map$1 = class Map$1 {
 		constructor() {
 			this.bb = null;
@@ -2589,7 +2405,7 @@ var init_map$2 = __esm({ "node_modules/apache-arrow/fb/map.mjs"() {
 			return (obj || new Map$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsMap(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$15.SIZE_PREFIX_LENGTH);
 			return (obj || new Map$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		/**
@@ -2606,8 +2422,7 @@ var init_map$2 = __esm({ "node_modules/apache-arrow/fb/map.mjs"() {
 			builder.addFieldInt8(0, +keysSorted, 0);
 		}
 		static endMap(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createMap(builder, keysSorted) {
 			Map$1.startMap(builder);
@@ -2615,12 +2430,11 @@ var init_map$2 = __esm({ "node_modules/apache-arrow/fb/map.mjs"() {
 			return Map$1.endMap(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/null.mjs
-var Null$1;
-var init_null$1 = __esm({ "node_modules/apache-arrow/fb/null.mjs"() {
+}));
+// node_modules/apache-arrow/fb/null.mjs
+var import_flatbuffers$14, Null$1;
+var init_null = __esmMin((() => {
+	import_flatbuffers$14 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	Null$1 = class Null$1 {
 		constructor() {
 			this.bb = null;
@@ -2635,31 +2449,25 @@ var init_null$1 = __esm({ "node_modules/apache-arrow/fb/null.mjs"() {
 			return (obj || new Null$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsNull(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$14.SIZE_PREFIX_LENGTH);
 			return (obj || new Null$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static startNull(builder) {
 			builder.startObject(0);
 		}
 		static endNull(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createNull(builder) {
 			Null$1.startNull(builder);
 			return Null$1.endNull(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/run-end-encoded.mjs
-var init_run_end_encoded = __esm({ "node_modules/apache-arrow/fb/run-end-encoded.mjs"() {} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/struct-.mjs
-var Struct_;
-var init_struct_ = __esm({ "node_modules/apache-arrow/fb/struct-.mjs"() {
+}));
+// node_modules/apache-arrow/fb/struct-.mjs
+var import_flatbuffers$13, Struct_;
+var init_struct_ = __esmMin((() => {
+	import_flatbuffers$13 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	Struct_ = class Struct_ {
 		constructor() {
 			this.bb = null;
@@ -2674,27 +2482,25 @@ var init_struct_ = __esm({ "node_modules/apache-arrow/fb/struct-.mjs"() {
 			return (obj || new Struct_()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsStruct_(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$13.SIZE_PREFIX_LENGTH);
 			return (obj || new Struct_()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static startStruct_(builder) {
 			builder.startObject(0);
 		}
 		static endStruct_(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createStruct_(builder) {
 			Struct_.startStruct_(builder);
 			return Struct_.endStruct_(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/time.mjs
-var Time;
-var init_time$1 = __esm({ "node_modules/apache-arrow/fb/time.mjs"() {
+}));
+// node_modules/apache-arrow/fb/time.mjs
+var import_flatbuffers$12, Time;
+var init_time = __esmMin((() => {
+	import_flatbuffers$12 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	init_time_unit();
 	Time = class Time {
 		constructor() {
@@ -2710,7 +2516,7 @@ var init_time$1 = __esm({ "node_modules/apache-arrow/fb/time.mjs"() {
 			return (obj || new Time()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsTime(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$12.SIZE_PREFIX_LENGTH);
 			return (obj || new Time()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		unit() {
@@ -2731,8 +2537,7 @@ var init_time$1 = __esm({ "node_modules/apache-arrow/fb/time.mjs"() {
 			builder.addFieldInt32(1, bitWidth, 32);
 		}
 		static endTime(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createTime(builder, unit, bitWidth) {
 			Time.startTime(builder);
@@ -2741,12 +2546,11 @@ var init_time$1 = __esm({ "node_modules/apache-arrow/fb/time.mjs"() {
 			return Time.endTime(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/timestamp.mjs
-var Timestamp;
-var init_timestamp$1 = __esm({ "node_modules/apache-arrow/fb/timestamp.mjs"() {
+}));
+// node_modules/apache-arrow/fb/timestamp.mjs
+var import_flatbuffers$11, Timestamp;
+var init_timestamp = __esmMin((() => {
+	import_flatbuffers$11 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	init_time_unit();
 	Timestamp = class Timestamp {
 		constructor() {
@@ -2762,7 +2566,7 @@ var init_timestamp$1 = __esm({ "node_modules/apache-arrow/fb/timestamp.mjs"() {
 			return (obj || new Timestamp()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsTimestamp(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$11.SIZE_PREFIX_LENGTH);
 			return (obj || new Timestamp()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		unit() {
@@ -2783,8 +2587,7 @@ var init_timestamp$1 = __esm({ "node_modules/apache-arrow/fb/timestamp.mjs"() {
 			builder.addFieldOffset(1, timezoneOffset, 0);
 		}
 		static endTimestamp(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createTimestamp(builder, unit, timezoneOffset) {
 			Timestamp.startTimestamp(builder);
@@ -2793,12 +2596,11 @@ var init_timestamp$1 = __esm({ "node_modules/apache-arrow/fb/timestamp.mjs"() {
 			return Timestamp.endTimestamp(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/union.mjs
-var Union;
-var init_union$1 = __esm({ "node_modules/apache-arrow/fb/union.mjs"() {
+}));
+// node_modules/apache-arrow/fb/union.mjs
+var import_flatbuffers$10, Union;
+var init_union = __esmMin((() => {
+	import_flatbuffers$10 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	init_union_mode();
 	Union = class Union {
 		constructor() {
@@ -2814,7 +2616,7 @@ var init_union$1 = __esm({ "node_modules/apache-arrow/fb/union.mjs"() {
 			return (obj || new Union()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsUnion(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$10.SIZE_PREFIX_LENGTH);
 			return (obj || new Union()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		mode() {
@@ -2851,8 +2653,7 @@ var init_union$1 = __esm({ "node_modules/apache-arrow/fb/union.mjs"() {
 			builder.startVector(4, numElems, 4);
 		}
 		static endUnion(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createUnion(builder, mode, typeIdsOffset) {
 			Union.startUnion(builder);
@@ -2861,12 +2662,11 @@ var init_union$1 = __esm({ "node_modules/apache-arrow/fb/union.mjs"() {
 			return Union.endUnion(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/utf8.mjs
-var Utf8$1;
-var init_utf8$1 = __esm({ "node_modules/apache-arrow/fb/utf8.mjs"() {
+}));
+// node_modules/apache-arrow/fb/utf8.mjs
+var import_flatbuffers$9, Utf8$1;
+var init_utf8 = __esmMin((() => {
+	import_flatbuffers$9 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	Utf8$1 = class Utf8$1 {
 		constructor() {
 			this.bb = null;
@@ -2881,27 +2681,25 @@ var init_utf8$1 = __esm({ "node_modules/apache-arrow/fb/utf8.mjs"() {
 			return (obj || new Utf8$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsUtf8(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$9.SIZE_PREFIX_LENGTH);
 			return (obj || new Utf8$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static startUtf8(builder) {
 			builder.startObject(0);
 		}
 		static endUtf8(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createUtf8(builder) {
 			Utf8$1.startUtf8(builder);
 			return Utf8$1.endUtf8(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/utf8-view.mjs
-var Utf8View$1;
-var init_utf8_view = __esm({ "node_modules/apache-arrow/fb/utf8-view.mjs"() {
+}));
+// node_modules/apache-arrow/fb/utf8-view.mjs
+var import_flatbuffers$8, Utf8View$1;
+var init_utf8_view = __esmMin((() => {
+	import_flatbuffers$8 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	Utf8View$1 = class Utf8View$1 {
 		constructor() {
 			this.bb = null;
@@ -2916,88 +2714,58 @@ var init_utf8_view = __esm({ "node_modules/apache-arrow/fb/utf8-view.mjs"() {
 			return (obj || new Utf8View$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsUtf8View(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$8.SIZE_PREFIX_LENGTH);
 			return (obj || new Utf8View$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static startUtf8View(builder) {
 			builder.startObject(0);
 		}
 		static endUtf8View(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createUtf8View(builder) {
 			Utf8View$1.startUtf8View(builder);
 			return Utf8View$1.endUtf8View(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/type.mjs
+}));
+// node_modules/apache-arrow/fb/type.mjs
 var Type$1;
-var init_type$1 = __esm({ "node_modules/apache-arrow/fb/type.mjs"() {
-	init_binary$1();
-	init_binary_view();
-	init_bool$1();
-	init_date$1();
-	init_decimal$1();
-	init_duration$1();
-	init_fixed_size_binary();
-	init_fixed_size_list();
-	init_floating_point();
-	init_int$2();
-	init_interval$2();
-	init_large_binary();
-	init_large_list();
-	init_large_list_view();
-	init_large_utf8();
-	init_list$1();
-	init_list_view();
-	init_map$2();
-	init_null$1();
-	init_run_end_encoded();
-	init_struct_();
-	init_time$1();
-	init_timestamp$1();
-	init_union$1();
-	init_utf8$1();
-	init_utf8_view();
-	(function(Type$2) {
-		Type$2[Type$2["NONE"] = 0] = "NONE";
-		Type$2[Type$2["Null"] = 1] = "Null";
-		Type$2[Type$2["Int"] = 2] = "Int";
-		Type$2[Type$2["FloatingPoint"] = 3] = "FloatingPoint";
-		Type$2[Type$2["Binary"] = 4] = "Binary";
-		Type$2[Type$2["Utf8"] = 5] = "Utf8";
-		Type$2[Type$2["Bool"] = 6] = "Bool";
-		Type$2[Type$2["Decimal"] = 7] = "Decimal";
-		Type$2[Type$2["Date"] = 8] = "Date";
-		Type$2[Type$2["Time"] = 9] = "Time";
-		Type$2[Type$2["Timestamp"] = 10] = "Timestamp";
-		Type$2[Type$2["Interval"] = 11] = "Interval";
-		Type$2[Type$2["List"] = 12] = "List";
-		Type$2[Type$2["Struct_"] = 13] = "Struct_";
-		Type$2[Type$2["Union"] = 14] = "Union";
-		Type$2[Type$2["FixedSizeBinary"] = 15] = "FixedSizeBinary";
-		Type$2[Type$2["FixedSizeList"] = 16] = "FixedSizeList";
-		Type$2[Type$2["Map"] = 17] = "Map";
-		Type$2[Type$2["Duration"] = 18] = "Duration";
-		Type$2[Type$2["LargeBinary"] = 19] = "LargeBinary";
-		Type$2[Type$2["LargeUtf8"] = 20] = "LargeUtf8";
-		Type$2[Type$2["LargeList"] = 21] = "LargeList";
-		Type$2[Type$2["RunEndEncoded"] = 22] = "RunEndEncoded";
-		Type$2[Type$2["BinaryView"] = 23] = "BinaryView";
-		Type$2[Type$2["Utf8View"] = 24] = "Utf8View";
-		Type$2[Type$2["ListView"] = 25] = "ListView";
-		Type$2[Type$2["LargeListView"] = 26] = "LargeListView";
+var init_type$1 = __esmMin((() => {
+	(function(Type) {
+		Type[Type["NONE"] = 0] = "NONE";
+		Type[Type["Null"] = 1] = "Null";
+		Type[Type["Int"] = 2] = "Int";
+		Type[Type["FloatingPoint"] = 3] = "FloatingPoint";
+		Type[Type["Binary"] = 4] = "Binary";
+		Type[Type["Utf8"] = 5] = "Utf8";
+		Type[Type["Bool"] = 6] = "Bool";
+		Type[Type["Decimal"] = 7] = "Decimal";
+		Type[Type["Date"] = 8] = "Date";
+		Type[Type["Time"] = 9] = "Time";
+		Type[Type["Timestamp"] = 10] = "Timestamp";
+		Type[Type["Interval"] = 11] = "Interval";
+		Type[Type["List"] = 12] = "List";
+		Type[Type["Struct_"] = 13] = "Struct_";
+		Type[Type["Union"] = 14] = "Union";
+		Type[Type["FixedSizeBinary"] = 15] = "FixedSizeBinary";
+		Type[Type["FixedSizeList"] = 16] = "FixedSizeList";
+		Type[Type["Map"] = 17] = "Map";
+		Type[Type["Duration"] = 18] = "Duration";
+		Type[Type["LargeBinary"] = 19] = "LargeBinary";
+		Type[Type["LargeUtf8"] = 20] = "LargeUtf8";
+		Type[Type["LargeList"] = 21] = "LargeList";
+		Type[Type["RunEndEncoded"] = 22] = "RunEndEncoded";
+		Type[Type["BinaryView"] = 23] = "BinaryView";
+		Type[Type["Utf8View"] = 24] = "Utf8View";
+		Type[Type["ListView"] = 25] = "ListView";
+		Type[Type["LargeListView"] = 26] = "LargeListView";
 	})(Type$1 || (Type$1 = {}));
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/field.mjs
-var Field$1;
-var init_field = __esm({ "node_modules/apache-arrow/fb/field.mjs"() {
+}));
+// node_modules/apache-arrow/fb/field.mjs
+var import_flatbuffers$7, Field$1;
+var init_field = __esmMin((() => {
+	import_flatbuffers$7 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	init_dictionary_encoding();
 	init_key_value();
 	init_type$1();
@@ -3015,7 +2783,7 @@ var init_field = __esm({ "node_modules/apache-arrow/fb/field.mjs"() {
 			return (obj || new Field$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsField(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$7.SIZE_PREFIX_LENGTH);
 			return (obj || new Field$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		name(optionalEncoding) {
@@ -3111,16 +2879,14 @@ var init_field = __esm({ "node_modules/apache-arrow/fb/field.mjs"() {
 			builder.startVector(4, numElems, 4);
 		}
 		static endField(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/schema.mjs
-var Schema$1;
-var init_schema$1 = __esm({ "node_modules/apache-arrow/fb/schema.mjs"() {
+}));
+// node_modules/apache-arrow/fb/schema.mjs
+var import_flatbuffers$6, Schema$1;
+var init_schema$1 = __esmMin((() => {
+	import_flatbuffers$6 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	init_endianness();
 	init_field();
 	init_key_value();
@@ -3138,7 +2904,7 @@ var init_schema$1 = __esm({ "node_modules/apache-arrow/fb/schema.mjs"() {
 			return (obj || new Schema$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsSchema(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$6.SIZE_PREFIX_LENGTH);
 			return (obj || new Schema$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		/**
@@ -3217,8 +2983,7 @@ var init_schema$1 = __esm({ "node_modules/apache-arrow/fb/schema.mjs"() {
 			builder.startVector(8, numElems, 8);
 		}
 		static endSchema(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static createSchema(builder, endianness, fieldsOffset, customMetadataOffset, featuresOffset) {
 			Schema$1.startSchema(builder);
@@ -3229,99 +2994,22 @@ var init_schema$1 = __esm({ "node_modules/apache-arrow/fb/schema.mjs"() {
 			return Schema$1.endSchema(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/sparse-matrix-compressed-axis.mjs
-var SparseMatrixCompressedAxis;
-var init_sparse_matrix_compressed_axis = __esm({ "node_modules/apache-arrow/fb/sparse-matrix-compressed-axis.mjs"() {
-	(function(SparseMatrixCompressedAxis$1) {
-		SparseMatrixCompressedAxis$1[SparseMatrixCompressedAxis$1["Row"] = 0] = "Row";
-		SparseMatrixCompressedAxis$1[SparseMatrixCompressedAxis$1["Column"] = 1] = "Column";
-	})(SparseMatrixCompressedAxis || (SparseMatrixCompressedAxis = {}));
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/sparse-matrix-index-csx.mjs
-var init_sparse_matrix_index_csx = __esm({ "node_modules/apache-arrow/fb/sparse-matrix-index-csx.mjs"() {
-	init_buffer$1();
-	init_int$2();
-	init_sparse_matrix_compressed_axis();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/sparse-tensor-index-coo.mjs
-var init_sparse_tensor_index_coo = __esm({ "node_modules/apache-arrow/fb/sparse-tensor-index-coo.mjs"() {
-	init_buffer$1();
-	init_int$2();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/sparse-tensor-index-csf.mjs
-var init_sparse_tensor_index_csf = __esm({ "node_modules/apache-arrow/fb/sparse-tensor-index-csf.mjs"() {
-	init_buffer$1();
-	init_int$2();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/sparse-tensor-index.mjs
-var SparseTensorIndex;
-var init_sparse_tensor_index = __esm({ "node_modules/apache-arrow/fb/sparse-tensor-index.mjs"() {
-	init_sparse_matrix_index_csx();
-	init_sparse_tensor_index_coo();
-	init_sparse_tensor_index_csf();
-	(function(SparseTensorIndex$1) {
-		SparseTensorIndex$1[SparseTensorIndex$1["NONE"] = 0] = "NONE";
-		SparseTensorIndex$1[SparseTensorIndex$1["SparseTensorIndexCOO"] = 1] = "SparseTensorIndexCOO";
-		SparseTensorIndex$1[SparseTensorIndex$1["SparseMatrixIndexCSX"] = 2] = "SparseMatrixIndexCSX";
-		SparseTensorIndex$1[SparseTensorIndex$1["SparseTensorIndexCSF"] = 3] = "SparseTensorIndexCSF";
-	})(SparseTensorIndex || (SparseTensorIndex = {}));
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/tensor-dim.mjs
-var init_tensor_dim = __esm({ "node_modules/apache-arrow/fb/tensor-dim.mjs"() {} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/sparse-tensor.mjs
-var init_sparse_tensor = __esm({ "node_modules/apache-arrow/fb/sparse-tensor.mjs"() {
-	init_buffer$1();
-	init_sparse_tensor_index();
-	init_tensor_dim();
-	init_type$1();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/tensor.mjs
-var init_tensor = __esm({ "node_modules/apache-arrow/fb/tensor.mjs"() {
-	init_buffer$1();
-	init_tensor_dim();
-	init_type$1();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/message-header.mjs
+}));
+// node_modules/apache-arrow/fb/message-header.mjs
 var MessageHeader;
-var init_message_header = __esm({ "node_modules/apache-arrow/fb/message-header.mjs"() {
-	init_dictionary_batch();
-	init_record_batch();
-	init_schema$1();
-	init_sparse_tensor();
-	init_tensor();
-	(function(MessageHeader$1) {
-		MessageHeader$1[MessageHeader$1["NONE"] = 0] = "NONE";
-		MessageHeader$1[MessageHeader$1["Schema"] = 1] = "Schema";
-		MessageHeader$1[MessageHeader$1["DictionaryBatch"] = 2] = "DictionaryBatch";
-		MessageHeader$1[MessageHeader$1["RecordBatch"] = 3] = "RecordBatch";
-		MessageHeader$1[MessageHeader$1["Tensor"] = 4] = "Tensor";
-		MessageHeader$1[MessageHeader$1["SparseTensor"] = 5] = "SparseTensor";
+var init_message_header = __esmMin((() => {
+	(function(MessageHeader) {
+		MessageHeader[MessageHeader["NONE"] = 0] = "NONE";
+		MessageHeader[MessageHeader["Schema"] = 1] = "Schema";
+		MessageHeader[MessageHeader["DictionaryBatch"] = 2] = "DictionaryBatch";
+		MessageHeader[MessageHeader["RecordBatch"] = 3] = "RecordBatch";
+		MessageHeader[MessageHeader["Tensor"] = 4] = "Tensor";
+		MessageHeader[MessageHeader["SparseTensor"] = 5] = "SparseTensor";
 	})(MessageHeader || (MessageHeader = {}));
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/enum.mjs
+}));
+// node_modules/apache-arrow/enum.mjs
 var Type, BufferType;
-var init_enum = __esm({ "node_modules/apache-arrow/enum.mjs"() {
+var init_enum = __esmMin((() => {
 	init_metadata_version();
 	init_union_mode();
 	init_precision();
@@ -3329,87 +3017,83 @@ var init_enum = __esm({ "node_modules/apache-arrow/enum.mjs"() {
 	init_time_unit();
 	init_interval_unit();
 	init_message_header();
-	(function(Type$2) {
-		Type$2[Type$2["NONE"] = 0] = "NONE";
-		Type$2[Type$2["Null"] = 1] = "Null";
-		Type$2[Type$2["Int"] = 2] = "Int";
-		Type$2[Type$2["Float"] = 3] = "Float";
-		Type$2[Type$2["Binary"] = 4] = "Binary";
-		Type$2[Type$2["Utf8"] = 5] = "Utf8";
-		Type$2[Type$2["Bool"] = 6] = "Bool";
-		Type$2[Type$2["Decimal"] = 7] = "Decimal";
-		Type$2[Type$2["Date"] = 8] = "Date";
-		Type$2[Type$2["Time"] = 9] = "Time";
-		Type$2[Type$2["Timestamp"] = 10] = "Timestamp";
-		Type$2[Type$2["Interval"] = 11] = "Interval";
-		Type$2[Type$2["List"] = 12] = "List";
-		Type$2[Type$2["Struct"] = 13] = "Struct";
-		Type$2[Type$2["Union"] = 14] = "Union";
-		Type$2[Type$2["FixedSizeBinary"] = 15] = "FixedSizeBinary";
-		Type$2[Type$2["FixedSizeList"] = 16] = "FixedSizeList";
-		Type$2[Type$2["Map"] = 17] = "Map";
-		Type$2[Type$2["Duration"] = 18] = "Duration";
-		Type$2[Type$2["LargeBinary"] = 19] = "LargeBinary";
-		Type$2[Type$2["LargeUtf8"] = 20] = "LargeUtf8";
-		Type$2[Type$2["LargeList"] = 21] = "LargeList";
-		Type$2[Type$2["BinaryView"] = 23] = "BinaryView";
-		Type$2[Type$2["Utf8View"] = 24] = "Utf8View";
-		Type$2[Type$2["Dictionary"] = -1] = "Dictionary";
-		Type$2[Type$2["Int8"] = -2] = "Int8";
-		Type$2[Type$2["Int16"] = -3] = "Int16";
-		Type$2[Type$2["Int32"] = -4] = "Int32";
-		Type$2[Type$2["Int64"] = -5] = "Int64";
-		Type$2[Type$2["Uint8"] = -6] = "Uint8";
-		Type$2[Type$2["Uint16"] = -7] = "Uint16";
-		Type$2[Type$2["Uint32"] = -8] = "Uint32";
-		Type$2[Type$2["Uint64"] = -9] = "Uint64";
-		Type$2[Type$2["Float16"] = -10] = "Float16";
-		Type$2[Type$2["Float32"] = -11] = "Float32";
-		Type$2[Type$2["Float64"] = -12] = "Float64";
-		Type$2[Type$2["DateDay"] = -13] = "DateDay";
-		Type$2[Type$2["DateMillisecond"] = -14] = "DateMillisecond";
-		Type$2[Type$2["TimestampSecond"] = -15] = "TimestampSecond";
-		Type$2[Type$2["TimestampMillisecond"] = -16] = "TimestampMillisecond";
-		Type$2[Type$2["TimestampMicrosecond"] = -17] = "TimestampMicrosecond";
-		Type$2[Type$2["TimestampNanosecond"] = -18] = "TimestampNanosecond";
-		Type$2[Type$2["TimeSecond"] = -19] = "TimeSecond";
-		Type$2[Type$2["TimeMillisecond"] = -20] = "TimeMillisecond";
-		Type$2[Type$2["TimeMicrosecond"] = -21] = "TimeMicrosecond";
-		Type$2[Type$2["TimeNanosecond"] = -22] = "TimeNanosecond";
-		Type$2[Type$2["DenseUnion"] = -23] = "DenseUnion";
-		Type$2[Type$2["SparseUnion"] = -24] = "SparseUnion";
-		Type$2[Type$2["IntervalDayTime"] = -25] = "IntervalDayTime";
-		Type$2[Type$2["IntervalYearMonth"] = -26] = "IntervalYearMonth";
-		Type$2[Type$2["DurationSecond"] = -27] = "DurationSecond";
-		Type$2[Type$2["DurationMillisecond"] = -28] = "DurationMillisecond";
-		Type$2[Type$2["DurationMicrosecond"] = -29] = "DurationMicrosecond";
-		Type$2[Type$2["DurationNanosecond"] = -30] = "DurationNanosecond";
-		Type$2[Type$2["IntervalMonthDayNano"] = -31] = "IntervalMonthDayNano";
+	(function(Type) {
+		Type[Type["NONE"] = 0] = "NONE";
+		Type[Type["Null"] = 1] = "Null";
+		Type[Type["Int"] = 2] = "Int";
+		Type[Type["Float"] = 3] = "Float";
+		Type[Type["Binary"] = 4] = "Binary";
+		Type[Type["Utf8"] = 5] = "Utf8";
+		Type[Type["Bool"] = 6] = "Bool";
+		Type[Type["Decimal"] = 7] = "Decimal";
+		Type[Type["Date"] = 8] = "Date";
+		Type[Type["Time"] = 9] = "Time";
+		Type[Type["Timestamp"] = 10] = "Timestamp";
+		Type[Type["Interval"] = 11] = "Interval";
+		Type[Type["List"] = 12] = "List";
+		Type[Type["Struct"] = 13] = "Struct";
+		Type[Type["Union"] = 14] = "Union";
+		Type[Type["FixedSizeBinary"] = 15] = "FixedSizeBinary";
+		Type[Type["FixedSizeList"] = 16] = "FixedSizeList";
+		Type[Type["Map"] = 17] = "Map";
+		Type[Type["Duration"] = 18] = "Duration";
+		Type[Type["LargeBinary"] = 19] = "LargeBinary";
+		Type[Type["LargeUtf8"] = 20] = "LargeUtf8";
+		Type[Type["LargeList"] = 21] = "LargeList";
+		Type[Type["BinaryView"] = 23] = "BinaryView";
+		Type[Type["Utf8View"] = 24] = "Utf8View";
+		Type[Type["Dictionary"] = -1] = "Dictionary";
+		Type[Type["Int8"] = -2] = "Int8";
+		Type[Type["Int16"] = -3] = "Int16";
+		Type[Type["Int32"] = -4] = "Int32";
+		Type[Type["Int64"] = -5] = "Int64";
+		Type[Type["Uint8"] = -6] = "Uint8";
+		Type[Type["Uint16"] = -7] = "Uint16";
+		Type[Type["Uint32"] = -8] = "Uint32";
+		Type[Type["Uint64"] = -9] = "Uint64";
+		Type[Type["Float16"] = -10] = "Float16";
+		Type[Type["Float32"] = -11] = "Float32";
+		Type[Type["Float64"] = -12] = "Float64";
+		Type[Type["DateDay"] = -13] = "DateDay";
+		Type[Type["DateMillisecond"] = -14] = "DateMillisecond";
+		Type[Type["TimestampSecond"] = -15] = "TimestampSecond";
+		Type[Type["TimestampMillisecond"] = -16] = "TimestampMillisecond";
+		Type[Type["TimestampMicrosecond"] = -17] = "TimestampMicrosecond";
+		Type[Type["TimestampNanosecond"] = -18] = "TimestampNanosecond";
+		Type[Type["TimeSecond"] = -19] = "TimeSecond";
+		Type[Type["TimeMillisecond"] = -20] = "TimeMillisecond";
+		Type[Type["TimeMicrosecond"] = -21] = "TimeMicrosecond";
+		Type[Type["TimeNanosecond"] = -22] = "TimeNanosecond";
+		Type[Type["DenseUnion"] = -23] = "DenseUnion";
+		Type[Type["SparseUnion"] = -24] = "SparseUnion";
+		Type[Type["IntervalDayTime"] = -25] = "IntervalDayTime";
+		Type[Type["IntervalYearMonth"] = -26] = "IntervalYearMonth";
+		Type[Type["DurationSecond"] = -27] = "DurationSecond";
+		Type[Type["DurationMillisecond"] = -28] = "DurationMillisecond";
+		Type[Type["DurationMicrosecond"] = -29] = "DurationMicrosecond";
+		Type[Type["DurationNanosecond"] = -30] = "DurationNanosecond";
+		Type[Type["IntervalMonthDayNano"] = -31] = "IntervalMonthDayNano";
 	})(Type || (Type = {}));
-	(function(BufferType$1) {
+	(function(BufferType) {
 		/**
 		* used in List type, Dense Union and variable length primitive types (String, Binary)
 		*/
-		BufferType$1[BufferType$1["OFFSET"] = 0] = "OFFSET";
+		BufferType[BufferType["OFFSET"] = 0] = "OFFSET";
 		/**
 		* actual data, either fixed width primitive types in slots or variable width delimited by an OFFSET vector
 		*/
-		BufferType$1[BufferType$1["DATA"] = 1] = "DATA";
+		BufferType[BufferType["DATA"] = 1] = "DATA";
 		/**
 		* Bit vector indicating if each value is null
 		*/
-		BufferType$1[BufferType$1["VALIDITY"] = 2] = "VALIDITY";
+		BufferType[BufferType["VALIDITY"] = 2] = "VALIDITY";
 		/**
 		* Type vector used in Union type
 		*/
-		BufferType$1[BufferType$1["TYPE"] = 3] = "TYPE";
+		BufferType[BufferType["TYPE"] = 3] = "TYPE";
 	})(BufferType || (BufferType = {}));
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/util/pretty.mjs
-var pretty_exports = {};
-__export(pretty_exports, { valueToString: () => valueToString });
+}));
+// node_modules/apache-arrow/util/pretty.mjs
 /** @ignore */
 function valueToString(x) {
 	if (x === null) return "null";
@@ -3421,18 +3105,16 @@ function valueToString(x) {
 	}
 	if (typeof x[Symbol.toPrimitive] === "function") return x[Symbol.toPrimitive]("string");
 	if (ArrayBuffer.isView(x)) {
-		if (x instanceof BigInt64Array || x instanceof BigUint64Array) return `[${[...x].map((x$1) => valueToString(x$1))}]`;
+		if (x instanceof BigInt64Array || x instanceof BigUint64Array) return `[${[...x].map((x) => valueToString(x))}]`;
 		return `[${x}]`;
 	}
 	return ArrayBuffer.isView(x) ? `[${x}]` : JSON.stringify(x, (_, y) => typeof y === "bigint" ? `${y}` : y);
 }
 var undf;
-var init_pretty = __esm({ "node_modules/apache-arrow/util/pretty.mjs"() {
+var init_pretty = __esmMin((() => {
 	undf = void 0;
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/util/bigint.mjs
+}));
+// node_modules/apache-arrow/util/bigint.mjs
 /**
 * Converts an integer as a number or bigint to a number, throwing an error if the input cannot safely be represented as a number.
 */
@@ -3452,18 +3134,8 @@ function bigIntToNumber(number) {
 function divideBigInts(number, divisor) {
 	return bigIntToNumber(number / divisor) + bigIntToNumber(number % divisor) / bigIntToNumber(divisor);
 }
-var init_bigint = __esm({ "node_modules/apache-arrow/util/bigint.mjs"() {} });
-
-//#endregion
-//#region node_modules/apache-arrow/util/bn.mjs
-var bn_exports = {};
-__export(bn_exports, {
-	BN: () => BN,
-	bigNumToBigInt: () => bigNumToBigInt,
-	bigNumToNumber: () => bigNumToNumber,
-	bigNumToString: () => bigNumToString,
-	isArrowBigNumSymbol: () => isArrowBigNumSymbol
-});
+__esmMin((() => {}));
+// node_modules/apache-arrow/util/bn.mjs
 /** @ignore */
 function BigNum(x, ...xs) {
 	if (xs.length === 0) return Object.setPrototypeOf(toArrayBufferView(this["TypedArray"], x), this.constructor.prototype);
@@ -3499,21 +3171,16 @@ function bigNumToNumber(bn, scale) {
 		const remainder = negative ? -(number % denominator) : number % denominator;
 		const integerPart = bigIntToNumber(quotient);
 		const fractionPart = `${remainder}`.padStart(scale, "0");
-		const sign = negative && integerPart === 0 ? "-" : "";
-		return +`${sign}${integerPart}.${fractionPart}`;
+		return +`${negative && integerPart === 0 ? "-" : ""}${integerPart}.${fractionPart}`;
 	}
 	return bigIntToNumber(number);
 }
 /** @ignore */
 function bigNumToString(a) {
-	if (a.byteLength === 8) {
-		const bigIntArray = new a["BigIntArray"](a.buffer, a.byteOffset, 1);
-		return `${bigIntArray[0]}`;
-	}
+	if (a.byteLength === 8) return `${new a["BigIntArray"](a.buffer, a.byteOffset, 1)[0]}`;
 	if (!a["signed"]) return unsignedBigNumToString(a);
 	let array = new Uint16Array(a.buffer, a.byteOffset, a.byteLength / 2);
-	const highOrderWord = new Int16Array([array.at(-1)])[0];
-	if (highOrderWord >= 0) return unsignedBigNumToString(a);
+	if (new Int16Array([array.at(-1)])[0] >= 0) return unsignedBigNumToString(a);
 	array = array.slice();
 	let carry = 1;
 	for (let i = 0; i < array.length; i++) {
@@ -3522,20 +3189,17 @@ function bigNumToString(a) {
 		array[i] = updated;
 		carry &= elem === 0 ? 1 : 0;
 	}
-	const negated = unsignedBigNumToString(array);
-	return `-${negated}`;
+	return `-${unsignedBigNumToString(array)}`;
 }
 /** @ignore */
 function bigNumToBigInt(a) {
-	if (a.byteLength === 8) {
-		const bigIntArray = new a["BigIntArray"](a.buffer, a.byteOffset, 1);
-		return bigIntArray[0];
-	} else return bigNumToString(a);
+	if (a.byteLength === 8) return new a["BigIntArray"](a.buffer, a.byteOffset, 1)[0];
+	else return bigNumToString(a);
 }
 /** @ignore */
 function unsignedBigNumToString(a) {
 	let digits = "";
-	const base64 = new Uint32Array(2);
+	const base64 = /* @__PURE__ */ new Uint32Array(2);
 	let base32 = new Uint16Array(a.buffer, a.byteOffset, a.byteLength / 2);
 	const checks = new Uint32Array((base32 = new Uint16Array(base32).reverse()).buffer);
 	let i = -1;
@@ -3551,10 +3215,9 @@ function unsignedBigNumToString(a) {
 	} while (checks[0] || checks[1] || checks[2] || checks[3]);
 	return digits !== null && digits !== void 0 ? digits : `0`;
 }
-var isArrowBigNumSymbol, TWO_TO_THE_64, TWO_TO_THE_64_MINUS_1, BN;
-var init_bn = __esm({ "node_modules/apache-arrow/util/bn.mjs"() {
-	init_buffer$2();
-	init_bigint();
+var isArrowBigNumSymbol, TWO_TO_THE_64_MINUS_1, BN;
+var init_bn = __esmMin((() => {
+	init_buffer$1();
 	isArrowBigNumSymbol = Symbol.for("isArrowBigNum");
 	BigNum.prototype[isArrowBigNumSymbol] = true;
 	BigNum.prototype.toJSON = function() {
@@ -3595,8 +3258,7 @@ var init_bn = __esm({ "node_modules/apache-arrow/util/bn.mjs"() {
 		"TypedArray": Uint32Array,
 		"BigIntArray": BigUint64Array
 	});
-	TWO_TO_THE_64 = BigInt(4294967296) * BigInt(4294967296);
-	TWO_TO_THE_64_MINUS_1 = TWO_TO_THE_64 - BigInt(1);
+	TWO_TO_THE_64_MINUS_1 = BigInt(4294967296) * BigInt(4294967296) - BigInt(1);
 	BN = class BN {
 		/** @nocollapse */
 		static new(num, isSigned) {
@@ -3629,19 +3291,16 @@ var init_bn = __esm({ "node_modules/apache-arrow/util/bn.mjs"() {
 			return BN.new(num, isSigned);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/type.mjs
+}));
+// node_modules/apache-arrow/type.mjs
 /** @ignore */
 function strideForType(type) {
 	const t = type;
 	switch (type.typeId) {
 		case Type.Decimal: return type.bitWidth / 32;
-		case Type.Interval: {
+		case Type.Interval:
 			if (t.unit === IntervalUnit.MONTH_DAY_NANO) return 4;
 			return 1 + t.unit;
-		}
 		case Type.BinaryView:
 		case Type.Utf8View: return 16;
 		case Type.FixedSizeList: return t.listSize;
@@ -3649,9 +3308,8 @@ function strideForType(type) {
 		default: return 1;
 	}
 }
-var _a$3, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, kDataTypeSymbol, DataType, Null, Int_, Int8, Int16, Int32, Int64, Uint8, Uint16, Uint32, Uint64, Float, Float16, Float32, Float64, Binary, BinaryView, LargeBinary, Utf8, Utf8View, LargeUtf8, Bool, Decimal, Date_, Time_, Timestamp_, Interval_, Duration, List, LargeList, Struct, Union_, FixedSizeBinary, FixedSizeList, Map_, getId, Dictionary;
-var init_type = __esm({ "node_modules/apache-arrow/type.mjs"() {
-	init_bigint();
+var _a$3, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, kDataTypeSymbol, DataType, Null, Int_, Int8, Int16, Int32, Int64$1, Uint8, Uint16, Uint32, Uint64$1, Float, Float16, Float32, Float64, Binary, BinaryView, LargeBinary, Utf8, Utf8View, LargeUtf8, Bool, Decimal, Date_, Time_, Timestamp_, Interval_, Duration, List, LargeList, Struct, Union_, FixedSizeBinary, FixedSizeList, Map_, getId, Dictionary;
+var init_type = __esmMin((() => {
 	init_enum();
 	kDataTypeSymbol = Symbol.for("apache-arrow/DataType");
 	DataType = class DataType {
@@ -3816,7 +3474,7 @@ var init_type = __esm({ "node_modules/apache-arrow/type.mjs"() {
 			return Int32Array;
 		}
 	};
-	Int64 = class extends Int_ {
+	Int64$1 = class extends Int_ {
 		constructor() {
 			super(true, 64);
 		}
@@ -3848,7 +3506,7 @@ var init_type = __esm({ "node_modules/apache-arrow/type.mjs"() {
 			return Uint32Array;
 		}
 	};
-	Uint64 = class extends Int_ {
+	Uint64$1 = class extends Int_ {
 		constructor() {
 			super(false, 64);
 		}
@@ -3859,11 +3517,11 @@ var init_type = __esm({ "node_modules/apache-arrow/type.mjs"() {
 	Object.defineProperty(Int8.prototype, "ArrayType", { value: Int8Array });
 	Object.defineProperty(Int16.prototype, "ArrayType", { value: Int16Array });
 	Object.defineProperty(Int32.prototype, "ArrayType", { value: Int32Array });
-	Object.defineProperty(Int64.prototype, "ArrayType", { value: BigInt64Array });
+	Object.defineProperty(Int64$1.prototype, "ArrayType", { value: BigInt64Array });
 	Object.defineProperty(Uint8.prototype, "ArrayType", { value: Uint8Array });
 	Object.defineProperty(Uint16.prototype, "ArrayType", { value: Uint16Array });
 	Object.defineProperty(Uint32.prototype, "ArrayType", { value: Uint32Array });
-	Object.defineProperty(Uint64.prototype, "ArrayType", { value: BigUint64Array });
+	Object.defineProperty(Uint64$1.prototype, "ArrayType", { value: BigUint64Array });
 	Float = class extends DataType {
 		constructor(precision) {
 			super(Type.Float);
@@ -4297,10 +3955,8 @@ var init_type = __esm({ "node_modules/apache-arrow/type.mjs"() {
 		proto.dictionary = null;
 		return proto[Symbol.toStringTag] = "Dictionary";
 	})(Dictionary.prototype);
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/visitor.mjs
+}));
+// node_modules/apache-arrow/visitor.mjs
 /** @ignore */
 function getVisitFn(visitor, node, throwIfNotFound = true) {
 	if (typeof node === "number") return getVisitFnByTypeId(visitor, node, throwIfNotFound);
@@ -4472,9 +4128,7 @@ function getVisitFnByTypeId(visitor, dtype, throwIfNotFound = true) {
 		case Type.FixedSizeList:
 			fn = visitor.visitFixedSizeList;
 			break;
-		case Type.Map:
-			fn = visitor.visitMap;
-			break;
+		case Type.Map: fn = visitor.visitMap;
 	}
 	if (typeof fn === "function") return fn;
 	if (!throwIfNotFound) return () => null;
@@ -4563,7 +4217,7 @@ function inferDType(type) {
 	throw new Error(`Unrecognized type '${Type[type.typeId]}'`);
 }
 var Visitor;
-var init_visitor = __esm({ "node_modules/apache-arrow/visitor.mjs"() {
+var init_visitor = __esmMin((() => {
 	init_enum();
 	init_type();
 	Visitor = class {
@@ -4683,15 +4337,8 @@ var init_visitor = __esm({ "node_modules/apache-arrow/visitor.mjs"() {
 	Visitor.prototype.visitDurationMillisecond = null;
 	Visitor.prototype.visitDurationMicrosecond = null;
 	Visitor.prototype.visitDurationNanosecond = null;
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/util/math.mjs
-var math_exports = {};
-__export(math_exports, {
-	float64ToUint16: () => float64ToUint16,
-	uint16ToFloat64: () => uint16ToFloat64
-});
+}));
+// node_modules/apache-arrow/util/math.mjs
 /**
 * Convert uint16 (logically a float16) to a JS float64. Inspired by numpy's `npy_half_to_double`:
 * https://github.com/numpy/numpy/blob/5a5987291dc95376bb098be8d8e5391e89e77a2c/numpy/core/src/npymath/halffloat.c#L29
@@ -4704,7 +4351,7 @@ function uint16ToFloat64(h) {
 	const sigf = (h & 1023) / 1024;
 	const sign = Math.pow(-1, (h & 32768) >> 15);
 	switch (expo) {
-		case 31: return sign * (sigf ? Number.NaN : Infinity);
+		case 31: return sign * (sigf ? NaN : 1 / 0);
 		case 0: return sign * (sigf ? 6103515625e-14 * sigf : 0);
 	}
 	return sign * Math.pow(2, expo - 15) * (1 + sigf);
@@ -4719,43 +4366,41 @@ function uint16ToFloat64(h) {
 function float64ToUint16(d) {
 	if (d !== d) return 32256;
 	f64[0] = d;
-	const sign = (u32[1] & 2147483648) >> 16 & 65535;
-	let expo = u32[1] & 2146435072, sigf = 0;
-	if (expo >= 1089470464) if (u32[0] > 0) expo = 31744;
-	else {
-		expo = (expo & 2080374784) >> 16;
-		sigf = (u32[1] & 1048575) >> 10;
-	}
-	else if (expo <= 1056964608) {
-		sigf = 1048576 + (u32[1] & 1048575);
+	const sign = (u32[1] & 0x80000000) >> 16 & 65535;
+	let expo = u32[1] & 0x7ff00000, sigf = 0;
+	if (expo >= 0x40f00000) {
+		if (u32[0] > 0) expo = 31744;
+		else {
+			expo = (expo & 0x7c000000) >> 16;
+			sigf = (u32[1] & 0xfffff) >> 10;
+		}
+	} else if (expo <= 0x3f000000) {
+		sigf = 1048576 + (u32[1] & 0xfffff);
 		sigf = 1048576 + (sigf << (expo >> 20) - 998) >> 21;
 		expo = 0;
 	} else {
-		expo = expo - 1056964608 >> 10;
-		sigf = (u32[1] & 1048575) + 512 >> 10;
+		expo = expo - 0x3f000000 >> 10;
+		sigf = (u32[1] & 0xfffff) + 512 >> 10;
 	}
 	return sign | expo | sigf & 65535;
 }
 var f64, u32;
-var init_math = __esm({ "node_modules/apache-arrow/util/math.mjs"() {
-	f64 = new Float64Array(1);
+var init_math = __esmMin((() => {
+	f64 = /* @__PURE__ */ new Float64Array(1);
 	u32 = new Uint32Array(f64.buffer);
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/visitor/set.mjs
+}));
+// node_modules/apache-arrow/visitor/set.mjs
 /** @ignore */
 function wrapSet(fn) {
 	return (data, _1, _2) => {
 		if (data.setValid(_1, _2 != null)) return fn(data, _1, _2);
 	};
 }
-var SetVisitor, setEpochMsToDays, setVariableWidthBytes, setBool$1, setInt, setFloat, setFloat16, setAnyFloat, setDateDay, setDateMillisecond, setFixedSizeBinary, setBinary, ensureWritableVariadicBuffers, setBinaryViewBytes, setBinaryView, setUtf8, setUtf8View, setDate, setTimestampSecond, setTimestampMillisecond, setTimestampMicrosecond, setTimestampNanosecond, setTimestamp, setTimeSecond, setTimeMillisecond, setTimeMicrosecond, setTimeNanosecond, setTime, setDecimal, setList, setMap, _setStructArrayValue, _setStructVectorValue, _setStructMapValue, _setStructObjectValue, setStruct, setUnion, setDenseUnion, setSparseUnion, setDictionary, setIntervalValue, setIntervalDayTime, setIntervalYearMonth, setIntervalMonthDayNano, setDurationSecond, setDurationMillisecond, setDurationMicrosecond, setDurationNanosecond, setDuration, setFixedSizeList, instance$1;
-var init_set = __esm({ "node_modules/apache-arrow/visitor/set.mjs"() {
+var SetVisitor, setEpochMsToDays, setVariableWidthBytes, setBool, setInt, setFloat, setFloat16, setAnyFloat, setDateDay, setDateMillisecond, setFixedSizeBinary, setBinary, ensureWritableVariadicBuffers, setBinaryViewBytes, setBinaryView, setUtf8, setUtf8View, setDate, setTimestampSecond, setTimestampMillisecond, setTimestampMicrosecond, setTimestampNanosecond, setTimestamp, setTimeSecond, setTimeMillisecond, setTimeMicrosecond, setTimeNanosecond, setTime, setDecimal, setList, setMap, _setStructArrayValue, _setStructVectorValue, _setStructMapValue, _setStructObjectValue, setStruct, setUnion, setDenseUnion, setSparseUnion, setDictionary, setIntervalValue, setIntervalDayTime, setIntervalYearMonth, setIntervalMonthDayNano, setDurationSecond, setDurationMillisecond, setDurationMicrosecond, setDurationNanosecond, setDuration, setFixedSizeList, instance$5;
+var init_set = __esmMin((() => {
 	init_vector();
 	init_visitor();
-	init_bigint();
-	init_utf8$2();
+	init_utf8$1();
 	init_math();
 	init_enum();
 	init_type();
@@ -4770,7 +4415,7 @@ var init_set = __esm({ "node_modules/apache-arrow/visitor/set.mjs"() {
 			values.set(value.subarray(0, y - x), x);
 		}
 	};
-	setBool$1 = ({ offset, values }, index, val) => {
+	setBool = ({ offset, values }, index, val) => {
 		const idx = offset + index;
 		val ? values[idx >> 3] |= 1 << idx % 8 : values[idx >> 3] &= ~(1 << idx % 8);
 	};
@@ -4809,7 +4454,7 @@ var init_set = __esm({ "node_modules/apache-arrow/visitor/set.mjs"() {
 		return buffers;
 	};
 	setBinaryViewBytes = (data, index, bytes) => {
-		var _a$4, _b$1, _c$1, _d$1;
+		var _a, _b, _c, _d;
 		const views = data.values;
 		if (!views) throw new Error("BinaryView data is missing view buffer");
 		const elementWidth = BinaryView.ELEMENT_WIDTH;
@@ -4824,7 +4469,7 @@ var init_set = __esm({ "node_modules/apache-arrow/visitor/set.mjs"() {
 			views.set(bytes, viewOffset + BinaryView.INLINE_OFFSET);
 			return;
 		}
-		const prefix = ((_a$4 = bytes[0]) !== null && _a$4 !== void 0 ? _a$4 : 0) | ((_b$1 = bytes[1]) !== null && _b$1 !== void 0 ? _b$1 : 0) << 8 | ((_c$1 = bytes[2]) !== null && _c$1 !== void 0 ? _c$1 : 0) << 16 | ((_d$1 = bytes[3]) !== null && _d$1 !== void 0 ? _d$1 : 0) << 24;
+		const prefix = ((_a = bytes[0]) !== null && _a !== void 0 ? _a : 0) | ((_b = bytes[1]) !== null && _b !== void 0 ? _b : 0) << 8 | ((_c = bytes[2]) !== null && _c !== void 0 ? _c : 0) << 16 | ((_d = bytes[3]) !== null && _d !== void 0 ? _d : 0) << 24;
 		view.setUint32(BinaryView.INLINE_OFFSET, prefix >>> 0, true);
 		const buffers = ensureWritableVariadicBuffers(data);
 		const copy = bytes.slice();
@@ -4890,7 +4535,7 @@ var init_set = __esm({ "node_modules/apache-arrow/visitor/set.mjs"() {
 	setList = (data, index, value) => {
 		const values = data.children[0];
 		const valueOffsets = data.valueOffsets;
-		const set = instance$1.getVisitFn(values);
+		const set = instance$5.getVisitFn(values);
 		const begin = bigIntToNumber(valueOffsets[index]);
 		const end = bigIntToNumber(valueOffsets[index + 1]);
 		if (Array.isArray(value)) for (let idx = -1, itr = begin; itr < end;) set(values, itr++, value[++idx]);
@@ -4899,7 +4544,7 @@ var init_set = __esm({ "node_modules/apache-arrow/visitor/set.mjs"() {
 	setMap = (data, index, value) => {
 		const values = data.children[0];
 		const { valueOffsets } = data;
-		const set = instance$1.getVisitFn(values);
+		const set = instance$5.getVisitFn(values);
 		let { [index]: idx, [index + 1]: end } = valueOffsets;
 		const entries = value instanceof Map ? value.entries() : Object.entries(value);
 		for (const val of entries) {
@@ -4912,7 +4557,7 @@ var init_set = __esm({ "node_modules/apache-arrow/visitor/set.mjs"() {
 	_setStructMapValue = (o, v) => (set, c, f, _) => c && set(c, o, v.get(f.name));
 	_setStructObjectValue = (o, v) => (set, c, f, _) => c && set(c, o, v[f.name]);
 	setStruct = (data, index, value) => {
-		const childSetters = data.type.children.map((f) => instance$1.getVisitFn(f.type));
+		const childSetters = data.type.children.map((f) => instance$5.getVisitFn(f.type));
 		const set = value instanceof Map ? _setStructMapValue(index, value) : value instanceof Vector ? _setStructVectorValue(index, value) : Array.isArray(value) ? _setStructArrayValue(index, value) : _setStructObjectValue(index, value);
 		data.type.children.forEach((f, i) => set(childSetters[i], data.children[i], f, i));
 	};
@@ -4922,16 +4567,16 @@ var init_set = __esm({ "node_modules/apache-arrow/visitor/set.mjs"() {
 	setDenseUnion = (data, index, value) => {
 		const childIndex = data.type.typeIdToChildIndex[data.typeIds[index]];
 		const child = data.children[childIndex];
-		instance$1.visit(child, data.valueOffsets[index], value);
+		instance$5.visit(child, data.valueOffsets[index], value);
 	};
 	setSparseUnion = (data, index, value) => {
 		const childIndex = data.type.typeIdToChildIndex[data.typeIds[index]];
 		const child = data.children[childIndex];
-		instance$1.visit(child, index, value);
+		instance$5.visit(child, index, value);
 	};
 	setDictionary = (data, index, value) => {
-		var _a$4;
-		(_a$4 = data.dictionary) === null || _a$4 === void 0 || _a$4.set(data.values[index], value);
+		var _a;
+		(_a = data.dictionary) === null || _a === void 0 || _a.set(data.values[index], value);
 	};
 	setIntervalValue = (data, index, value) => {
 		switch (data.type.unit) {
@@ -4972,11 +4617,11 @@ var init_set = __esm({ "node_modules/apache-arrow/visitor/set.mjs"() {
 	setFixedSizeList = (data, index, value) => {
 		const { stride } = data;
 		const child = data.children[0];
-		const set = instance$1.getVisitFn(child);
+		const set = instance$5.getVisitFn(child);
 		if (Array.isArray(value)) for (let idx = -1, offset = index * stride; ++idx < stride;) set(child, offset + idx, value[idx]);
 		else for (let idx = -1, offset = index * stride; ++idx < stride;) set(child, offset + idx, value.get(idx));
 	};
-	SetVisitor.prototype.visitBool = wrapSet(setBool$1);
+	SetVisitor.prototype.visitBool = wrapSet(setBool);
 	SetVisitor.prototype.visitInt = wrapSet(setInt);
 	SetVisitor.prototype.visitInt8 = wrapSet(setInt);
 	SetVisitor.prototype.visitInt16 = wrapSet(setInt);
@@ -5029,13 +4674,11 @@ var init_set = __esm({ "node_modules/apache-arrow/visitor/set.mjs"() {
 	SetVisitor.prototype.visitDurationNanosecond = wrapSet(setDurationNanosecond);
 	SetVisitor.prototype.visitFixedSizeList = wrapSet(setFixedSizeList);
 	SetVisitor.prototype.visitMap = wrapSet(setMap);
-	instance$1 = new SetVisitor();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/row/struct.mjs
+	instance$5 = new SetVisitor();
+}));
+// node_modules/apache-arrow/row/struct.mjs
 var kParent, kRowIndex, StructRow, StructRowIterator, StructRowProxyHandler, structRowProxyHandler;
-var init_struct$1 = __esm({ "node_modules/apache-arrow/row/struct.mjs"() {
+var init_struct = __esmMin((() => {
 	init_pretty();
 	init_get();
 	init_set();
@@ -5055,7 +4698,7 @@ var init_struct$1 = __esm({ "node_modules/apache-arrow/row/struct.mjs"() {
 			const parent = this[kParent];
 			const keys = parent.type.children;
 			const json = {};
-			for (let j = -1, n = keys.length; ++j < n;) json[keys[j].name] = instance.visit(parent.children[j], i);
+			for (let j = -1, n = keys.length; ++j < n;) json[keys[j].name] = instance$4.visit(parent.children[j], i);
 			return json;
 		}
 		toString() {
@@ -5085,7 +4728,7 @@ var init_struct$1 = __esm({ "node_modules/apache-arrow/row/struct.mjs"() {
 				this.childIndex = i + 1;
 				return {
 					done: false,
-					value: [this.childFields[i].name, instance.visit(this.children[i], this.rowIndex)]
+					value: [this.childFields[i].name, instance$4.visit(this.children[i], this.rowIndex)]
 				};
 			}
 			return {
@@ -5135,13 +4778,12 @@ var init_struct$1 = __esm({ "node_modules/apache-arrow/row/struct.mjs"() {
 				enumerable: true,
 				configurable: true
 			};
-			return;
 		}
 		get(row, key) {
 			if (Reflect.has(row, key)) return row[key];
 			const idx = row[kParent].type.children.findIndex((f) => f.name === key);
 			if (idx !== -1) {
-				const val = instance.visit(row[kParent].children[idx], row[kRowIndex]);
+				const val = instance$4.visit(row[kParent].children[idx], row[kRowIndex]);
 				Reflect.set(row, key, val);
 				return val;
 			}
@@ -5149,30 +4791,27 @@ var init_struct$1 = __esm({ "node_modules/apache-arrow/row/struct.mjs"() {
 		set(row, key, val) {
 			const idx = row[kParent].type.children.findIndex((f) => f.name === key);
 			if (idx !== -1) {
-				instance$1.visit(row[kParent].children[idx], row[kRowIndex], val);
+				instance$5.visit(row[kParent].children[idx], row[kRowIndex], val);
 				return Reflect.set(row, key, val);
 			} else if (Reflect.has(row, key) || typeof key === "symbol") return Reflect.set(row, key, val);
 			return false;
 		}
 	};
 	structRowProxyHandler = new StructRowProxyHandler();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/visitor/get.mjs
+}));
+// node_modules/apache-arrow/visitor/get.mjs
 /** @ignore */
 function wrapGet(fn) {
 	return (data, _1) => data.getValid(_1) ? fn(data, _1) : null;
 }
-var GetVisitor, epochDaysToMs, BINARY_VIEW_SIZE, BINARY_VIEW_INLINE_CAPACITY, getNull, getVariableWidthBytes, getBool$1, getDateDay, getDateMillisecond, getNumeric, getFloat16, getBigInts, getFixedSizeBinary, getBinary, getBinaryViewBytes, getBinaryViewValue, getUtf8, getUtf8ViewValue, getInt, getFloat, getDate, getTimestampSecond, getTimestampMillisecond, getTimestampMicrosecond, getTimestampNanosecond, getTimestamp, getTimeSecond, getTimeMillisecond, getTimeMicrosecond, getTimeNanosecond, getTime, getDecimal, getList, getMap, getStruct, getUnion, getDenseUnion, getSparseUnion, getDictionary, getInterval, getIntervalDayTime, getIntervalYearMonth, getIntervalMonthDayNano, getDurationSecond, getDurationMillisecond, getDurationMicrosecond, getDurationNanosecond, getDuration, getFixedSizeList, instance;
-var init_get = __esm({ "node_modules/apache-arrow/visitor/get.mjs"() {
+var GetVisitor, epochDaysToMs, BINARY_VIEW_SIZE, BINARY_VIEW_INLINE_CAPACITY, getNull, getVariableWidthBytes, getBool$1, getDateDay, getDateMillisecond, getNumeric, getFloat16, getBigInts, getFixedSizeBinary, getBinary, getBinaryViewBytes, getBinaryViewValue, getUtf8, getUtf8ViewValue, getInt, getFloat, getDate, getTimestampSecond, getTimestampMillisecond, getTimestampMicrosecond, getTimestampNanosecond, getTimestamp, getTimeSecond, getTimeMillisecond, getTimeMicrosecond, getTimeNanosecond, getTime, getDecimal, getList, getMap, getStruct, getUnion, getDenseUnion, getSparseUnion, getDictionary, getInterval, getIntervalDayTime, getIntervalYearMonth, getIntervalMonthDayNano, getDurationSecond, getDurationMillisecond, getDurationMicrosecond, getDurationNanosecond, getDuration, getFixedSizeList, instance$4;
+var init_get = __esmMin((() => {
 	init_bn();
 	init_vector();
 	init_visitor();
-	init_map$1();
-	init_struct$1();
-	init_bigint();
-	init_utf8$2();
+	init_map();
+	init_struct();
+	init_utf8$1();
 	init_math();
 	init_enum();
 	GetVisitor = class extends Visitor {};
@@ -5188,8 +4827,7 @@ var init_get = __esm({ "node_modules/apache-arrow/visitor/get.mjs"() {
 	};
 	getBool$1 = ({ offset, values }, index) => {
 		const idx = offset + index;
-		const byte = values[idx >> 3];
-		return (byte & 1 << idx % 8) !== 0;
+		return (values[idx >> 3] & 1 << idx % 8) !== 0;
 	};
 	getDateDay = ({ values }, index) => epochDaysToMs(values, index);
 	getDateMillisecond = ({ values }, index) => bigIntToNumber(values[index]);
@@ -5199,7 +4837,7 @@ var init_get = __esm({ "node_modules/apache-arrow/visitor/get.mjs"() {
 	getFixedSizeBinary = ({ stride, values }, index) => values.subarray(stride * index, stride * (index + 1));
 	getBinary = ({ values, valueOffsets }, index) => getVariableWidthBytes(values, valueOffsets, index);
 	getBinaryViewBytes = (data, index) => {
-		var _a$4;
+		var _a;
 		const values = data.values;
 		if (!values) throw new Error("BinaryView data is missing view buffer");
 		const viewOffset = index * BINARY_VIEW_SIZE;
@@ -5209,11 +4847,11 @@ var init_get = __esm({ "node_modules/apache-arrow/visitor/get.mjs"() {
 		if (viewStruct.length < BINARY_VIEW_SIZE) throw new Error(`BinaryView data buffer is too short: expected ${BINARY_VIEW_SIZE} bytes, got ${viewStruct.length}`);
 		const view = new DataView(values.buffer, viewStruct.byteOffset, BINARY_VIEW_SIZE);
 		const size = view.getInt32(0, true);
-		if (size <= 0) return new Uint8Array(0);
+		if (size <= 0) return /* @__PURE__ */ new Uint8Array(0);
 		if (size <= BINARY_VIEW_INLINE_CAPACITY) return viewStruct.subarray(4, 4 + size);
 		const bufferIndex = view.getInt32(8, true);
 		const offset = view.getInt32(12, true);
-		const variadicBuffer = (_a$4 = data.variadicBuffers) === null || _a$4 === void 0 ? void 0 : _a$4[bufferIndex];
+		const variadicBuffer = (_a = data.variadicBuffers) === null || _a === void 0 ? void 0 : _a[bufferIndex];
 		if (!variadicBuffer) throw new Error(`BinaryView variadic buffer ${bufferIndex} is missing`);
 		return variadicBuffer.subarray(offset, offset + size);
 	};
@@ -5260,8 +4898,7 @@ var init_get = __esm({ "node_modules/apache-arrow/visitor/get.mjs"() {
 		const { valueOffsets, stride, children } = data;
 		const begin = bigIntToNumber(valueOffsets[index * stride]);
 		const end = bigIntToNumber(valueOffsets[index * stride + 1]);
-		const child = children[0];
-		const slice = child.slice(begin, end - begin);
+		const slice = children[0].slice(begin, end - begin);
 		return new Vector([slice]);
 	};
 	getMap = (data, index) => {
@@ -5279,22 +4916,22 @@ var init_get = __esm({ "node_modules/apache-arrow/visitor/get.mjs"() {
 	getDenseUnion = (data, index) => {
 		const childIndex = data.type.typeIdToChildIndex[data.typeIds[index]];
 		const child = data.children[childIndex];
-		return instance.visit(child, data.valueOffsets[index]);
+		return instance$4.visit(child, data.valueOffsets[index]);
 	};
 	getSparseUnion = (data, index) => {
 		const childIndex = data.type.typeIdToChildIndex[data.typeIds[index]];
 		const child = data.children[childIndex];
-		return instance.visit(child, index);
+		return instance$4.visit(child, index);
 	};
 	getDictionary = (data, index) => {
-		var _a$4;
-		return (_a$4 = data.dictionary) === null || _a$4 === void 0 ? void 0 : _a$4.get(data.values[index]);
+		var _a;
+		return (_a = data.dictionary) === null || _a === void 0 ? void 0 : _a.get(data.values[index]);
 	};
 	getInterval = (data, index) => data.type.unit === IntervalUnit.MONTH_DAY_NANO ? getIntervalMonthDayNano(data, index) : data.type.unit === IntervalUnit.DAY_TIME ? getIntervalDayTime(data, index) : getIntervalYearMonth(data, index);
 	getIntervalDayTime = ({ values }, index) => values.subarray(2 * index, 2 * (index + 1));
 	getIntervalYearMonth = ({ values }, index) => {
 		const interval = values[index];
-		const int32s = new Int32Array(2);
+		const int32s = /* @__PURE__ */ new Int32Array(2);
 		int32s[0] = Math.trunc(interval / 12);
 		int32s[1] = Math.trunc(interval % 12);
 		return int32s;
@@ -5314,8 +4951,7 @@ var init_get = __esm({ "node_modules/apache-arrow/visitor/get.mjs"() {
 	};
 	getFixedSizeList = (data, index) => {
 		const { stride, children } = data;
-		const child = children[0];
-		const slice = child.slice(index * stride, stride);
+		const slice = children[0].slice(index * stride, stride);
 		return new Vector([slice]);
 	};
 	GetVisitor.prototype.visitNull = wrapGet(getNull);
@@ -5372,13 +5008,11 @@ var init_get = __esm({ "node_modules/apache-arrow/visitor/get.mjs"() {
 	GetVisitor.prototype.visitDurationNanosecond = wrapGet(getDurationNanosecond);
 	GetVisitor.prototype.visitFixedSizeList = wrapGet(getFixedSizeList);
 	GetVisitor.prototype.visitMap = wrapGet(getMap);
-	instance = new GetVisitor();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/row/map.mjs
+	instance$4 = new GetVisitor();
+}));
+// node_modules/apache-arrow/row/map.mjs
 var kKeys, kVals, kKeysAsStrings, _kKeysAsStrings, MapRow, MapRowIterator, MapRowProxyHandler;
-var init_map$1 = __esm({ "node_modules/apache-arrow/row/map.mjs"() {
+var init_map = __esmMin((() => {
 	init_vector();
 	init_pretty();
 	init_get();
@@ -5410,7 +5044,7 @@ var init_map$1 = __esm({ "node_modules/apache-arrow/row/map.mjs"() {
 			const keys = this[kKeys];
 			const vals = this[kVals];
 			const json = {};
-			for (let i = -1, n = keys.length; ++i < n;) json[keys.get(i)] = instance.visit(vals, i);
+			for (let i = -1, n = keys.length; ++i < n;) json[keys.get(i)] = instance$4.visit(vals, i);
 			return json;
 		}
 		toString() {
@@ -5439,7 +5073,7 @@ var init_map$1 = __esm({ "node_modules/apache-arrow/row/map.mjs"() {
 			this.keyIndex++;
 			return {
 				done: false,
-				value: [this.keys.get(i), instance.visit(this.vals, i)]
+				value: [this.keys.get(i), instance$4.visit(this.vals, i)]
 			};
 		}
 	};
@@ -5460,19 +5094,17 @@ var init_map$1 = __esm({ "node_modules/apache-arrow/row/map.mjs"() {
 			return row[kKeysAsStrings].includes(key);
 		}
 		getOwnPropertyDescriptor(row, key) {
-			const idx = row[kKeysAsStrings].indexOf(key);
-			if (idx !== -1) return {
+			if (row[kKeysAsStrings].indexOf(key) !== -1) return {
 				writable: true,
 				enumerable: true,
 				configurable: true
 			};
-			return;
 		}
 		get(row, key) {
 			if (Reflect.has(row, key)) return row[key];
 			const idx = row[kKeysAsStrings].indexOf(key);
 			if (idx !== -1) {
-				const val = instance.visit(Reflect.get(row, kVals), idx);
+				const val = instance$4.visit(Reflect.get(row, kVals), idx);
 				Reflect.set(row, key, val);
 				return val;
 			}
@@ -5480,7 +5112,7 @@ var init_map$1 = __esm({ "node_modules/apache-arrow/row/map.mjs"() {
 		set(row, key, val) {
 			const idx = row[kKeysAsStrings].indexOf(key);
 			if (idx !== -1) {
-				instance$1.visit(Reflect.get(row, kVals), idx, val);
+				instance$5.visit(Reflect.get(row, kVals), idx, val);
 				return Reflect.set(row, key, val);
 			} else if (Reflect.has(row, key)) return Reflect.set(row, key, val);
 			return false;
@@ -5511,16 +5143,8 @@ var init_map$1 = __esm({ "node_modules/apache-arrow/row/map.mjs"() {
 			value: null
 		}
 	});
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/util/vector.mjs
-var vector_exports = {};
-__export(vector_exports, {
-	clampRange: () => clampRange,
-	createElementComparator: () => createElementComparator,
-	wrapIndex: () => wrapIndex
-});
+}));
+// node_modules/apache-arrow/util/vector.mjs
 /** @ignore */
 function clampRange(source, begin, end, then) {
 	const { length: len = 0 } = source;
@@ -5534,8 +5158,7 @@ function clampRange(source, begin, end, then) {
 }
 /** @ignore */
 function createElementComparator(search) {
-	const typeofSearch = typeof search;
-	if (typeofSearch !== "object" || search === null) {
+	if (typeof search !== "object" || search === null) {
 		if (isNaNFast(search)) return isNaNFast;
 		return (value) => value === search;
 	}
@@ -5619,29 +5242,15 @@ function compareObject(comparators, obj, keys) {
 	return false;
 }
 var tmp, wrapIndex, isNaNFast;
-var init_vector$1 = __esm({ "node_modules/apache-arrow/util/vector.mjs"() {
+var init_vector$1 = __esmMin((() => {
 	init_vector();
-	init_map$1();
-	init_struct$1();
-	init_buffer$2();
+	init_map();
+	init_struct();
+	init_buffer$1();
 	wrapIndex = (index, len) => index < 0 ? len + index : index;
 	isNaNFast = (value) => value !== value;
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/util/bit.mjs
-var bit_exports = {};
-__export(bit_exports, {
-	BitIterator: () => BitIterator,
-	getBit: () => getBit,
-	getBool: () => getBool,
-	packBools: () => packBools,
-	popcnt_array: () => popcnt_array,
-	popcnt_bit_range: () => popcnt_bit_range,
-	popcnt_uint32: () => popcnt_uint32,
-	setBool: () => setBool,
-	truncateBitmap: () => truncateBitmap
-});
+}));
+// node_modules/apache-arrow/util/bit.mjs
 /** @ignore */
 function getBool(_data, _index, byte, bit) {
 	return (byte & 1 << bit) !== 0;
@@ -5649,10 +5258,6 @@ function getBool(_data, _index, byte, bit) {
 /** @ignore */
 function getBit(_data, _index, byte, bit) {
 	return (byte & 1 << bit) >> bit;
-}
-/** @ignore */
-function setBool(bytes, index, value) {
-	return value ? !!(bytes[index >> 3] |= 1 << index % 8) || true : !(bytes[index >> 3] &= ~(1 << index % 8)) && false;
 }
 /** @ignore */
 function truncateBitmap(offset, length, bitmap) {
@@ -5720,12 +5325,12 @@ function popcnt_array(arr, byteOffset, byteLength) {
 /** @ignore */
 function popcnt_uint32(uint32) {
 	let i = Math.trunc(uint32);
-	i = i - (i >>> 1 & 1431655765);
+	i = i - (i >>> 1 & 0x55555555);
 	i = (i & 858993459) + (i >>> 2 & 858993459);
-	return (i + (i >>> 4) & 252645135) * 16843009 >>> 24;
+	return (i + (i >>> 4) & 0xf0f0f0f) * 16843009 >>> 24;
 }
 var BitIterator;
-var init_bit = __esm({ "node_modules/apache-arrow/util/bit.mjs"() {
+var init_bit = __esmMin((() => {
 	BitIterator = class {
 		constructor(bytes, begin, length, context, get) {
 			this.bytes = bytes;
@@ -5754,22 +5359,19 @@ var init_bit = __esm({ "node_modules/apache-arrow/util/bit.mjs"() {
 			return this;
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/data.mjs
+}));
+// node_modules/apache-arrow/data.mjs
 function makeData(props) {
 	return makeDataVisitor.visit(props);
 }
-var kUnknownNullCount, kDataSymbol, Data, MakeDataVisitor, makeDataVisitor;
-var init_data = __esm({ "node_modules/apache-arrow/data.mjs"() {
+var kDataSymbol, Data, MakeDataVisitor, makeDataVisitor;
+var init_data = __esmMin((() => {
 	init_vector();
 	init_enum();
 	init_type();
 	init_bit();
 	init_visitor();
-	init_buffer$2();
-	kUnknownNullCount = -1;
+	init_buffer$1();
 	kDataSymbol = Symbol.for("apache-arrow/Data");
 	Data = class Data {
 		/**
@@ -5810,20 +5412,20 @@ var init_data = __esm({ "node_modules/apache-arrow/data.mjs"() {
 			nullBitmap && (byteLength += nullBitmap.byteLength);
 			typeIds && (byteLength += typeIds.byteLength);
 			byteLength += this.variadicBuffers.reduce((size, data) => {
-				var _a$4;
-				return size + ((_a$4 = data === null || data === void 0 ? void 0 : data.byteLength) !== null && _a$4 !== void 0 ? _a$4 : 0);
+				var _a;
+				return size + ((_a = data === null || data === void 0 ? void 0 : data.byteLength) !== null && _a !== void 0 ? _a : 0);
 			}, 0);
-			return this.children.reduce((byteLength$1, child) => byteLength$1 + child.byteLength, byteLength);
+			return this.children.reduce((byteLength, child) => byteLength + child.byteLength, byteLength);
 		}
 		get nullCount() {
-			if (DataType.isUnion(this.type)) return this.children.reduce((nullCount$1, child) => nullCount$1 + child.nullCount, 0);
+			if (DataType.isUnion(this.type)) return this.children.reduce((nullCount, child) => nullCount + child.nullCount, 0);
 			let nullCount = this._nullCount;
 			let nullBitmap;
-			if (nullCount <= kUnknownNullCount && (nullBitmap = this.nullBitmap)) this._nullCount = nullCount = nullBitmap.length === 0 ? 0 : this.length - popcnt_bit_range(nullBitmap, this.offset, this.offset + this.length);
+			if (nullCount <= -1 && (nullBitmap = this.nullBitmap)) this._nullCount = nullCount = nullBitmap.length === 0 ? 0 : this.length - popcnt_bit_range(nullBitmap, this.offset, this.offset + this.length);
 			return nullCount;
 		}
 		constructor(type, offset, length, nullCount, buffers, children = [], dictionary, variadicBuffers = []) {
-			var _a$4;
+			var _a;
 			this.type = type;
 			this.children = children;
 			this.dictionary = dictionary;
@@ -5848,7 +5450,7 @@ var init_data = __esm({ "node_modules/apache-arrow/data.mjs"() {
 				}
 				this.variadicBuffers = variadicBuffers;
 			}
-			(_a$4 = this.variadicBuffers) !== null && _a$4 !== void 0 || (this.variadicBuffers = []);
+			(_a = this.variadicBuffers) !== null && _a !== void 0 || (this.variadicBuffers = []);
 		}
 		getValid(index) {
 			const { type } = this;
@@ -5863,8 +5465,7 @@ var init_data = __esm({ "node_modules/apache-arrow/data.mjs"() {
 			}
 			if (this.nullable && this.nullCount > 0) {
 				const pos = this.offset + index;
-				const val = this.nullBitmap[pos >> 3];
-				return (val & 1 << pos % 8) !== 0;
+				return (this.nullBitmap[pos >> 3] & 1 << pos % 8) !== 0;
 			}
 			return true;
 		}
@@ -5911,16 +5512,7 @@ var init_data = __esm({ "node_modules/apache-arrow/data.mjs"() {
 			const nullCount = +(this._nullCount === 0) - 1;
 			const childStride = typeId === 16 ? stride : 1;
 			const buffers = this._sliceBuffers(offset, length, stride, typeId);
-			return this.clone(
-				this.type,
-				this.offset + offset,
-				length,
-				nullCount,
-				buffers,
-				// Don't slice children if we have value offsets (the variable-width types)
-				children.length === 0 || this.valueOffsets ? children : this._sliceChildren(children, childStride * offset, childStride * length),
-				this.variadicBuffers
-);
+			return this.clone(this.type, this.offset + offset, length, nullCount, buffers, children.length === 0 || this.valueOffsets ? children : this._sliceChildren(children, childStride * offset, childStride * length), this.variadicBuffers);
 		}
 		_changeLengthAndBackfillNullBitmap(newLength) {
 			if (this.typeId === Type.Null) return this.clone(this.type, 0, newLength, 0, this.buffers, this.children, this.variadicBuffers);
@@ -5948,8 +5540,8 @@ var init_data = __esm({ "node_modules/apache-arrow/data.mjs"() {
 	};
 	Data.prototype.children = Object.freeze([]);
 	Data.prototype[kDataSymbol] = true;
-	Object.defineProperty(Data, Symbol.hasInstance, { value: function isDataInstance(instance$7) {
-		return Function.prototype[Symbol.hasInstance].call(this, instance$7) || this === Data && Data.isData(instance$7);
+	Object.defineProperty(Data, Symbol.hasInstance, { value: function isDataInstance(instance) {
+		return Function.prototype[Symbol.hasInstance].call(this, instance) || this === Data && Data.isData(instance);
 	} });
 	MakeDataVisitor = class MakeDataVisitor extends Visitor {
 		visit(props) {
@@ -6005,12 +5597,12 @@ var init_data = __esm({ "node_modules/apache-arrow/data.mjs"() {
 			]);
 		}
 		visitUtf8View(props) {
-			var _a$4;
+			var _a;
 			const { ["type"]: type, ["offset"]: offset = 0 } = props;
 			const views = toArrayBufferView(type.ArrayType, props["views"]);
 			const nullBitmap = toUint8Array(props["nullBitmap"]);
 			const variadicBuffers = (props["variadicBuffers"] || []).map((buffer) => toUint8Array(buffer));
-			const length = (_a$4 = props["length"]) !== null && _a$4 !== void 0 ? _a$4 : Math.trunc(views.length / Utf8View.ELEMENT_WIDTH);
+			const length = (_a = props["length"]) !== null && _a !== void 0 ? _a : Math.trunc(views.length / Utf8View.ELEMENT_WIDTH);
 			const nullCount = props["nullBitmap"] ? -1 : 0;
 			return new Data(type, offset, length, nullCount, [
 				void 0,
@@ -6043,12 +5635,12 @@ var init_data = __esm({ "node_modules/apache-arrow/data.mjs"() {
 			]);
 		}
 		visitBinaryView(props) {
-			var _a$4;
+			var _a;
 			const { ["type"]: type, ["offset"]: offset = 0 } = props;
 			const views = toArrayBufferView(type.ArrayType, props["views"]);
 			const nullBitmap = toUint8Array(props["nullBitmap"]);
 			const variadicBuffers = (props["variadicBuffers"] || []).map((buffer) => toUint8Array(buffer));
-			const length = (_a$4 = props["length"]) !== null && _a$4 !== void 0 ? _a$4 : Math.trunc(views.length / BinaryView.ELEMENT_WIDTH);
+			const length = (_a = props["length"]) !== null && _a !== void 0 ? _a : Math.trunc(views.length / BinaryView.ELEMENT_WIDTH);
 			const nullCount = props["nullBitmap"] ? -1 : 0;
 			return new Data(type, offset, length, nullCount, [
 				void 0,
@@ -6148,7 +5740,7 @@ var init_data = __esm({ "node_modules/apache-arrow/data.mjs"() {
 		visitStruct(props) {
 			const { ["type"]: type, ["offset"]: offset = 0, ["children"]: children = [] } = props;
 			const nullBitmap = toUint8Array(props["nullBitmap"]);
-			const { length = children.reduce((len, { length: length$1 }) => Math.max(len, length$1), 0), nullCount = props["nullBitmap"] ? -1 : 0 } = props;
+			const { length = children.reduce((len, { length }) => Math.max(len, length), 0), nullCount = props["nullBitmap"] ? -1 : 0 } = props;
 			return new Data(type, offset, length, nullCount, [
 				void 0,
 				void 0,
@@ -6230,10 +5822,8 @@ var init_data = __esm({ "node_modules/apache-arrow/data.mjs"() {
 		}
 	};
 	makeDataVisitor = new MakeDataVisitor();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/util/chunk.mjs
+}));
+// node_modules/apache-arrow/util/chunk.mjs
 /** @ignore */
 function computeChunkNullable(chunks) {
 	return chunks.some((chunk) => chunk.nullable);
@@ -6288,8 +5878,7 @@ function wrapChunkedCall1(fn) {
 		return fn(chunks[i], j);
 	}
 	return function(index) {
-		const data = this.data;
-		return binarySearch(data, this._offsets, index, chunkedFn);
+		return binarySearch(this.data, this._offsets, index, chunkedFn);
 	};
 }
 /** @ignore */
@@ -6328,7 +5917,7 @@ function wrapChunkedIndexOf(indexOf) {
 	};
 }
 var ChunkedIterator;
-var init_chunk = __esm({ "node_modules/apache-arrow/util/chunk.mjs"() {
+var init_chunk = __esmMin((() => {
 	ChunkedIterator = class {
 		constructor(numChunks = 0, getChunkIterator) {
 			this.numChunks = numChunks;
@@ -6351,10 +5940,8 @@ var init_chunk = __esm({ "node_modules/apache-arrow/util/chunk.mjs"() {
 			return this;
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/visitor/indexof.mjs
+}));
+// node_modules/apache-arrow/visitor/indexof.mjs
 /** @ignore */
 function nullIndexOf(data, searchElement) {
 	return searchElement === null && data.length > 0 ? 0 : -1;
@@ -6378,20 +5965,20 @@ function indexOfValue(data, searchElement, fromIndex) {
 		case Type.Dictionary: break;
 		default: return indexOfNull(data, fromIndex);
 	}
-	const get = instance.getVisitFn(data);
+	const get = instance$4.getVisitFn(data);
 	const compare = createElementComparator(searchElement);
 	for (let i = (fromIndex || 0) - 1, n = data.length; ++i < n;) if (compare(get(data, i))) return i;
 	return -1;
 }
 /** @ignore */
 function indexOfUnion(data, searchElement, fromIndex) {
-	const get = instance.getVisitFn(data);
+	const get = instance$4.getVisitFn(data);
 	const compare = createElementComparator(searchElement);
 	for (let i = (fromIndex || 0) - 1, n = data.length; ++i < n;) if (compare(get(data, i))) return i;
 	return -1;
 }
-var IndexOfVisitor, instance$2;
-var init_indexof = __esm({ "node_modules/apache-arrow/visitor/indexof.mjs"() {
+var IndexOfVisitor, instance$3;
+var init_indexof = __esmMin((() => {
 	init_enum();
 	init_visitor();
 	init_get();
@@ -6452,11 +6039,9 @@ var init_indexof = __esm({ "node_modules/apache-arrow/visitor/indexof.mjs"() {
 	IndexOfVisitor.prototype.visitDurationNanosecond = indexOfValue;
 	IndexOfVisitor.prototype.visitFixedSizeList = indexOfValue;
 	IndexOfVisitor.prototype.visitMap = indexOfValue;
-	instance$2 = new IndexOfVisitor();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/visitor/iterator.mjs
+	instance$3 = new IndexOfVisitor();
+}));
+// node_modules/apache-arrow/visitor/iterator.mjs
 /** @ignore */
 function vectorIterator(vector) {
 	const { type } = vector;
@@ -6466,15 +6051,14 @@ function vectorIterator(vector) {
 	});
 	let offset = 0;
 	return new ChunkedIterator(vector.data.length, (chunkIndex) => {
-		const data = vector.data[chunkIndex];
-		const length = data.length;
+		const length = vector.data[chunkIndex].length;
 		const inner = vector.slice(offset, offset + length);
 		offset += length;
 		return new VectorIterator(inner);
 	});
 }
-var IteratorVisitor, VectorIterator, instance$3;
-var init_iterator = __esm({ "node_modules/apache-arrow/visitor/iterator.mjs"() {
+var IteratorVisitor, VectorIterator, instance$2;
+var init_iterator = __esmMin((() => {
 	init_visitor();
 	init_enum();
 	init_type();
@@ -6550,13 +6134,11 @@ var init_iterator = __esm({ "node_modules/apache-arrow/visitor/iterator.mjs"() {
 	IteratorVisitor.prototype.visitDurationNanosecond = vectorIterator;
 	IteratorVisitor.prototype.visitFixedSizeList = vectorIterator;
 	IteratorVisitor.prototype.visitMap = vectorIterator;
-	instance$3 = new IteratorVisitor();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/vector.mjs
+	instance$2 = new IteratorVisitor();
+}));
+// node_modules/apache-arrow/vector.mjs
 var _a$2, kVectorSymbol, visitorsByTypeId, vectorPrototypesByTypeId, Vector, MemoizedVector;
-var init_vector = __esm({ "node_modules/apache-arrow/vector.mjs"() {
+var init_vector = __esmMin((() => {
 	init_enum();
 	init_vector$1();
 	init_type();
@@ -6578,10 +6160,10 @@ var init_vector = __esm({ "node_modules/apache-arrow/vector.mjs"() {
 			return (x === null || x === void 0 ? void 0 : x[kVectorSymbol]) === true;
 		}
 		constructor(input) {
-			var _b$1, _c$1, _d$1;
+			var _b, _c, _d;
 			const data = input[0] instanceof Vector ? input.flatMap((x) => x.data) : input;
 			if (data.length === 0 || data.some((x) => !(x instanceof Data))) throw new TypeError("Vector constructor expects an Array of Data instances.");
-			const type = (_b$1 = data[0]) === null || _b$1 === void 0 ? void 0 : _b$1.type;
+			const type = (_b = data[0]) === null || _b === void 0 ? void 0 : _b.type;
 			switch (data.length) {
 				case 0:
 					this._offsets = [0];
@@ -6599,12 +6181,11 @@ var init_vector = __esm({ "node_modules/apache-arrow/vector.mjs"() {
 				default:
 					Object.setPrototypeOf(this, vectorPrototypesByTypeId[type.typeId]);
 					this._offsets = computeChunkOffsets(data);
-					break;
 			}
 			this.data = data;
 			this.type = type;
 			this.stride = strideForType(type);
-			this.numChildren = (_d$1 = (_c$1 = type.children) === null || _c$1 === void 0 ? void 0 : _c$1.length) !== null && _d$1 !== void 0 ? _d$1 : 0;
+			this.numChildren = (_d = (_c = type.children) === null || _c === void 0 ? void 0 : _c.length) !== null && _d !== void 0 ? _d : 0;
 			this.length = this._offsets.at(-1);
 		}
 		/**
@@ -6670,9 +6251,7 @@ var init_vector = __esm({ "node_modules/apache-arrow/vector.mjs"() {
 		* @param index The index of the element to write.
 		* @param value The value to set.
 		*/
-		set(index, value) {
-			return;
-		}
+		set(index, value) {}
 		/**
 		* Retrieve the index of the first occurrence of a value in an Vector.
 		* @param element The value to locate in the Vector.
@@ -6688,7 +6267,7 @@ var init_vector = __esm({ "node_modules/apache-arrow/vector.mjs"() {
 		* Iterator for the Vector's elements.
 		*/
 		[Symbol.iterator]() {
-			return instance$3.visit(this);
+			return instance$2.visit(this);
 		}
 		/**
 		* Combines two or more Vectors of the same type.
@@ -6703,7 +6282,7 @@ var init_vector = __esm({ "node_modules/apache-arrow/vector.mjs"() {
 		* @param end The end of the specified portion of the Vector. This is exclusive of the element at the index 'end'.
 		*/
 		slice(begin, end) {
-			return new Vector(clampRange(this, begin, end, ({ data, _offsets }, begin$1, end$1) => sliceChunks(data, _offsets, begin$1, end$1)));
+			return new Vector(clampRange(this, begin, end, ({ data, _offsets }, begin, end) => sliceChunks(data, _offsets, begin, end)));
 		}
 		toJSON() {
 			return [...this];
@@ -6754,8 +6333,8 @@ var init_vector = __esm({ "node_modules/apache-arrow/vector.mjs"() {
 		* @param name The name of the child to retrieve.
 		*/
 		getChild(name) {
-			var _b$1;
-			return this.getChildAt((_b$1 = this.type.children) === null || _b$1 === void 0 ? void 0 : _b$1.findIndex((f) => f.name === name));
+			var _b;
+			return this.getChildAt((_b = this.type.children) === null || _b === void 0 ? void 0 : _b.findIndex((f) => f.name === name));
 		}
 		/**
 		* Returns a child Vector by index, or null if this Vector has no child at the supplied index.
@@ -6802,9 +6381,9 @@ var init_vector = __esm({ "node_modules/apache-arrow/vector.mjs"() {
 			if (DataType.isDictionary(this.type) && this.isMemoized) {
 				const dictionary = this.data[0].dictionary.unmemoize();
 				const newData = this.data.map((data) => {
-					const newData$1 = data.clone();
-					newData$1.dictionary = dictionary;
-					return newData$1;
+					const newData = data.clone();
+					newData.dictionary = dictionary;
+					return newData;
 				});
 				return new Vector(newData);
 			}
@@ -6823,9 +6402,9 @@ var init_vector = __esm({ "node_modules/apache-arrow/vector.mjs"() {
 		proto[kVectorSymbol] = true;
 		const typeIds = Object.keys(Type).map((T) => Type[T]).filter((T) => typeof T === "number" && T !== Type.NONE);
 		for (const typeId of typeIds) {
-			const get = instance.getVisitFnByTypeId(typeId);
-			const set = instance$1.getVisitFnByTypeId(typeId);
-			const indexOf = instance$2.getVisitFnByTypeId(typeId);
+			const get = instance$4.getVisitFnByTypeId(typeId);
+			const set = instance$5.getVisitFnByTypeId(typeId);
+			const indexOf = instance$3.getVisitFnByTypeId(typeId);
 			visitorsByTypeId[typeId] = {
 				get,
 				set,
@@ -6833,15 +6412,15 @@ var init_vector = __esm({ "node_modules/apache-arrow/vector.mjs"() {
 			};
 			vectorPrototypesByTypeId[typeId] = Object.create(proto, {
 				["isValid"]: { value: wrapChunkedCall1(isChunkedValid) },
-				["get"]: { value: wrapChunkedCall1(instance.getVisitFnByTypeId(typeId)) },
-				["set"]: { value: wrapChunkedCall2(instance$1.getVisitFnByTypeId(typeId)) },
-				["indexOf"]: { value: wrapChunkedIndexOf(instance$2.getVisitFnByTypeId(typeId)) }
+				["get"]: { value: wrapChunkedCall1(instance$4.getVisitFnByTypeId(typeId)) },
+				["set"]: { value: wrapChunkedCall2(instance$5.getVisitFnByTypeId(typeId)) },
+				["indexOf"]: { value: wrapChunkedIndexOf(instance$3.getVisitFnByTypeId(typeId)) }
 			});
 		}
 		return "Vector";
 	})(Vector.prototype);
-	Object.defineProperty(Vector, Symbol.hasInstance, { value: function isVectorInstance(instance$7) {
-		return Function.prototype[Symbol.hasInstance].call(this, instance$7) || this === Vector && Vector.isVector(instance$7);
+	Object.defineProperty(Vector, Symbol.hasInstance, { value: function isVectorInstance(instance) {
+		return Function.prototype[Symbol.hasInstance].call(this, instance) || this === Vector && Vector.isVector(instance);
 	} });
 	MemoizedVector = class MemoizedVector extends Vector {
 		constructor(vector) {
@@ -6867,443 +6446,10 @@ var init_vector = __esm({ "node_modules/apache-arrow/vector.mjs"() {
 			Object.defineProperty(this, "memoize", { value: () => this });
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/valid.mjs
-/**
-* Dynamically compile the null values into an `isValid()` function whose
-* implementation is a switch statement. Microbenchmarks in v8 indicate
-* this approach is 25% faster than using an ES6 Map.
-*
-* @example
-* console.log(createIsValidFunction([null, 'N/A', NaN]));
-* `function (x) {
-*     if (x !== x) return false;
-*     switch (x) {
-*         case null:
-*         case "N/A":
-*             return false;
-*     }
-*     return true;
-* }`
-*
-* @ignore
-* @param nullValues
-*/
-function createIsValidFunction(nullValues) {
-	if (!nullValues || nullValues.length <= 0) return function isValid(value) {
-		return true;
-	};
-	let fnBody = "";
-	const noNaNs = nullValues.filter((x) => x === x);
-	if (noNaNs.length > 0) fnBody = `
-    switch (x) {${noNaNs.map((x) => `
-        case ${valueToCase(x)}:`).join("")}
-            return false;
-    }`;
-	if (nullValues.length !== noNaNs.length) fnBody = `if (x !== x) return false;\n${fnBody}`;
-	return new Function(`x`, `${fnBody}\nreturn true;`);
-}
-/** @ignore */
-function valueToCase(x) {
-	if (typeof x !== "bigint") return valueToString(x);
-	return `${valueToString(x)}n`;
-}
-var init_valid = __esm({ "node_modules/apache-arrow/builder/valid.mjs"() {
-	init_pretty();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/buffer.mjs
-/** @ignore */
-function roundLengthUpToNearest64Bytes(len, BPE) {
-	const bytesMinus1 = Math.ceil(len) * BPE - 1;
-	return (bytesMinus1 - bytesMinus1 % 64 + 64 || 64) / BPE;
-}
-/** @ignore */
-function resizeArray(arr, len = 0) {
-	return arr.length >= len ? arr.subarray(0, len) : memcpy(new arr.constructor(len), arr, 0);
-}
-var BufferBuilder, DataBufferBuilder, BitmapBufferBuilder, OffsetsBufferBuilder;
-var init_buffer = __esm({ "node_modules/apache-arrow/builder/buffer.mjs"() {
-	init_buffer$2();
-	BufferBuilder = class {
-		constructor(bufferType, initialSize = 0, stride = 1) {
-			this.length = Math.ceil(initialSize / stride);
-			this.buffer = new bufferType(this.length);
-			this.stride = stride;
-			this.BYTES_PER_ELEMENT = bufferType.BYTES_PER_ELEMENT;
-			this.ArrayType = bufferType;
-		}
-		get byteLength() {
-			return Math.ceil(this.length * this.stride) * this.BYTES_PER_ELEMENT;
-		}
-		get reservedLength() {
-			return this.buffer.length / this.stride;
-		}
-		get reservedByteLength() {
-			return this.buffer.byteLength;
-		}
-		set(index, value) {
-			return this;
-		}
-		append(value) {
-			return this.set(this.length, value);
-		}
-		reserve(extra) {
-			if (extra > 0) {
-				this.length += extra;
-				const stride = this.stride;
-				const length = this.length * stride;
-				const reserved = this.buffer.length;
-				if (length >= reserved) this._resize(reserved === 0 ? roundLengthUpToNearest64Bytes(length * 1, this.BYTES_PER_ELEMENT) : roundLengthUpToNearest64Bytes(length * 2, this.BYTES_PER_ELEMENT));
-			}
-			return this;
-		}
-		flush(length = this.length) {
-			length = roundLengthUpToNearest64Bytes(length * this.stride, this.BYTES_PER_ELEMENT);
-			const array = resizeArray(this.buffer, length);
-			this.clear();
-			return array;
-		}
-		clear() {
-			this.length = 0;
-			this.buffer = new this.ArrayType();
-			return this;
-		}
-		_resize(newLength) {
-			return this.buffer = resizeArray(this.buffer, newLength);
-		}
-	};
-	DataBufferBuilder = class extends BufferBuilder {
-		last() {
-			return this.get(this.length - 1);
-		}
-		get(index) {
-			return this.buffer[index];
-		}
-		set(index, value) {
-			this.reserve(index - this.length + 1);
-			this.buffer[index * this.stride] = value;
-			return this;
-		}
-	};
-	BitmapBufferBuilder = class extends DataBufferBuilder {
-		constructor() {
-			super(Uint8Array, 0, 1 / 8);
-			this.numValid = 0;
-		}
-		get numInvalid() {
-			return this.length - this.numValid;
-		}
-		get(idx) {
-			return this.buffer[idx >> 3] >> idx % 8 & 1;
-		}
-		set(idx, val) {
-			const { buffer } = this.reserve(idx - this.length + 1);
-			const byte = idx >> 3, bit = idx % 8, cur = buffer[byte] >> bit & 1;
-			val ? cur === 0 && (buffer[byte] |= 1 << bit, ++this.numValid) : cur === 1 && (buffer[byte] &= ~(1 << bit), --this.numValid);
-			return this;
-		}
-		clear() {
-			this.numValid = 0;
-			return super.clear();
-		}
-	};
-	OffsetsBufferBuilder = class extends DataBufferBuilder {
-		constructor(type) {
-			super(type.OffsetArrayType, 1, 1);
-		}
-		append(value) {
-			return this.set(this.length - 1, value);
-		}
-		set(index, value) {
-			const offset = this.length - 1;
-			const buffer = this.reserve(index - offset + 1).buffer;
-			if (offset < index++ && offset >= 0) buffer.fill(buffer[offset], offset, index);
-			buffer[index] = buffer[index - 1] + value;
-			return this;
-		}
-		flush(length = this.length - 1) {
-			if (length > this.length) this.set(length - 1, this.BYTES_PER_ELEMENT > 4 ? BigInt(0) : 0);
-			return super.flush(length + 1);
-		}
-	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder.mjs
-var Builder, FixedWidthBuilder, VariableWidthBuilder;
-var init_builder$2 = __esm({ "node_modules/apache-arrow/builder.mjs"() {
-	init_vector();
-	init_data();
-	init_map$1();
-	init_type();
-	init_valid();
-	init_buffer();
-	Builder = class {
-		/** @nocollapse */
-		static throughNode(options) {
-			throw new Error(`"throughNode" not available in this environment`);
-		}
-		/** @nocollapse */
-		static throughDOM(options) {
-			throw new Error(`"throughDOM" not available in this environment`);
-		}
-		/**
-		* Construct a builder with the given Arrow DataType with optional null values,
-		* which will be interpreted as "null" when set or appended to the `Builder`.
-		* @param {{ type: T, nullValues?: any[] }} options A `BuilderOptions` object used to create this `Builder`.
-		*/
-		constructor({ "type": type, "nullValues": nulls }) {
-			/**
-			* The number of values written to the `Builder` that haven't been flushed yet.
-			* @readonly
-			*/
-			this.length = 0;
-			/**
-			* A boolean indicating whether `Builder.prototype.finish()` has been called on this `Builder`.
-			* @readonly
-			*/
-			this.finished = false;
-			this.type = type;
-			this.children = [];
-			this.nullValues = nulls;
-			this.stride = strideForType(type);
-			this._nulls = new BitmapBufferBuilder();
-			if (nulls && nulls.length > 0) this._isValid = createIsValidFunction(nulls);
-		}
-		/**
-		* Flush the `Builder` and return a `Vector<T>`.
-		* @returns {Vector<T>} A `Vector<T>` of the flushed values.
-		*/
-		toVector() {
-			return new Vector([this.flush()]);
-		}
-		get ArrayType() {
-			return this.type.ArrayType;
-		}
-		get nullCount() {
-			return this._nulls.numInvalid;
-		}
-		get numChildren() {
-			return this.children.length;
-		}
-		/**
-		* @returns The aggregate length (in bytes) of the values that have been written.
-		*/
-		get byteLength() {
-			let size = 0;
-			const { _offsets, _values, _nulls, _typeIds, children } = this;
-			_offsets && (size += _offsets.byteLength);
-			_values && (size += _values.byteLength);
-			_nulls && (size += _nulls.byteLength);
-			_typeIds && (size += _typeIds.byteLength);
-			return children.reduce((size$1, child) => size$1 + child.byteLength, size);
-		}
-		/**
-		* @returns The aggregate number of rows that have been reserved to write new values.
-		*/
-		get reservedLength() {
-			return this._nulls.reservedLength;
-		}
-		/**
-		* @returns The aggregate length (in bytes) that has been reserved to write new values.
-		*/
-		get reservedByteLength() {
-			let size = 0;
-			this._offsets && (size += this._offsets.reservedByteLength);
-			this._values && (size += this._values.reservedByteLength);
-			this._nulls && (size += this._nulls.reservedByteLength);
-			this._typeIds && (size += this._typeIds.reservedByteLength);
-			return this.children.reduce((size$1, child) => size$1 + child.reservedByteLength, size);
-		}
-		get valueOffsets() {
-			return this._offsets ? this._offsets.buffer : null;
-		}
-		get values() {
-			return this._values ? this._values.buffer : null;
-		}
-		get nullBitmap() {
-			return this._nulls ? this._nulls.buffer : null;
-		}
-		get typeIds() {
-			return this._typeIds ? this._typeIds.buffer : null;
-		}
-		/**
-		* Appends a value (or null) to this `Builder`.
-		* This is equivalent to `builder.set(builder.length, value)`.
-		* @param {T['TValue'] | TNull } value The value to append.
-		*/
-		append(value) {
-			return this.set(this.length, value);
-		}
-		/**
-		* Validates whether a value is valid (true), or null (false)
-		* @param {T['TValue'] | TNull } value The value to compare against null the value representations
-		*/
-		isValid(value) {
-			return this._isValid(value);
-		}
-		/**
-		* Write a value (or null-value sentinel) at the supplied index.
-		* If the value matches one of the null-value representations, a 1-bit is
-		* written to the null `BitmapBufferBuilder`. Otherwise, a 0 is written to
-		* the null `BitmapBufferBuilder`, and the value is passed to
-		* `Builder.prototype.setValue()`.
-		* @param {number} index The index of the value to write.
-		* @param {T['TValue'] | TNull } value The value to write at the supplied index.
-		* @returns {this} The updated `Builder` instance.
-		*/
-		set(index, value) {
-			if (this.setValid(index, this.isValid(value))) this.setValue(index, value);
-			return this;
-		}
-		/**
-		* Write a value to the underlying buffers at the supplied index, bypassing
-		* the null-value check. This is a low-level method that
-		* @param {number} index
-		* @param {T['TValue'] | TNull } value
-		*/
-		setValue(index, value) {
-			this._setValue(this, index, value);
-		}
-		setValid(index, valid) {
-			this.length = this._nulls.set(index, +valid).length;
-			return valid;
-		}
-		addChild(child, name = `${this.numChildren}`) {
-			throw new Error(`Cannot append children to non-nested type "${this.type}"`);
-		}
-		/**
-		* Retrieve the child `Builder` at the supplied `index`, or null if no child
-		* exists at that index.
-		* @param {number} index The index of the child `Builder` to retrieve.
-		* @returns {Builder | null} The child Builder at the supplied index or null.
-		*/
-		getChildAt(index) {
-			return this.children[index] || null;
-		}
-		/**
-		* Commit all the values that have been written to their underlying
-		* ArrayBuffers, including any child Builders if applicable, and reset
-		* the internal `Builder` state.
-		* @returns A `Data<T>` of the buffers and children representing the values written.
-		*/
-		flush() {
-			let data;
-			let typeIds;
-			let nullBitmap;
-			let valueOffsets;
-			const { type, length, nullCount, _typeIds, _offsets, _values, _nulls } = this;
-			if (typeIds = _typeIds === null || _typeIds === void 0 ? void 0 : _typeIds.flush(length)) valueOffsets = _offsets === null || _offsets === void 0 ? void 0 : _offsets.flush(length);
-			else if (valueOffsets = _offsets === null || _offsets === void 0 ? void 0 : _offsets.flush(length)) data = _values === null || _values === void 0 ? void 0 : _values.flush(_offsets.last());
-			else data = _values === null || _values === void 0 ? void 0 : _values.flush(length);
-			if (nullCount > 0) nullBitmap = _nulls === null || _nulls === void 0 ? void 0 : _nulls.flush(length);
-			const children = this.children.map((child) => child.flush());
-			this.clear();
-			return makeData({
-				type,
-				length,
-				nullCount,
-				children,
-				"child": children[0],
-				data,
-				typeIds,
-				nullBitmap,
-				valueOffsets
-			});
-		}
-		/**
-		* Finalize this `Builder`, and child builders if applicable.
-		* @returns {this} The finalized `Builder` instance.
-		*/
-		finish() {
-			this.finished = true;
-			for (const child of this.children) child.finish();
-			return this;
-		}
-		/**
-		* Clear this Builder's internal state, including child Builders if applicable, and reset the length to 0.
-		* @returns {this} The cleared `Builder` instance.
-		*/
-		clear() {
-			var _a$4, _b$1, _c$1, _d$1;
-			this.length = 0;
-			(_a$4 = this._nulls) === null || _a$4 === void 0 || _a$4.clear();
-			(_b$1 = this._values) === null || _b$1 === void 0 || _b$1.clear();
-			(_c$1 = this._offsets) === null || _c$1 === void 0 || _c$1.clear();
-			(_d$1 = this._typeIds) === null || _d$1 === void 0 || _d$1.clear();
-			for (const child of this.children) child.clear();
-			return this;
-		}
-	};
-	Builder.prototype.length = 1;
-	Builder.prototype.stride = 1;
-	Builder.prototype.children = null;
-	Builder.prototype.finished = false;
-	Builder.prototype.nullValues = null;
-	Builder.prototype._isValid = () => true;
-	FixedWidthBuilder = class extends Builder {
-		constructor(opts) {
-			super(opts);
-			this._values = new DataBufferBuilder(this.ArrayType, 0, this.stride);
-		}
-		setValue(index, value) {
-			const values = this._values;
-			values.reserve(index - values.length + 1);
-			return super.setValue(index, value);
-		}
-	};
-	VariableWidthBuilder = class extends Builder {
-		constructor(opts) {
-			super(opts);
-			this._pendingLength = 0;
-			this._offsets = new OffsetsBufferBuilder(opts.type);
-		}
-		setValue(index, value) {
-			const pending = this._pending || (this._pending = new Map());
-			const current = pending.get(index);
-			current && (this._pendingLength -= current.length);
-			this._pendingLength += value instanceof MapRow ? value[kKeys].length : value.length;
-			pending.set(index, value);
-		}
-		setValid(index, isValid) {
-			if (!super.setValid(index, isValid)) {
-				(this._pending || (this._pending = new Map())).set(index, void 0);
-				return false;
-			}
-			return true;
-		}
-		clear() {
-			this._pendingLength = 0;
-			this._pending = void 0;
-			return super.clear();
-		}
-		flush() {
-			this._flush();
-			return super.flush();
-		}
-		finish() {
-			this._flush();
-			return super.finish();
-		}
-		_flush() {
-			const pending = this._pending;
-			const pendingLength = this._pendingLength;
-			this._pendingLength = 0;
-			this._pending = void 0;
-			if (pending && pending.size > 0) this._flushPending(pending, pendingLength);
-			return this;
-		}
-	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/block.mjs
+}));
+// node_modules/apache-arrow/fb/block.mjs
 var Block;
-var init_block = __esm({ "node_modules/apache-arrow/fb/block.mjs"() {
+var init_block = __esmMin((() => {
 	Block = class {
 		constructor() {
 			this.bb = null;
@@ -7345,12 +6491,11 @@ var init_block = __esm({ "node_modules/apache-arrow/fb/block.mjs"() {
 			return builder.offset();
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/footer.mjs
-var Footer;
-var init_footer = __esm({ "node_modules/apache-arrow/fb/footer.mjs"() {
+}));
+// node_modules/apache-arrow/fb/footer.mjs
+var import_flatbuffers$5, Footer;
+var init_footer = __esmMin((() => {
+	import_flatbuffers$5 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	init_block();
 	init_key_value();
 	init_metadata_version();
@@ -7369,7 +6514,7 @@ var init_footer = __esm({ "node_modules/apache-arrow/fb/footer.mjs"() {
 			return (obj || new Footer()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsFooter(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$5.SIZE_PREFIX_LENGTH);
 			return (obj || new Footer()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		version() {
@@ -7440,8 +6585,7 @@ var init_footer = __esm({ "node_modules/apache-arrow/fb/footer.mjs"() {
 			builder.startVector(4, numElems, 4);
 		}
 		static endFooter(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static finishFooterBuffer(builder, offset) {
 			builder.finish(offset);
@@ -7450,19 +6594,16 @@ var init_footer = __esm({ "node_modules/apache-arrow/fb/footer.mjs"() {
 			builder.finish(offset, void 0, true);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/schema.mjs
+}));
+// node_modules/apache-arrow/schema.mjs
 /** @ignore */
 function mergeMaps(m1, m2) {
-	return new Map([...m1 || new Map(), ...m2 || new Map()]);
+	return new Map([...m1 || /* @__PURE__ */ new Map(), ...m2 || /* @__PURE__ */ new Map()]);
 }
 /** @ignore */
-function generateDictionaryMap(fields, dictionaries = new Map()) {
+function generateDictionaryMap(fields, dictionaries = /* @__PURE__ */ new Map()) {
 	for (let i = -1, n = fields.length; ++i < n;) {
-		const field = fields[i];
-		const type = field.type;
+		const type = fields[i].type;
 		if (DataType.isDictionary(type)) {
 			if (!dictionaries.has(type.id)) dictionaries.set(type.id, type.dictionary);
 			else if (dictionaries.get(type.id) !== type.dictionary) throw new Error(`Cannot create Schema containing two different dictionaries with the same Id`);
@@ -7472,7 +6613,7 @@ function generateDictionaryMap(fields, dictionaries = new Map()) {
 	return dictionaries;
 }
 var kSchemaSymbol, kFieldSymbol, Schema, Field;
-var init_schema = __esm({ "node_modules/apache-arrow/schema.mjs"() {
+var init_schema = __esmMin((() => {
 	init_enum();
 	init_type();
 	kSchemaSymbol = Symbol.for("apache-arrow/Schema");
@@ -7487,7 +6628,7 @@ var init_schema = __esm({ "node_modules/apache-arrow/schema.mjs"() {
 		}
 		constructor(fields = [], metadata, dictionaries, metadataVersion = MetadataVersion.V5) {
 			this.fields = fields || [];
-			this.metadata = metadata || new Map();
+			this.metadata = metadata || /* @__PURE__ */ new Map();
 			if (!dictionaries) dictionaries = generateDictionaryMap(this.fields);
 			this.dictionaries = dictionaries;
 			this.metadataVersion = metadataVersion;
@@ -7525,12 +6666,12 @@ var init_schema = __esm({ "node_modules/apache-arrow/schema.mjs"() {
 		assign(...args) {
 			const other = args[0] instanceof Schema ? args[0] : Array.isArray(args[0]) ? new Schema(args[0]) : new Schema(args);
 			const curFields = [...this.fields];
-			const metadata = mergeMaps(mergeMaps(new Map(), this.metadata), other.metadata);
+			const metadata = mergeMaps(mergeMaps(/* @__PURE__ */ new Map(), this.metadata), other.metadata);
 			const newFields = other.fields.filter((f2) => {
 				const i = curFields.findIndex((f) => f.name === f2.name);
-				return ~i ? (curFields[i] = f2.clone({ metadata: mergeMaps(mergeMaps(new Map(), curFields[i].metadata), f2.metadata) })) && false : true;
+				return ~i ? (curFields[i] = f2.clone({ metadata: mergeMaps(mergeMaps(/* @__PURE__ */ new Map(), curFields[i].metadata), f2.metadata) })) && false : true;
 			});
-			const newDictionaries = generateDictionaryMap(newFields, new Map());
+			const newDictionaries = generateDictionaryMap(newFields, /* @__PURE__ */ new Map());
 			return new Schema([...curFields, ...newFields], metadata, new Map([...this.dictionaries, ...newDictionaries]));
 		}
 	};
@@ -7538,8 +6679,8 @@ var init_schema = __esm({ "node_modules/apache-arrow/schema.mjs"() {
 	Schema.prototype.metadata = null;
 	Schema.prototype.dictionaries = null;
 	Schema.prototype[kSchemaSymbol] = true;
-	Object.defineProperty(Schema, Symbol.hasInstance, { value: function isSchemaInstance(instance$7) {
-		return Function.prototype[Symbol.hasInstance].call(this, instance$7) || this === Schema && Schema.isSchema(instance$7);
+	Object.defineProperty(Schema, Symbol.hasInstance, { value: function isSchemaInstance(instance) {
+		return Function.prototype[Symbol.hasInstance].call(this, instance) || this === Schema && Schema.isSchema(instance);
 	} });
 	Field = class Field {
 		/**
@@ -7564,7 +6705,7 @@ var init_schema = __esm({ "node_modules/apache-arrow/schema.mjs"() {
 			this.name = name;
 			this.type = type;
 			this.nullable = nullable;
-			this.metadata = metadata || new Map();
+			this.metadata = metadata || /* @__PURE__ */ new Map();
 		}
 		get typeId() {
 			return this.type.typeId;
@@ -7586,34 +6727,32 @@ var init_schema = __esm({ "node_modules/apache-arrow/schema.mjs"() {
 	Field.prototype.nullable = null;
 	Field.prototype.metadata = null;
 	Field.prototype[kFieldSymbol] = true;
-	Object.defineProperty(Field, Symbol.hasInstance, { value: function isFieldInstance(instance$7) {
-		return Function.prototype[Symbol.hasInstance].call(this, instance$7) || this === Field && Field.isField(instance$7);
+	Object.defineProperty(Field, Symbol.hasInstance, { value: function isFieldInstance(instance) {
+		return Function.prototype[Symbol.hasInstance].call(this, instance) || this === Field && Field.isField(instance);
 	} });
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/ipc/metadata/file.mjs
-var Builder$2, ByteBuffer$1, Footer_, OffHeapFooter, FileBlock;
-var init_file$1 = __esm({ "node_modules/apache-arrow/ipc/metadata/file.mjs"() {
+}));
+// node_modules/apache-arrow/ipc/metadata/file.mjs
+var import_flatbuffers$4, Builder$1, ByteBuffer$2, Footer_, OffHeapFooter, FileBlock;
+var init_file$1 = __esmMin((() => {
 	init_block();
 	init_footer();
+	import_flatbuffers$4 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	init_schema();
 	init_enum();
-	init_buffer$2();
-	init_bigint();
-	Builder$2 = import_flatbuffers.Builder;
-	ByteBuffer$1 = import_flatbuffers.ByteBuffer;
+	init_buffer$1();
+	Builder$1 = import_flatbuffers$4.Builder;
+	ByteBuffer$2 = import_flatbuffers$4.ByteBuffer;
 	Footer_ = class {
 		/** @nocollapse */
 		static decode(buf) {
-			buf = new ByteBuffer$1(toUint8Array(buf));
+			buf = new ByteBuffer$2(toUint8Array(buf));
 			const footer = Footer.getRootAsFooter(buf);
-			const schema = Schema.decode(footer.schema(), new Map(), footer.version());
+			const schema = Schema.decode(footer.schema(), /* @__PURE__ */ new Map(), footer.version());
 			return new OffHeapFooter(schema, footer);
 		}
 		/** @nocollapse */
 		static encode(footer) {
-			const b = new Builder$2();
+			const b = new Builder$1();
 			const schemaOffset = Schema.encode(b, footer.schema);
 			Footer.startRecordBatchesVector(b, footer.numRecordBatches);
 			for (const rb of [...footer.recordBatches()].slice().reverse()) FileBlock.encode(b, rb);
@@ -7698,12 +6837,11 @@ var init_file$1 = __esm({ "node_modules/apache-arrow/ipc/metadata/file.mjs"() {
 			this.bodyLength = bigIntToNumber(bodyLength);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/fb/message.mjs
-var Message$1;
-var init_message$2 = __esm({ "node_modules/apache-arrow/fb/message.mjs"() {
+}));
+// node_modules/apache-arrow/fb/message.mjs
+var import_flatbuffers$3, Message$1;
+var init_message$2 = __esmMin((() => {
+	import_flatbuffers$3 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	init_key_value();
 	init_message_header();
 	init_metadata_version();
@@ -7721,7 +6859,7 @@ var init_message$2 = __esm({ "node_modules/apache-arrow/fb/message.mjs"() {
 			return (obj || new Message$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		static getSizePrefixedRootAsMessage(bb, obj) {
-			bb.setPosition(bb.position() + import_flatbuffers.SIZE_PREFIX_LENGTH);
+			bb.setPosition(bb.position() + import_flatbuffers$3.SIZE_PREFIX_LENGTH);
 			return (obj || new Message$1()).__init(bb.readInt32(bb.position()) + bb.position(), bb);
 		}
 		version() {
@@ -7775,8 +6913,7 @@ var init_message$2 = __esm({ "node_modules/apache-arrow/fb/message.mjs"() {
 			builder.startVector(4, numElems, 4);
 		}
 		static endMessage(builder) {
-			const offset = builder.endObject();
-			return offset;
+			return builder.endObject();
 		}
 		static finishMessageBuffer(builder, offset) {
 			builder.finish(offset);
@@ -7794,37 +6931,35 @@ var init_message$2 = __esm({ "node_modules/apache-arrow/fb/message.mjs"() {
 			return Message$1.endMessage(builder);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/visitor/typeassembler.mjs
-var TypeAssembler, instance$6;
-var init_typeassembler = __esm({ "node_modules/apache-arrow/visitor/typeassembler.mjs"() {
+}));
+// node_modules/apache-arrow/visitor/typeassembler.mjs
+var TypeAssembler, instance$1;
+var init_typeassembler = __esmMin((() => {
 	init_visitor();
-	init_null$1();
-	init_int$2();
+	init_null();
+	init_int$1();
 	init_floating_point();
-	init_binary$1();
+	init_binary();
 	init_binary_view();
 	init_large_binary();
-	init_bool$1();
-	init_utf8$1();
+	init_bool();
+	init_utf8();
 	init_utf8_view();
 	init_large_utf8();
-	init_decimal$1();
-	init_date$1();
-	init_time$1();
-	init_timestamp$1();
-	init_interval$2();
-	init_duration$1();
-	init_list$1();
+	init_decimal();
+	init_date();
+	init_time();
+	init_timestamp();
+	init_interval$1();
+	init_duration();
+	init_list();
 	init_large_list();
 	init_struct_();
-	init_union$1();
+	init_union();
 	init_dictionary_encoding();
 	init_fixed_size_binary();
 	init_fixed_size_list();
-	init_map$2();
+	init_map$1();
 	TypeAssembler = class extends Visitor {
 		visit(node, builder) {
 			return node == null || builder == null ? void 0 : super.visit(node, builder);
@@ -7951,22 +7086,20 @@ var init_typeassembler = __esm({ "node_modules/apache-arrow/visitor/typeassemble
 			return Map$1.endMap(b);
 		}
 	};
-	instance$6 = new TypeAssembler();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/ipc/metadata/json.mjs
+	instance$1 = new TypeAssembler();
+}));
+// node_modules/apache-arrow/ipc/metadata/json.mjs
 /** @ignore */
-function schemaFromJSON(_schema, dictionaries = new Map()) {
+function schemaFromJSON(_schema, dictionaries = /* @__PURE__ */ new Map()) {
 	return new Schema(schemaFieldsFromJSON(_schema, dictionaries), customMetadataFromJSON(_schema["metadata"]), dictionaries);
 }
 /** @ignore */
 function recordBatchFromJSON(b) {
-	return new RecordBatch$2(b["count"], fieldNodesFromJSON(b["columns"]), buffersFromJSON(b["columns"]), null, variadicBufferCountsFromJSON(b["columns"]));
+	return new RecordBatch$1(b["count"], fieldNodesFromJSON(b["columns"]), buffersFromJSON(b["columns"]), null, variadicBufferCountsFromJSON(b["columns"]));
 }
 /** @ignore */
 function dictionaryBatchFromJSON(b) {
-	return new DictionaryBatch$1(recordBatchFromJSON(b["data"]), b["id"], b["isDelta"]);
+	return new DictionaryBatch(recordBatchFromJSON(b["data"]), b["id"], b["isDelta"]);
 }
 /** @ignore */
 function schemaFieldsFromJSON(_schema, dictionaries) {
@@ -8113,50 +7246,47 @@ function typeFromJSON(f, children) {
 	}
 	throw new Error(`Unrecognized type: "${typeId}"`);
 }
-var init_json = __esm({ "node_modules/apache-arrow/ipc/metadata/json.mjs"() {
+var init_json = __esmMin((() => {
 	init_schema();
 	init_type();
 	init_message$1();
 	init_enum();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/ipc/metadata/message.mjs
+}));
+// node_modules/apache-arrow/ipc/metadata/message.mjs
 /** @ignore */
 function messageHeaderFromJSON(message, type) {
-	return () => {
+	return (() => {
 		switch (type) {
 			case MessageHeader.Schema: return Schema.fromJSON(message);
-			case MessageHeader.RecordBatch: return RecordBatch$2.fromJSON(message);
-			case MessageHeader.DictionaryBatch: return DictionaryBatch$1.fromJSON(message);
+			case MessageHeader.RecordBatch: return RecordBatch$1.fromJSON(message);
+			case MessageHeader.DictionaryBatch: return DictionaryBatch.fromJSON(message);
 		}
 		throw new Error(`Unrecognized Message type: { name: ${MessageHeader[type]}, type: ${type} }`);
-	};
+	});
 }
 /** @ignore */
 function decodeMessageHeader(message, type) {
-	return () => {
+	return (() => {
 		switch (type) {
-			case MessageHeader.Schema: return Schema.decode(message.header(new Schema$1()), new Map(), message.version());
-			case MessageHeader.RecordBatch: return RecordBatch$2.decode(message.header(new RecordBatch$1()), message.version());
-			case MessageHeader.DictionaryBatch: return DictionaryBatch$1.decode(message.header(new DictionaryBatch()), message.version());
+			case MessageHeader.Schema: return Schema.decode(message.header(new Schema$1()), /* @__PURE__ */ new Map(), message.version());
+			case MessageHeader.RecordBatch: return RecordBatch$1.decode(message.header(new RecordBatch$2()), message.version());
+			case MessageHeader.DictionaryBatch: return DictionaryBatch.decode(message.header(new DictionaryBatch$1()), message.version());
 		}
 		throw new Error(`Unrecognized Message type: { name: ${MessageHeader[type]}, type: ${type} }`);
-	};
+	});
 }
 /** @ignore */
-function decodeSchema(_schema, dictionaries = new Map(), version = MetadataVersion.V5) {
+function decodeSchema(_schema, dictionaries = /* @__PURE__ */ new Map(), version = MetadataVersion.V5) {
 	const fields = decodeSchemaFields(_schema, dictionaries);
 	return new Schema(fields, decodeCustomMetadata(_schema), dictionaries, version);
 }
 /** @ignore */
 function decodeRecordBatch(batch, version = MetadataVersion.V5) {
-	const recordBatch = new RecordBatch$2(batch.length(), decodeFieldNodes(batch), decodeBuffers(batch, version), decodeBodyCompression(batch.compression()), decodeVariadicBufferCounts(batch));
-	return recordBatch;
+	return new RecordBatch$1(batch.length(), decodeFieldNodes(batch), decodeBuffers(batch, version), decodeBodyCompression(batch.compression()), decodeVariadicBufferCounts(batch));
 }
 /** @ignore */
 function decodeDictionaryBatch(batch, version = MetadataVersion.V5) {
-	return new DictionaryBatch$1(RecordBatch$2.decode(batch.data(), version), batch.id(), batch.isDelta());
+	return new DictionaryBatch(RecordBatch$1.decode(batch.data(), version), batch.id(), batch.isDelta());
 }
 /** @ignore */
 function decodeBufferRegion(b) {
@@ -8225,7 +7355,7 @@ function decodeField(f, dictionaries) {
 }
 /** @ignore */
 function decodeCustomMetadata(parent) {
-	const data = new Map();
+	const data = /* @__PURE__ */ new Map();
 	if (parent) {
 		for (let entry, key, i = -1, n = Math.trunc(parent.customMetadataLength()); ++i < n;) if ((entry = parent.customMetadata(i)) && (key = entry.key()) != null) data.set(key, entry.value());
 	}
@@ -8233,7 +7363,7 @@ function decodeCustomMetadata(parent) {
 }
 /** @ignore */
 function decodeMessageCustomMetadata(message) {
-	const data = new Map();
+	const data = /* @__PURE__ */ new Map();
 	for (let entry, key, i = -1, n = Math.trunc(message.customMetadataLength()); ++i < n;) if ((entry = message.customMetadata(i)) && (key = entry.key()) != null) data.set(key, entry.value());
 	return data;
 }
@@ -8312,7 +7442,7 @@ function decodeFieldType(f, children) {
 }
 /** @ignore */
 function decodeBodyCompression(b) {
-	return b ? new BodyCompression$1(b.codec(), b.method()) : null;
+	return b ? new BodyCompression(b.codec(), b.method()) : null;
 }
 /** @ignore */
 function encodeSchema(b, schema) {
@@ -8340,11 +7470,11 @@ function encodeField(b, field) {
 	let dictionaryOffset = -1;
 	const type = field.type;
 	let typeId = field.typeId;
-	if (!DataType.isDictionary(type)) typeOffset = instance$6.visit(type, b);
+	if (!DataType.isDictionary(type)) typeOffset = instance$1.visit(type, b);
 	else {
 		typeId = type.dictionary.typeId;
-		dictionaryOffset = instance$6.visit(type, b);
-		typeOffset = instance$6.visit(type.dictionary, b);
+		dictionaryOffset = instance$1.visit(type, b);
+		typeOffset = instance$1.visit(type.dictionary, b);
 	}
 	const childOffsets = (type.children || []).map((f) => Field.encode(b, f));
 	const childrenVectorOffset = Field$1.createChildrenVector(b, childOffsets);
@@ -8372,39 +7502,39 @@ function encodeRecordBatch(b, recordBatch) {
 	const nodes = recordBatch.nodes || [];
 	const buffers = recordBatch.buffers || [];
 	const variadicBufferCounts = recordBatch.variadicBufferCounts || [];
-	RecordBatch$1.startNodesVector(b, nodes.length);
+	RecordBatch$2.startNodesVector(b, nodes.length);
 	for (const n of nodes.slice().reverse()) FieldNode.encode(b, n);
 	const nodesVectorOffset = b.endVector();
-	RecordBatch$1.startBuffersVector(b, buffers.length);
+	RecordBatch$2.startBuffersVector(b, buffers.length);
 	for (const b_ of buffers.slice().reverse()) BufferRegion.encode(b, b_);
 	const buffersVectorOffset = b.endVector();
 	let bodyCompressionOffset = null;
 	if (recordBatch.compression !== null) bodyCompressionOffset = encodeBodyCompression(b, recordBatch.compression);
 	let variadicBufferCountsOffset = -1;
-	if (variadicBufferCounts.length > 0) variadicBufferCountsOffset = RecordBatch$1.createVariadicBufferCountsVector(b, variadicBufferCounts.map(BigInt));
-	RecordBatch$1.startRecordBatch(b);
-	RecordBatch$1.addLength(b, BigInt(recordBatch.length));
-	RecordBatch$1.addNodes(b, nodesVectorOffset);
-	RecordBatch$1.addBuffers(b, buffersVectorOffset);
-	if (recordBatch.compression !== null && bodyCompressionOffset) RecordBatch$1.addCompression(b, bodyCompressionOffset);
-	if (variadicBufferCountsOffset !== -1) RecordBatch$1.addVariadicBufferCounts(b, variadicBufferCountsOffset);
-	return RecordBatch$1.endRecordBatch(b);
+	if (variadicBufferCounts.length > 0) variadicBufferCountsOffset = RecordBatch$2.createVariadicBufferCountsVector(b, variadicBufferCounts.map(BigInt));
+	RecordBatch$2.startRecordBatch(b);
+	RecordBatch$2.addLength(b, BigInt(recordBatch.length));
+	RecordBatch$2.addNodes(b, nodesVectorOffset);
+	RecordBatch$2.addBuffers(b, buffersVectorOffset);
+	if (recordBatch.compression !== null && bodyCompressionOffset) RecordBatch$2.addCompression(b, bodyCompressionOffset);
+	if (variadicBufferCountsOffset !== -1) RecordBatch$2.addVariadicBufferCounts(b, variadicBufferCountsOffset);
+	return RecordBatch$2.endRecordBatch(b);
 }
 /** @ignore */
 function encodeBodyCompression(b, node) {
-	BodyCompression.startBodyCompression(b);
-	BodyCompression.addCodec(b, node.type);
-	BodyCompression.addMethod(b, node.method);
-	return BodyCompression.endBodyCompression(b);
+	BodyCompression$1.startBodyCompression(b);
+	BodyCompression$1.addCodec(b, node.type);
+	BodyCompression$1.addMethod(b, node.method);
+	return BodyCompression$1.endBodyCompression(b);
 }
 /** @ignore */
 function encodeDictionaryBatch(b, dictionaryBatch) {
-	const dataOffset = RecordBatch$2.encode(b, dictionaryBatch.data);
-	DictionaryBatch.startDictionaryBatch(b);
-	DictionaryBatch.addId(b, BigInt(dictionaryBatch.id));
-	DictionaryBatch.addIsDelta(b, dictionaryBatch.isDelta);
-	DictionaryBatch.addData(b, dataOffset);
-	return DictionaryBatch.endDictionaryBatch(b);
+	const dataOffset = RecordBatch$1.encode(b, dictionaryBatch.data);
+	DictionaryBatch$1.startDictionaryBatch(b);
+	DictionaryBatch$1.addId(b, BigInt(dictionaryBatch.id));
+	DictionaryBatch$1.addIsDelta(b, dictionaryBatch.isDelta);
+	DictionaryBatch$1.addData(b, dataOffset);
+	return DictionaryBatch$1.endDictionaryBatch(b);
 }
 /** @ignore */
 function encodeFieldNode(b, node) {
@@ -8414,41 +7544,41 @@ function encodeFieldNode(b, node) {
 function encodeBufferRegion(b, node) {
 	return Buffer.createBuffer(b, BigInt(node.offset), BigInt(node.length));
 }
-var Builder$1, ByteBuffer, Message, RecordBatch$2, DictionaryBatch$1, BufferRegion, FieldNode, BodyCompression$1, platformIsLittleEndian;
-var init_message$1 = __esm({ "node_modules/apache-arrow/ipc/metadata/message.mjs"() {
+var import_flatbuffers$2, Builder, ByteBuffer$1, Message, RecordBatch$1, DictionaryBatch, BufferRegion, FieldNode, BodyCompression, platformIsLittleEndian;
+var init_message$1 = __esmMin((() => {
+	import_flatbuffers$2 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	init_schema$1();
-	init_int$2();
+	init_int$1();
 	init_record_batch();
 	init_dictionary_batch();
-	init_buffer$1();
+	init_buffer();
 	init_field();
 	init_field_node();
 	init_type$1();
 	init_key_value();
 	init_endianness();
 	init_floating_point();
-	init_decimal$1();
-	init_date$1();
-	init_time$1();
-	init_timestamp$1();
-	init_interval$2();
-	init_duration$1();
-	init_union$1();
+	init_decimal();
+	init_date();
+	init_time();
+	init_timestamp();
+	init_interval$1();
+	init_duration();
+	init_union();
 	init_fixed_size_binary();
 	init_fixed_size_list();
-	init_map$2();
+	init_map$1();
 	init_message$2();
 	init_body_compression();
 	init_body_compression_method();
 	init_schema();
-	init_buffer$2();
-	init_bigint();
+	init_buffer$1();
 	init_enum();
 	init_typeassembler();
 	init_json();
 	init_type();
-	Builder$1 = import_flatbuffers.Builder;
-	ByteBuffer = import_flatbuffers.ByteBuffer;
+	Builder = import_flatbuffers$2.Builder;
+	ByteBuffer$1 = import_flatbuffers$2.ByteBuffer;
 	Message = class Message {
 		/** @nocollapse */
 		static fromJSON(msg, headerType) {
@@ -8458,7 +7588,7 @@ var init_message$1 = __esm({ "node_modules/apache-arrow/ipc/metadata/message.mjs
 		}
 		/** @nocollapse */
 		static decode(buf) {
-			buf = new ByteBuffer(toUint8Array(buf));
+			buf = new ByteBuffer$1(toUint8Array(buf));
 			const _message = Message$1.getRootAsMessage(buf);
 			const bodyLength = _message.bodyLength();
 			const version = _message.version();
@@ -8470,11 +7600,11 @@ var init_message$1 = __esm({ "node_modules/apache-arrow/ipc/metadata/message.mjs
 		}
 		/** @nocollapse */
 		static encode(message) {
-			const b = new Builder$1();
+			const b = new Builder();
 			let headerOffset = -1;
 			if (message.isSchema()) headerOffset = Schema.encode(b, message.header());
-			else if (message.isRecordBatch()) headerOffset = RecordBatch$2.encode(b, message.header());
-			else if (message.isDictionaryBatch()) headerOffset = DictionaryBatch$1.encode(b, message.header());
+			else if (message.isRecordBatch()) headerOffset = RecordBatch$1.encode(b, message.header());
+			else if (message.isDictionaryBatch()) headerOffset = DictionaryBatch.encode(b, message.header());
 			const customMetadataOffset = !(message.metadata && message.metadata.size > 0) ? -1 : Message$1.createCustomMetadataVector(b, [...message.metadata].map(([k, v]) => {
 				const key = b.createString(`${k}`);
 				const val = b.createString(`${v}`);
@@ -8495,8 +7625,8 @@ var init_message$1 = __esm({ "node_modules/apache-arrow/ipc/metadata/message.mjs
 		/** @nocollapse */
 		static from(header, bodyLength = 0) {
 			if (header instanceof Schema) return new Message(0, MetadataVersion.V5, MessageHeader.Schema, header);
-			if (header instanceof RecordBatch$2) return new Message(bodyLength, MetadataVersion.V5, MessageHeader.RecordBatch, header, header.metadata);
-			if (header instanceof DictionaryBatch$1) return new Message(bodyLength, MetadataVersion.V5, MessageHeader.DictionaryBatch, header);
+			if (header instanceof RecordBatch$1) return new Message(bodyLength, MetadataVersion.V5, MessageHeader.RecordBatch, header, header.metadata);
+			if (header instanceof DictionaryBatch) return new Message(bodyLength, MetadataVersion.V5, MessageHeader.DictionaryBatch, header);
 			throw new Error(`Unrecognized Message header: ${header}`);
 		}
 		get type() {
@@ -8532,14 +7662,14 @@ var init_message$1 = __esm({ "node_modules/apache-arrow/ipc/metadata/message.mjs
 		constructor(bodyLength, version, headerType, header, metadata) {
 			this._version = version;
 			this._headerType = headerType;
-			this.body = new Uint8Array(0);
+			this.body = /* @__PURE__ */ new Uint8Array(0);
 			this._compression = header === null || header === void 0 ? void 0 : header.compression;
 			header && (this._createHeader = () => header);
 			this._bodyLength = bigIntToNumber(bodyLength);
-			this._metadata = metadata || new Map();
+			this._metadata = metadata || /* @__PURE__ */ new Map();
 		}
 	};
-	RecordBatch$2 = class {
+	RecordBatch$1 = class {
 		get nodes() {
 			return this._nodes;
 		}
@@ -8564,10 +7694,10 @@ var init_message$1 = __esm({ "node_modules/apache-arrow/ipc/metadata/message.mjs
 			this._length = bigIntToNumber(length);
 			this._compression = compression;
 			this._variadicBufferCounts = variadicBufferCounts;
-			this._metadata = metadata || new Map();
+			this._metadata = metadata || /* @__PURE__ */ new Map();
 		}
 	};
-	DictionaryBatch$1 = class {
+	DictionaryBatch = class {
 		get id() {
 			return this._id;
 		}
@@ -8604,7 +7734,7 @@ var init_message$1 = __esm({ "node_modules/apache-arrow/ipc/metadata/message.mjs
 			this.nullCount = bigIntToNumber(nullCount);
 		}
 	};
-	BodyCompression$1 = class {
+	BodyCompression = class {
 		constructor(type, method = BodyCompressionMethod.BUFFER) {
 			this.type = type;
 			this.method = method;
@@ -8616,35 +7746,28 @@ var init_message$1 = __esm({ "node_modules/apache-arrow/ipc/metadata/message.mjs
 	Schema["encode"] = encodeSchema;
 	Schema["decode"] = decodeSchema;
 	Schema["fromJSON"] = schemaFromJSON;
-	RecordBatch$2["encode"] = encodeRecordBatch;
-	RecordBatch$2["decode"] = decodeRecordBatch;
-	RecordBatch$2["fromJSON"] = recordBatchFromJSON;
-	DictionaryBatch$1["encode"] = encodeDictionaryBatch;
-	DictionaryBatch$1["decode"] = decodeDictionaryBatch;
-	DictionaryBatch$1["fromJSON"] = dictionaryBatchFromJSON;
+	RecordBatch$1["encode"] = encodeRecordBatch;
+	RecordBatch$1["decode"] = decodeRecordBatch;
+	RecordBatch$1["fromJSON"] = recordBatchFromJSON;
+	DictionaryBatch["encode"] = encodeDictionaryBatch;
+	DictionaryBatch["decode"] = decodeDictionaryBatch;
+	DictionaryBatch["fromJSON"] = dictionaryBatchFromJSON;
 	FieldNode["encode"] = encodeFieldNode;
 	FieldNode["decode"] = decodeFieldNode;
 	BufferRegion["encode"] = encodeBufferRegion;
 	BufferRegion["decode"] = decodeBufferRegion;
-	BodyCompression$1["encode"] = encodeBodyCompression;
-	BodyCompression$1["decode"] = decodeBodyCompression;
+	BodyCompression["encode"] = encodeBodyCompression;
+	BodyCompression["decode"] = decodeBodyCompression;
 	platformIsLittleEndian = (() => {
-		const buffer = new ArrayBuffer(2);
-		new DataView(buffer).setInt16(
-			0,
-			256,
-			true
-			/* littleEndian */
-);
+		const buffer = /* @__PURE__ */ new ArrayBuffer(2);
+		new DataView(buffer).setInt16(0, 256, true);
 		return new Int16Array(buffer)[0] === 256;
 	})();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/io/interfaces.mjs
+}));
+// node_modules/apache-arrow/io/interfaces.mjs
 var ITERATOR_DONE, ArrowJSON, ReadableInterop, AsyncQueue;
-var init_interfaces = __esm({ "node_modules/apache-arrow/io/interfaces.mjs"() {
-	init_modules();
+var init_interfaces = __esmMin((() => {
+	init_tslib_es6();
 	init_adapters();
 	ITERATOR_DONE = Object.freeze({
 		done: true,
@@ -8772,17 +7895,15 @@ var init_interfaces = __esm({ "node_modules/apache-arrow/io/interfaces.mjs"() {
 			throw new Error(`AsyncQueue is closed`);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/io/stream.mjs
+}));
+// node_modules/apache-arrow/io/stream.mjs
 var AsyncByteQueue, ByteStream, AsyncByteStream, ByteStreamSource, AsyncByteStreamSource;
-var init_stream = __esm({ "node_modules/apache-arrow/io/stream.mjs"() {
-	init_modules();
+var init_stream = __esmMin((() => {
+	init_tslib_es6();
 	init_adapters();
-	init_utf8$2();
+	init_utf8$1();
 	init_interfaces();
-	init_buffer$2();
+	init_buffer$1();
 	init_compat();
 	AsyncByteQueue = class extends AsyncQueue {
 		write(value) {
@@ -8793,14 +7914,14 @@ var init_stream = __esm({ "node_modules/apache-arrow/io/stream.mjs"() {
 		}
 		toUint8Array(sync = false) {
 			return sync ? joinUint8Arrays(this._values)[0] : (() => __awaiter(this, void 0, void 0, function* () {
-				var _a$4, e_1, _b$1, _c$1;
+				var _a, e_1, _b, _c;
 				const buffers = [];
 				let byteLength = 0;
 				try {
-					for (var _d$1 = true, _e$1 = __asyncValues(this), _f$1; _f$1 = yield _e$1.next(), _a$4 = _f$1.done, !_a$4; _d$1 = true) {
-						_c$1 = _f$1.value;
-						_d$1 = false;
-						const chunk = _c$1;
+					for (var _d = true, _e = __asyncValues(this), _f; _f = yield _e.next(), _a = _f.done, !_a; _d = true) {
+						_c = _f.value;
+						_d = false;
+						const chunk = _c;
 						buffers.push(chunk);
 						byteLength += chunk.byteLength;
 					}
@@ -8808,7 +7929,7 @@ var init_stream = __esm({ "node_modules/apache-arrow/io/stream.mjs"() {
 					e_1 = { error: e_1_1 };
 				} finally {
 					try {
-						if (!_d$1 && !_a$4 && (_b$1 = _e$1.return)) yield _b$1.call(_e$1);
+						if (!_d && !_a && (_b = _e.return)) yield _b.call(_e);
 					} finally {
 						if (e_1) throw e_1.error;
 					}
@@ -8950,15 +8071,13 @@ var init_stream = __esm({ "node_modules/apache-arrow/io/stream.mjs"() {
 			});
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/io/file.mjs
+}));
+// node_modules/apache-arrow/io/file.mjs
 var RandomAccessFile, AsyncRandomAccessFile;
-var init_file = __esm({ "node_modules/apache-arrow/io/file.mjs"() {
-	init_modules();
+var init_file = __esmMin((() => {
+	init_tslib_es6();
 	init_stream();
-	init_buffer$2();
+	init_buffer$1();
 	RandomAccessFile = class extends ByteStream {
 		constructor(buffer, byteLength) {
 			super();
@@ -9083,24 +8202,15 @@ var init_file = __esm({ "node_modules/apache-arrow/io/file.mjs"() {
 			});
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/util/int.mjs
-var int_exports = {};
-__export(int_exports, {
-	BaseInt64: () => BaseInt64,
-	Int128: () => Int128,
-	Int64: () => Int64$1,
-	Uint64: () => Uint64$1
-});
+}));
+// node_modules/apache-arrow/util/int.mjs
 /** @ignore */
 function intAsHex(value) {
-	if (value < 0) value = 4294967295 + value + 1;
+	if (value < 0) value = 0xffffffff + value + 1;
 	return `0x${value.toString(16)}`;
 }
-var carryBit16, kInt32DecimalDigits, kPowersOfTen, BaseInt64, Uint64$1, Int64$1, Int128;
-var init_int$1 = __esm({ "node_modules/apache-arrow/util/int.mjs"() {
+var carryBit16, kInt32DecimalDigits, kPowersOfTen, BaseInt64, Uint64, Int64, Int128;
+var init_int = __esmMin((() => {
 	carryBit16 = 65536;
 	kInt32DecimalDigits = 8;
 	kPowersOfTen = [
@@ -9170,7 +8280,7 @@ var init_int$1 = __esm({ "node_modules/apache-arrow/util/int.mjs"() {
 			return `${intAsHex(this.buffer[1])} ${intAsHex(this.buffer[0])}`;
 		}
 	};
-	Uint64$1 = class Uint64$1 extends BaseInt64 {
+	Uint64 = class Uint64 extends BaseInt64 {
 		times(other) {
 			this._times(other);
 			return this;
@@ -9180,21 +8290,21 @@ var init_int$1 = __esm({ "node_modules/apache-arrow/util/int.mjs"() {
 			return this;
 		}
 		/** @nocollapse */
-		static from(val, out_buffer = new Uint32Array(2)) {
-			return Uint64$1.fromString(typeof val === "string" ? val : val.toString(), out_buffer);
+		static from(val, out_buffer = /* @__PURE__ */ new Uint32Array(2)) {
+			return Uint64.fromString(typeof val === "string" ? val : val.toString(), out_buffer);
 		}
 		/** @nocollapse */
-		static fromNumber(num, out_buffer = new Uint32Array(2)) {
-			return Uint64$1.fromString(num.toString(), out_buffer);
+		static fromNumber(num, out_buffer = /* @__PURE__ */ new Uint32Array(2)) {
+			return Uint64.fromString(num.toString(), out_buffer);
 		}
 		/** @nocollapse */
-		static fromString(str, out_buffer = new Uint32Array(2)) {
+		static fromString(str, out_buffer = /* @__PURE__ */ new Uint32Array(2)) {
 			const length = str.length;
-			const out = new Uint64$1(out_buffer);
+			const out = new Uint64(out_buffer);
 			for (let posn = 0; posn < length;) {
 				const group = kInt32DecimalDigits < length - posn ? kInt32DecimalDigits : length - posn;
-				const chunk = new Uint64$1(new Uint32Array([Number.parseInt(str.slice(posn, posn + group), 10), 0]));
-				const multiple = new Uint64$1(new Uint32Array([kPowersOfTen[group], 0]));
+				const chunk = new Uint64(new Uint32Array([Number.parseInt(str.slice(posn, posn + group), 10), 0]));
+				const multiple = new Uint64(new Uint32Array([kPowersOfTen[group], 0]));
 				out.times(multiple);
 				out.plus(chunk);
 				posn += group;
@@ -9204,21 +8314,19 @@ var init_int$1 = __esm({ "node_modules/apache-arrow/util/int.mjs"() {
 		/** @nocollapse */
 		static convertArray(values) {
 			const data = new Uint32Array(values.length * 2);
-			for (let i = -1, n = values.length; ++i < n;) Uint64$1.from(values[i], new Uint32Array(data.buffer, data.byteOffset + 2 * i * 4, 2));
+			for (let i = -1, n = values.length; ++i < n;) Uint64.from(values[i], new Uint32Array(data.buffer, data.byteOffset + 2 * i * 4, 2));
 			return data;
 		}
 		/** @nocollapse */
 		static multiply(left, right) {
-			const rtrn = new Uint64$1(new Uint32Array(left.buffer));
-			return rtrn.times(right);
+			return new Uint64(new Uint32Array(left.buffer)).times(right);
 		}
 		/** @nocollapse */
 		static add(left, right) {
-			const rtrn = new Uint64$1(new Uint32Array(left.buffer));
-			return rtrn.plus(right);
+			return new Uint64(new Uint32Array(left.buffer)).plus(right);
 		}
 	};
-	Int64$1 = class Int64$1 extends BaseInt64 {
+	Int64 = class Int64 extends BaseInt64 {
 		negate() {
 			this.buffer[0] = ~this.buffer[0] + 1;
 			this.buffer[1] = ~this.buffer[1];
@@ -9239,22 +8347,22 @@ var init_int$1 = __esm({ "node_modules/apache-arrow/util/int.mjs"() {
 			return this_high < other_high || this_high === other_high && this.buffer[0] < other.buffer[0];
 		}
 		/** @nocollapse */
-		static from(val, out_buffer = new Uint32Array(2)) {
-			return Int64$1.fromString(typeof val === "string" ? val : val.toString(), out_buffer);
+		static from(val, out_buffer = /* @__PURE__ */ new Uint32Array(2)) {
+			return Int64.fromString(typeof val === "string" ? val : val.toString(), out_buffer);
 		}
 		/** @nocollapse */
-		static fromNumber(num, out_buffer = new Uint32Array(2)) {
-			return Int64$1.fromString(num.toString(), out_buffer);
+		static fromNumber(num, out_buffer = /* @__PURE__ */ new Uint32Array(2)) {
+			return Int64.fromString(num.toString(), out_buffer);
 		}
 		/** @nocollapse */
-		static fromString(str, out_buffer = new Uint32Array(2)) {
+		static fromString(str, out_buffer = /* @__PURE__ */ new Uint32Array(2)) {
 			const negate = str.startsWith("-");
 			const length = str.length;
-			const out = new Int64$1(out_buffer);
+			const out = new Int64(out_buffer);
 			for (let posn = negate ? 1 : 0; posn < length;) {
 				const group = kInt32DecimalDigits < length - posn ? kInt32DecimalDigits : length - posn;
-				const chunk = new Int64$1(new Uint32Array([Number.parseInt(str.slice(posn, posn + group), 10), 0]));
-				const multiple = new Int64$1(new Uint32Array([kPowersOfTen[group], 0]));
+				const chunk = new Int64(new Uint32Array([Number.parseInt(str.slice(posn, posn + group), 10), 0]));
+				const multiple = new Int64(new Uint32Array([kPowersOfTen[group], 0]));
 				out.times(multiple);
 				out.plus(chunk);
 				posn += group;
@@ -9264,18 +8372,16 @@ var init_int$1 = __esm({ "node_modules/apache-arrow/util/int.mjs"() {
 		/** @nocollapse */
 		static convertArray(values) {
 			const data = new Uint32Array(values.length * 2);
-			for (let i = -1, n = values.length; ++i < n;) Int64$1.from(values[i], new Uint32Array(data.buffer, data.byteOffset + 2 * i * 4, 2));
+			for (let i = -1, n = values.length; ++i < n;) Int64.from(values[i], new Uint32Array(data.buffer, data.byteOffset + 2 * i * 4, 2));
 			return data;
 		}
 		/** @nocollapse */
 		static multiply(left, right) {
-			const rtrn = new Int64$1(new Uint32Array(left.buffer));
-			return rtrn.times(right);
+			return new Int64(new Uint32Array(left.buffer)).times(right);
 		}
 		/** @nocollapse */
 		static add(left, right) {
-			const rtrn = new Int64$1(new Uint32Array(left.buffer));
-			return rtrn.plus(right);
+			return new Int64(new Uint32Array(left.buffer)).plus(right);
 		}
 	};
 	Int128 = class Int128 {
@@ -9283,10 +8389,10 @@ var init_int$1 = __esm({ "node_modules/apache-arrow/util/int.mjs"() {
 			this.buffer = buffer;
 		}
 		high() {
-			return new Int64$1(new Uint32Array(this.buffer.buffer, this.buffer.byteOffset + 8, 2));
+			return new Int64(new Uint32Array(this.buffer.buffer, this.buffer.byteOffset + 8, 2));
 		}
 		low() {
-			return new Int64$1(new Uint32Array(this.buffer.buffer, this.buffer.byteOffset, 2));
+			return new Int64(new Uint32Array(this.buffer.buffer, this.buffer.byteOffset, 2));
 		}
 		negate() {
 			this.buffer[0] = ~this.buffer[0] + 1;
@@ -9299,31 +8405,30 @@ var init_int$1 = __esm({ "node_modules/apache-arrow/util/int.mjs"() {
 			return this;
 		}
 		times(other) {
-			const L0 = new Uint64$1(new Uint32Array([this.buffer[3], 0]));
-			const L1 = new Uint64$1(new Uint32Array([this.buffer[2], 0]));
-			const L2 = new Uint64$1(new Uint32Array([this.buffer[1], 0]));
-			const L3 = new Uint64$1(new Uint32Array([this.buffer[0], 0]));
-			const R0 = new Uint64$1(new Uint32Array([other.buffer[3], 0]));
-			const R1 = new Uint64$1(new Uint32Array([other.buffer[2], 0]));
-			const R2 = new Uint64$1(new Uint32Array([other.buffer[1], 0]));
-			const R3 = new Uint64$1(new Uint32Array([other.buffer[0], 0]));
-			let product = Uint64$1.multiply(L3, R3);
+			const L0 = new Uint64(new Uint32Array([this.buffer[3], 0]));
+			const L1 = new Uint64(new Uint32Array([this.buffer[2], 0]));
+			const L2 = new Uint64(new Uint32Array([this.buffer[1], 0]));
+			const L3 = new Uint64(new Uint32Array([this.buffer[0], 0]));
+			const R0 = new Uint64(new Uint32Array([other.buffer[3], 0]));
+			const R1 = new Uint64(new Uint32Array([other.buffer[2], 0]));
+			const R2 = new Uint64(new Uint32Array([other.buffer[1], 0]));
+			const R3 = new Uint64(new Uint32Array([other.buffer[0], 0]));
+			let product = Uint64.multiply(L3, R3);
 			this.buffer[0] = product.low();
-			const sum = new Uint64$1(new Uint32Array([product.high(), 0]));
-			product = Uint64$1.multiply(L2, R3);
+			const sum = new Uint64(new Uint32Array([product.high(), 0]));
+			product = Uint64.multiply(L2, R3);
 			sum.plus(product);
-			product = Uint64$1.multiply(L3, R2);
+			product = Uint64.multiply(L3, R2);
 			sum.plus(product);
 			this.buffer[1] = sum.low();
 			this.buffer[3] = sum.lessThan(product) ? 1 : 0;
 			this.buffer[2] = sum.high();
-			const high = new Uint64$1(new Uint32Array(this.buffer.buffer, this.buffer.byteOffset + 8, 2));
-			high.plus(Uint64$1.multiply(L1, R3)).plus(Uint64$1.multiply(L2, R2)).plus(Uint64$1.multiply(L3, R1));
-			this.buffer[3] += Uint64$1.multiply(L0, R3).plus(Uint64$1.multiply(L1, R2)).plus(Uint64$1.multiply(L2, R1)).plus(Uint64$1.multiply(L3, R0)).low();
+			new Uint64(new Uint32Array(this.buffer.buffer, this.buffer.byteOffset + 8, 2)).plus(Uint64.multiply(L1, R3)).plus(Uint64.multiply(L2, R2)).plus(Uint64.multiply(L3, R1));
+			this.buffer[3] += Uint64.multiply(L0, R3).plus(Uint64.multiply(L1, R2)).plus(Uint64.multiply(L2, R1)).plus(Uint64.multiply(L3, R0)).low();
 			return this;
 		}
 		plus(other) {
-			const sums = new Uint32Array(4);
+			const sums = /* @__PURE__ */ new Uint32Array(4);
 			sums[3] = this.buffer[3] + other.buffer[3] >>> 0;
 			sums[2] = this.buffer[2] + other.buffer[2] >>> 0;
 			sums[1] = this.buffer[1] + other.buffer[1] >>> 0;
@@ -9342,24 +8447,22 @@ var init_int$1 = __esm({ "node_modules/apache-arrow/util/int.mjs"() {
 		}
 		/** @nocollapse */
 		static multiply(left, right) {
-			const rtrn = new Int128(new Uint32Array(left.buffer));
-			return rtrn.times(right);
+			return new Int128(new Uint32Array(left.buffer)).times(right);
 		}
 		/** @nocollapse */
 		static add(left, right) {
-			const rtrn = new Int128(new Uint32Array(left.buffer));
-			return rtrn.plus(right);
+			return new Int128(new Uint32Array(left.buffer)).plus(right);
 		}
 		/** @nocollapse */
-		static from(val, out_buffer = new Uint32Array(4)) {
+		static from(val, out_buffer = /* @__PURE__ */ new Uint32Array(4)) {
 			return Int128.fromString(typeof val === "string" ? val : val.toString(), out_buffer);
 		}
 		/** @nocollapse */
-		static fromNumber(num, out_buffer = new Uint32Array(4)) {
+		static fromNumber(num, out_buffer = /* @__PURE__ */ new Uint32Array(4)) {
 			return Int128.fromString(num.toString(), out_buffer);
 		}
 		/** @nocollapse */
-		static fromString(str, out_buffer = new Uint32Array(4)) {
+		static fromString(str, out_buffer = /* @__PURE__ */ new Uint32Array(4)) {
 			const negate = str.startsWith("-");
 			const length = str.length;
 			const out = new Int128(out_buffer);
@@ -9386,76 +8489,42 @@ var init_int$1 = __esm({ "node_modules/apache-arrow/util/int.mjs"() {
 		/** @nocollapse */
 		static convertArray(values) {
 			const data = new Uint32Array(values.length * 4);
-			for (let i = -1, n = values.length; ++i < n;) Int128.from(values[i], new Uint32Array(data.buffer, data.byteOffset + 4 * 4 * i, 4));
+			for (let i = -1, n = values.length; ++i < n;) Int128.from(values[i], new Uint32Array(data.buffer, data.byteOffset + 16 * i, 4));
 			return data;
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/util/interval.mjs
-var interval_exports = {};
-__export(interval_exports, {
-	toIntervalDayTimeInt32Array: () => toIntervalDayTimeInt32Array,
-	toIntervalDayTimeObjects: () => toIntervalDayTimeObjects,
-	toIntervalMonthDayNanoInt32Array: () => toIntervalMonthDayNanoInt32Array,
-	toIntervalMonthDayNanoObjects: () => toIntervalMonthDayNanoObjects
-});
+}));
+// node_modules/apache-arrow/util/interval.mjs
 function toIntervalDayTimeInt32Array(objects) {
-	var _a$4, _b$1;
+	var _a, _b;
 	const length = objects.length;
 	const array = new Int32Array(length * 2);
 	for (let oi = 0, ai = 0; oi < length; oi++) {
 		const interval = objects[oi];
-		array[ai++] = (_a$4 = interval["days"]) !== null && _a$4 !== void 0 ? _a$4 : 0;
-		array[ai++] = (_b$1 = interval["milliseconds"]) !== null && _b$1 !== void 0 ? _b$1 : 0;
+		array[ai++] = (_a = interval["days"]) !== null && _a !== void 0 ? _a : 0;
+		array[ai++] = (_b = interval["milliseconds"]) !== null && _b !== void 0 ? _b : 0;
 	}
 	return array;
 }
 function toIntervalMonthDayNanoInt32Array(objects) {
-	var _a$4, _b$1;
+	var _a, _b;
 	const length = objects.length;
 	const data = new Int32Array(length * 4);
 	for (let oi = 0, ai = 0; oi < length; oi++) {
 		const interval = objects[oi];
-		data[ai++] = (_a$4 = interval["months"]) !== null && _a$4 !== void 0 ? _a$4 : 0;
-		data[ai++] = (_b$1 = interval["days"]) !== null && _b$1 !== void 0 ? _b$1 : 0;
+		data[ai++] = (_a = interval["months"]) !== null && _a !== void 0 ? _a : 0;
+		data[ai++] = (_b = interval["days"]) !== null && _b !== void 0 ? _b : 0;
 		const nanoseconds = interval["nanoseconds"];
 		if (nanoseconds) {
 			const ns = BigInt(nanoseconds);
-			data[ai++] = Number(ns & BigInt(4294967295)) >>> 0;
+			data[ai++] = Number(ns & BigInt(0xffffffff)) >>> 0;
 			data[ai++] = Number(ns >> BigInt(32)) >>> 0;
 		} else ai += 2;
 	}
 	return data;
 }
-function toIntervalDayTimeObjects(array) {
-	const length = array.length;
-	const objects = new Array(length / 2);
-	for (let ai = 0, oi = 0; ai < length; ai += 2) objects[oi++] = {
-		"days": array[ai],
-		"milliseconds": array[ai + 1]
-	};
-	return objects;
-}
-/** @ignore */
-function toIntervalMonthDayNanoObjects(array, stringifyNano) {
-	const length = array.length;
-	const objects = new Array(length / 4);
-	for (let ai = 0, oi = 0; ai < length; ai += 4) {
-		const nanoseconds = BigInt(array[ai + 3]) << BigInt(32) | BigInt(array[ai + 2] >>> 0);
-		objects[oi++] = {
-			"months": array[ai],
-			"days": array[ai + 1],
-			"nanoseconds": stringifyNano ? `${nanoseconds}` : nanoseconds
-		};
-	}
-	return objects;
-}
-var init_interval$1 = __esm({ "node_modules/apache-arrow/util/interval.mjs"() {} });
-
-//#endregion
-//#region node_modules/apache-arrow/visitor/vectorloader.mjs
+__esmMin((() => {}));
+// node_modules/apache-arrow/visitor/vectorloader.mjs
 /** @ignore */
 function hexStringToBytes(hexString) {
 	const data = new Uint8Array(hexString.length / 2);
@@ -9497,22 +8566,20 @@ function binaryViewDataFromJSON(views) {
 /** @ignore */
 function utf8ViewDataFromJSON(views) {
 	return parseViewDataFromJSON(views, (inlined) => {
-		const encoder$1 = new TextEncoder();
-		return encoder$1.encode(inlined);
+		return new TextEncoder().encode(inlined);
 	});
 }
 var VectorLoader, JSONVectorLoader, CompressedVectorLoader;
-var init_vectorloader = __esm({ "node_modules/apache-arrow/visitor/vectorloader.mjs"() {
+var init_vectorloader = __esmMin((() => {
 	init_data();
 	init_schema();
 	init_type();
 	init_visitor();
 	init_bit();
-	init_utf8$2();
-	init_int$1();
+	init_utf8$1();
+	init_int();
 	init_enum();
-	init_buffer$2();
-	init_interval$1();
+	init_buffer$1();
 	VectorLoader = class extends Visitor {
 		constructor(bytes, nodes, buffers, dictionaries, metadataVersion = MetadataVersion.V5, variadicBufferCounts = []) {
 			super();
@@ -9785,7 +8852,7 @@ var init_vectorloader = __esm({ "node_modules/apache-arrow/visitor/vectorloader.
 			return this.buffers[++this.buffersIndex];
 		}
 		readNullBitmap(type, nullCount, buffer = this.nextBufferRange()) {
-			return nullCount > 0 && this.readData(type, buffer) || new Uint8Array(0);
+			return nullCount > 0 && this.readData(type, buffer) || /* @__PURE__ */ new Uint8Array(0);
 		}
 		readOffsets(type, buffer) {
 			return this.readData(type, buffer);
@@ -9800,8 +8867,8 @@ var init_vectorloader = __esm({ "node_modules/apache-arrow/visitor/vectorloader.
 			return Array.from({ length }, () => this.readData(null));
 		}
 		nextVariadicBufferCount() {
-			var _a$4;
-			return (_a$4 = this.variadicBufferCounts[++this.variadicBufferIndex]) !== null && _a$4 !== void 0 ? _a$4 : 0;
+			var _a;
+			return (_a = this.variadicBufferCounts[++this.variadicBufferIndex]) !== null && _a !== void 0 ? _a : 0;
 		}
 		readDictionary(type) {
 			return this.dictionaries.get(type.id);
@@ -9809,11 +8876,11 @@ var init_vectorloader = __esm({ "node_modules/apache-arrow/visitor/vectorloader.
 	};
 	JSONVectorLoader = class extends VectorLoader {
 		constructor(sources, nodes, buffers, dictionaries, metadataVersion, variadicBufferCounts = []) {
-			super(new Uint8Array(0), nodes, buffers, dictionaries, metadataVersion, variadicBufferCounts);
+			super(/* @__PURE__ */ new Uint8Array(0), nodes, buffers, dictionaries, metadataVersion, variadicBufferCounts);
 			this.sources = sources;
 		}
 		readNullBitmap(_type, nullCount, { offset } = this.nextBufferRange()) {
-			return nullCount <= 0 ? new Uint8Array(0) : packBools(this.sources[offset]);
+			return nullCount <= 0 ? /* @__PURE__ */ new Uint8Array(0) : packBools(this.sources[offset]);
 		}
 		readOffsets(_type, { offset } = this.nextBufferRange()) {
 			return toArrayBufferView(Uint8Array, toArrayBufferView(_type.OffsetArrayType, this.sources[offset]));
@@ -9823,9 +8890,9 @@ var init_vectorloader = __esm({ "node_modules/apache-arrow/visitor/vectorloader.
 		}
 		readData(type, { offset } = this.nextBufferRange()) {
 			const { sources } = this;
-			if (DataType.isTimestamp(type)) return toArrayBufferView(Uint8Array, Int64$1.convertArray(sources[offset]));
-			else if ((DataType.isInt(type) || DataType.isTime(type)) && type.bitWidth === 64 || DataType.isDuration(type)) return toArrayBufferView(Uint8Array, Int64$1.convertArray(sources[offset]));
-			else if (DataType.isDate(type) && type.unit === DateUnit.MILLISECOND) return toArrayBufferView(Uint8Array, Int64$1.convertArray(sources[offset]));
+			if (DataType.isTimestamp(type)) return toArrayBufferView(Uint8Array, Int64.convertArray(sources[offset]));
+			else if ((DataType.isInt(type) || DataType.isTime(type)) && type.bitWidth === 64 || DataType.isDuration(type)) return toArrayBufferView(Uint8Array, Int64.convertArray(sources[offset]));
+			else if (DataType.isDate(type) && type.unit === DateUnit.MILLISECOND) return toArrayBufferView(Uint8Array, Int64.convertArray(sources[offset]));
 			else if (DataType.isDecimal(type)) return toArrayBufferView(Uint8Array, Int128.convertArray(sources[offset]));
 			else if (DataType.isBinary(type) || DataType.isLargeBinary(type) || DataType.isFixedSizeBinary(type)) return binaryDataFromJSON(sources[offset]);
 			else if (DataType.isBinaryView(type)) return binaryViewDataFromJSON(sources[offset]);
@@ -9835,7 +8902,6 @@ var init_vectorloader = __esm({ "node_modules/apache-arrow/visitor/vectorloader.
 			else if (DataType.isInterval(type)) switch (type.unit) {
 				case IntervalUnit.DAY_TIME: return toIntervalDayTimeInt32Array(sources[offset]);
 				case IntervalUnit.MONTH_DAY_NANO: return toIntervalMonthDayNanoInt32Array(sources[offset]);
-				default: break;
 			}
 			return toArrayBufferView(Uint8Array, toArrayBufferView(type.ArrayType, sources[offset].map((x) => +x)));
 		}
@@ -9851,957 +8917,15 @@ var init_vectorloader = __esm({ "node_modules/apache-arrow/visitor/vectorloader.
 	};
 	CompressedVectorLoader = class extends VectorLoader {
 		constructor(bodyChunks, nodes, buffers, dictionaries, metadataVersion, variadicBufferCounts = []) {
-			super(new Uint8Array(0), nodes, buffers, dictionaries, metadataVersion, variadicBufferCounts);
+			super(/* @__PURE__ */ new Uint8Array(0), nodes, buffers, dictionaries, metadataVersion, variadicBufferCounts);
 			this.bodyChunks = bodyChunks;
 		}
 		readData(_type, _buffer = this.nextBufferRange()) {
 			return this.bodyChunks[this.buffersIndex];
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/binary.mjs
-var BinaryBuilder;
-var init_binary = __esm({ "node_modules/apache-arrow/builder/binary.mjs"() {
-	init_buffer();
-	init_builder$2();
-	init_buffer$2();
-	BinaryBuilder = class extends VariableWidthBuilder {
-		constructor(opts) {
-			super(opts);
-			this._values = new BufferBuilder(Uint8Array);
-		}
-		get byteLength() {
-			let size = this._pendingLength + this.length * 4;
-			this._offsets && (size += this._offsets.byteLength);
-			this._values && (size += this._values.byteLength);
-			this._nulls && (size += this._nulls.byteLength);
-			return size;
-		}
-		setValue(index, value) {
-			return super.setValue(index, toUint8Array(value));
-		}
-		_flushPending(pending, pendingLength) {
-			const offsets = this._offsets;
-			const data = this._values.reserve(pendingLength).buffer;
-			let offset = 0;
-			for (const [index, value] of pending) if (value === void 0) offsets.set(index, 0);
-			else {
-				const length = value.length;
-				data.set(value, offset);
-				offsets.set(index, length);
-				offset += length;
-			}
-		}
-	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/largebinary.mjs
-var LargeBinaryBuilder;
-var init_largebinary = __esm({ "node_modules/apache-arrow/builder/largebinary.mjs"() {
-	init_buffer$2();
-	init_buffer();
-	init_builder$2();
-	LargeBinaryBuilder = class extends VariableWidthBuilder {
-		constructor(opts) {
-			super(opts);
-			this._values = new BufferBuilder(Uint8Array);
-		}
-		get byteLength() {
-			let size = this._pendingLength + this.length * 4;
-			this._offsets && (size += this._offsets.byteLength);
-			this._values && (size += this._values.byteLength);
-			this._nulls && (size += this._nulls.byteLength);
-			return size;
-		}
-		setValue(index, value) {
-			return super.setValue(index, toUint8Array(value));
-		}
-		_flushPending(pending, pendingLength) {
-			const offsets = this._offsets;
-			const data = this._values.reserve(pendingLength).buffer;
-			let offset = 0;
-			for (const [index, value] of pending) if (value === void 0) offsets.set(index, BigInt(0));
-			else {
-				const length = value.length;
-				data.set(value, offset);
-				offsets.set(index, BigInt(length));
-				offset += length;
-			}
-		}
-	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/bool.mjs
-var BoolBuilder;
-var init_bool = __esm({ "node_modules/apache-arrow/builder/bool.mjs"() {
-	init_buffer();
-	init_builder$2();
-	BoolBuilder = class extends Builder {
-		constructor(options) {
-			super(options);
-			this._values = new BitmapBufferBuilder();
-		}
-		setValue(index, value) {
-			this._values.set(index, +value);
-		}
-	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/date.mjs
-var DateBuilder, DateDayBuilder, DateMillisecondBuilder;
-var init_date = __esm({ "node_modules/apache-arrow/builder/date.mjs"() {
-	init_builder$2();
-	init_set();
-	DateBuilder = class extends FixedWidthBuilder {};
-	DateBuilder.prototype._setValue = setDate;
-	DateDayBuilder = class extends DateBuilder {};
-	DateDayBuilder.prototype._setValue = setDateDay;
-	DateMillisecondBuilder = class extends DateBuilder {};
-	DateMillisecondBuilder.prototype._setValue = setDateMillisecond;
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/decimal.mjs
-var DecimalBuilder;
-var init_decimal = __esm({ "node_modules/apache-arrow/builder/decimal.mjs"() {
-	init_builder$2();
-	init_set();
-	DecimalBuilder = class extends FixedWidthBuilder {};
-	DecimalBuilder.prototype._setValue = setDecimal;
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/dictionary.mjs
-var DictionaryBuilder;
-var init_dictionary = __esm({ "node_modules/apache-arrow/builder/dictionary.mjs"() {
-	init_type();
-	init_builder$2();
-	init_factories();
-	DictionaryBuilder = class extends Builder {
-		constructor({ "type": type, "nullValues": nulls, "dictionaryHashFunction": hashFn }) {
-			super({ type: new Dictionary(type.dictionary, type.indices, type.id, type.isOrdered) });
-			this._nulls = null;
-			this._dictionaryOffset = 0;
-			this._keysToIndices = Object.create(null);
-			this.indices = makeBuilder({
-				"type": this.type.indices,
-				"nullValues": nulls
-			});
-			this.dictionary = makeBuilder({
-				"type": this.type.dictionary,
-				"nullValues": null
-			});
-			if (typeof hashFn === "function") this.valueToKey = hashFn;
-		}
-		get values() {
-			return this.indices.values;
-		}
-		get nullCount() {
-			return this.indices.nullCount;
-		}
-		get nullBitmap() {
-			return this.indices.nullBitmap;
-		}
-		get byteLength() {
-			return this.indices.byteLength + this.dictionary.byteLength;
-		}
-		get reservedLength() {
-			return this.indices.reservedLength + this.dictionary.reservedLength;
-		}
-		get reservedByteLength() {
-			return this.indices.reservedByteLength + this.dictionary.reservedByteLength;
-		}
-		isValid(value) {
-			return this.indices.isValid(value);
-		}
-		setValid(index, valid) {
-			const indices = this.indices;
-			valid = indices.setValid(index, valid);
-			this.length = indices.length;
-			return valid;
-		}
-		setValue(index, value) {
-			const keysToIndices = this._keysToIndices;
-			const key = this.valueToKey(value);
-			let idx = keysToIndices[key];
-			if (idx === void 0) keysToIndices[key] = idx = this._dictionaryOffset + this.dictionary.append(value).length - 1;
-			return this.indices.setValue(index, idx);
-		}
-		flush() {
-			const type = this.type;
-			const prev = this._dictionary;
-			const curr = this.dictionary.toVector();
-			const data = this.indices.flush().clone(type);
-			data.dictionary = prev ? prev.concat(curr) : curr;
-			this.finished || (this._dictionaryOffset += curr.length);
-			this._dictionary = data.dictionary;
-			this.clear();
-			return data;
-		}
-		finish() {
-			this.indices.finish();
-			this.dictionary.finish();
-			this._dictionaryOffset = 0;
-			this._keysToIndices = Object.create(null);
-			return super.finish();
-		}
-		clear() {
-			this.indices.clear();
-			this.dictionary.clear();
-			return super.clear();
-		}
-		valueToKey(val) {
-			return typeof val === "string" ? val : `${val}`;
-		}
-	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/fixedsizebinary.mjs
-var FixedSizeBinaryBuilder;
-var init_fixedsizebinary = __esm({ "node_modules/apache-arrow/builder/fixedsizebinary.mjs"() {
-	init_builder$2();
-	init_set();
-	FixedSizeBinaryBuilder = class extends FixedWidthBuilder {};
-	FixedSizeBinaryBuilder.prototype._setValue = setFixedSizeBinary;
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/fixedsizelist.mjs
-var FixedSizeListBuilder;
-var init_fixedsizelist = __esm({ "node_modules/apache-arrow/builder/fixedsizelist.mjs"() {
-	init_schema();
-	init_builder$2();
-	init_type();
-	FixedSizeListBuilder = class extends Builder {
-		setValue(index, value) {
-			const [child] = this.children;
-			const start = index * this.stride;
-			for (let i = -1, n = this.stride; ++i < n;) child.set(start + i, value[i]);
-		}
-		setValid(index, valid) {
-			if (!super.setValid(index, valid)) this.children[0].setValid((index + 1) * this.stride - 1, false);
-			return valid;
-		}
-		addChild(child, name = "0") {
-			if (this.numChildren > 0) throw new Error("FixedSizeListBuilder can only have one child.");
-			const childIndex = this.children.push(child);
-			this.type = new FixedSizeList(this.type.listSize, new Field(name, child.type, true));
-			return childIndex;
-		}
-	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/float.mjs
-var FloatBuilder, Float16Builder, Float32Builder, Float64Builder;
-var init_float = __esm({ "node_modules/apache-arrow/builder/float.mjs"() {
-	init_math();
-	init_builder$2();
-	FloatBuilder = class extends FixedWidthBuilder {
-		setValue(index, value) {
-			this._values.set(index, value);
-		}
-	};
-	Float16Builder = class extends FloatBuilder {
-		setValue(index, value) {
-			super.setValue(index, float64ToUint16(value));
-		}
-	};
-	Float32Builder = class extends FloatBuilder {};
-	Float64Builder = class extends FloatBuilder {};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/interval.mjs
-var IntervalBuilder, IntervalDayTimeBuilder, IntervalYearMonthBuilder, IntervalMonthDayNanoBuilder;
-var init_interval = __esm({ "node_modules/apache-arrow/builder/interval.mjs"() {
-	init_builder$2();
-	init_set();
-	IntervalBuilder = class extends FixedWidthBuilder {};
-	IntervalBuilder.prototype._setValue = setIntervalValue;
-	IntervalDayTimeBuilder = class extends IntervalBuilder {};
-	IntervalDayTimeBuilder.prototype._setValue = setIntervalDayTime;
-	IntervalYearMonthBuilder = class extends IntervalBuilder {};
-	IntervalYearMonthBuilder.prototype._setValue = setIntervalYearMonth;
-	IntervalMonthDayNanoBuilder = class extends IntervalBuilder {};
-	IntervalMonthDayNanoBuilder.prototype._setValue = setIntervalMonthDayNano;
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/duration.mjs
-var DurationBuilder, DurationSecondBuilder, DurationMillisecondBuilder, DurationMicrosecondBuilder, DurationNanosecondBuilder;
-var init_duration = __esm({ "node_modules/apache-arrow/builder/duration.mjs"() {
-	init_builder$2();
-	init_set();
-	DurationBuilder = class extends FixedWidthBuilder {};
-	DurationBuilder.prototype._setValue = setDuration;
-	DurationSecondBuilder = class extends DurationBuilder {};
-	DurationSecondBuilder.prototype._setValue = setDurationSecond;
-	DurationMillisecondBuilder = class extends DurationBuilder {};
-	DurationMillisecondBuilder.prototype._setValue = setDurationMillisecond;
-	DurationMicrosecondBuilder = class extends DurationBuilder {};
-	DurationMicrosecondBuilder.prototype._setValue = setDurationMicrosecond;
-	DurationNanosecondBuilder = class extends DurationBuilder {};
-	DurationNanosecondBuilder.prototype._setValue = setDurationNanosecond;
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/int.mjs
-var IntBuilder, Int8Builder, Int16Builder, Int32Builder, Int64Builder, Uint8Builder, Uint16Builder, Uint32Builder, Uint64Builder;
-var init_int = __esm({ "node_modules/apache-arrow/builder/int.mjs"() {
-	init_builder$2();
-	IntBuilder = class extends FixedWidthBuilder {
-		setValue(index, value) {
-			this._values.set(index, value);
-		}
-	};
-	Int8Builder = class extends IntBuilder {};
-	Int16Builder = class extends IntBuilder {};
-	Int32Builder = class extends IntBuilder {};
-	Int64Builder = class extends IntBuilder {};
-	Uint8Builder = class extends IntBuilder {};
-	Uint16Builder = class extends IntBuilder {};
-	Uint32Builder = class extends IntBuilder {};
-	Uint64Builder = class extends IntBuilder {};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/list.mjs
-var ListBuilder;
-var init_list = __esm({ "node_modules/apache-arrow/builder/list.mjs"() {
-	init_schema();
-	init_type();
-	init_buffer();
-	init_builder$2();
-	ListBuilder = class extends VariableWidthBuilder {
-		constructor(opts) {
-			super(opts);
-			this._offsets = new OffsetsBufferBuilder(opts.type);
-		}
-		addChild(child, name = "0") {
-			if (this.numChildren > 0) throw new Error("ListBuilder can only have one child.");
-			this.children[this.numChildren] = child;
-			this.type = new List(new Field(name, child.type, true));
-			return this.numChildren - 1;
-		}
-		_flushPending(pending) {
-			const offsets = this._offsets;
-			const [child] = this.children;
-			for (const [index, value] of pending) if (typeof value === "undefined") offsets.set(index, 0);
-			else {
-				const v = value;
-				const n = v.length;
-				const start = offsets.set(index, n).buffer[index];
-				for (let i = -1; ++i < n;) child.set(start + i, v[i]);
-			}
-		}
-	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/largelist.mjs
-var LargeListBuilder;
-var init_largelist = __esm({ "node_modules/apache-arrow/builder/largelist.mjs"() {
-	init_schema();
-	init_type();
-	init_buffer();
-	init_bigint();
-	init_builder$2();
-	LargeListBuilder = class extends VariableWidthBuilder {
-		constructor(opts) {
-			super(opts);
-			this._offsets = new OffsetsBufferBuilder(opts.type);
-		}
-		addChild(child, name = "0") {
-			if (this.numChildren > 0) throw new Error("LargeListBuilder can only have one child.");
-			this.children[this.numChildren] = child;
-			this.type = new LargeList(new Field(name, child.type, true));
-			return this.numChildren - 1;
-		}
-		_flushPending(pending) {
-			const offsets = this._offsets;
-			const [child] = this.children;
-			for (const [index, value] of pending) if (typeof value === "undefined") offsets.set(index, BigInt(0));
-			else {
-				const v = value;
-				const n = v.length;
-				const start = bigIntToNumber(offsets.set(index, BigInt(n)).buffer[index]);
-				for (let i = -1; ++i < n;) child.set(start + i, v[i]);
-			}
-		}
-	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/map.mjs
-var MapBuilder;
-var init_map = __esm({ "node_modules/apache-arrow/builder/map.mjs"() {
-	init_schema();
-	init_type();
-	init_builder$2();
-	MapBuilder = class extends VariableWidthBuilder {
-		set(index, value) {
-			return super.set(index, value);
-		}
-		setValue(index, value) {
-			const row = value instanceof Map ? value : new Map(Object.entries(value));
-			const pending = this._pending || (this._pending = new Map());
-			const current = pending.get(index);
-			current && (this._pendingLength -= current.size);
-			this._pendingLength += row.size;
-			pending.set(index, row);
-		}
-		addChild(child, name = `${this.numChildren}`) {
-			if (this.numChildren > 0) throw new Error("ListBuilder can only have one child.");
-			this.children[this.numChildren] = child;
-			this.type = new Map_(new Field(name, child.type, true), this.type.keysSorted);
-			return this.numChildren - 1;
-		}
-		_flushPending(pending) {
-			const offsets = this._offsets;
-			const [child] = this.children;
-			for (const [index, value] of pending) if (value === void 0) offsets.set(index, 0);
-			else {
-				let { [index]: idx, [index + 1]: end } = offsets.set(index, value.size).buffer;
-				for (const val of value.entries()) {
-					child.set(idx, val);
-					if (++idx >= end) break;
-				}
-			}
-		}
-	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/null.mjs
-var NullBuilder;
-var init_null = __esm({ "node_modules/apache-arrow/builder/null.mjs"() {
-	init_builder$2();
-	NullBuilder = class extends Builder {
-		setValue(index, value) {}
-		setValid(index, valid) {
-			this.length = Math.max(index + 1, this.length);
-			return valid;
-		}
-	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/struct.mjs
-var StructBuilder;
-var init_struct = __esm({ "node_modules/apache-arrow/builder/struct.mjs"() {
-	init_schema();
-	init_builder$2();
-	init_type();
-	StructBuilder = class extends Builder {
-		setValue(index, value) {
-			const { children, type } = this;
-			switch (Array.isArray(value) || value.constructor) {
-				case true: return type.children.forEach((_, i) => children[i].set(index, value[i]));
-				case Map: return type.children.forEach((f, i) => children[i].set(index, value.get(f.name)));
-				default: return type.children.forEach((f, i) => children[i].set(index, value[f.name]));
-			}
-		}
-		/** @inheritdoc */
-		setValid(index, valid) {
-			if (!super.setValid(index, valid)) this.children.forEach((child) => child.setValid(index, valid));
-			return valid;
-		}
-		addChild(child, name = `${this.numChildren}`) {
-			const childIndex = this.children.push(child);
-			this.type = new Struct([...this.type.children, new Field(name, child.type, true)]);
-			return childIndex;
-		}
-	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/timestamp.mjs
-var TimestampBuilder, TimestampSecondBuilder, TimestampMillisecondBuilder, TimestampMicrosecondBuilder, TimestampNanosecondBuilder;
-var init_timestamp = __esm({ "node_modules/apache-arrow/builder/timestamp.mjs"() {
-	init_builder$2();
-	init_set();
-	TimestampBuilder = class extends FixedWidthBuilder {};
-	TimestampBuilder.prototype._setValue = setTimestamp;
-	TimestampSecondBuilder = class extends TimestampBuilder {};
-	TimestampSecondBuilder.prototype._setValue = setTimestampSecond;
-	TimestampMillisecondBuilder = class extends TimestampBuilder {};
-	TimestampMillisecondBuilder.prototype._setValue = setTimestampMillisecond;
-	TimestampMicrosecondBuilder = class extends TimestampBuilder {};
-	TimestampMicrosecondBuilder.prototype._setValue = setTimestampMicrosecond;
-	TimestampNanosecondBuilder = class extends TimestampBuilder {};
-	TimestampNanosecondBuilder.prototype._setValue = setTimestampNanosecond;
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/time.mjs
-var TimeBuilder, TimeSecondBuilder, TimeMillisecondBuilder, TimeMicrosecondBuilder, TimeNanosecondBuilder;
-var init_time = __esm({ "node_modules/apache-arrow/builder/time.mjs"() {
-	init_builder$2();
-	init_set();
-	TimeBuilder = class extends FixedWidthBuilder {};
-	TimeBuilder.prototype._setValue = setTime;
-	TimeSecondBuilder = class extends TimeBuilder {};
-	TimeSecondBuilder.prototype._setValue = setTimeSecond;
-	TimeMillisecondBuilder = class extends TimeBuilder {};
-	TimeMillisecondBuilder.prototype._setValue = setTimeMillisecond;
-	TimeMicrosecondBuilder = class extends TimeBuilder {};
-	TimeMicrosecondBuilder.prototype._setValue = setTimeMicrosecond;
-	TimeNanosecondBuilder = class extends TimeBuilder {};
-	TimeNanosecondBuilder.prototype._setValue = setTimeNanosecond;
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/union.mjs
-var UnionBuilder, SparseUnionBuilder, DenseUnionBuilder;
-var init_union = __esm({ "node_modules/apache-arrow/builder/union.mjs"() {
-	init_schema();
-	init_buffer();
-	init_builder$2();
-	init_type();
-	UnionBuilder = class extends Builder {
-		constructor(options) {
-			super(options);
-			this._typeIds = new DataBufferBuilder(Int8Array, 0, 1);
-			if (typeof options["valueToChildTypeId"] === "function") this._valueToChildTypeId = options["valueToChildTypeId"];
-		}
-		get typeIdToChildIndex() {
-			return this.type.typeIdToChildIndex;
-		}
-		append(value, childTypeId) {
-			return this.set(this.length, value, childTypeId);
-		}
-		set(index, value, childTypeId) {
-			if (childTypeId === void 0) childTypeId = this._valueToChildTypeId(this, value, index);
-			this.setValue(index, value, childTypeId);
-			return this;
-		}
-		setValue(index, value, childTypeId) {
-			this._typeIds.set(index, childTypeId);
-			const childIndex = this.type.typeIdToChildIndex[childTypeId];
-			const child = this.children[childIndex];
-			child === null || child === void 0 || child.set(index, value);
-			this.length = Math.max(index + 1, this.length);
-		}
-		addChild(child, name = `${this.children.length}`) {
-			const childTypeId = this.children.push(child);
-			const { type: { children, mode, typeIds } } = this;
-			const fields = [...children, new Field(name, child.type)];
-			this.type = new Union_(mode, [...typeIds, childTypeId], fields);
-			return childTypeId;
-		}
-		/** @ignore */
-		_valueToChildTypeId(builder, value, offset) {
-			throw new Error(`Cannot map UnionBuilder value to child typeId. \
-Pass the \`childTypeId\` as the second argument to unionBuilder.append(), \
-or supply a \`valueToChildTypeId\` function as part of the UnionBuilder constructor options.`);
-		}
-	};
-	SparseUnionBuilder = class extends UnionBuilder {};
-	DenseUnionBuilder = class extends UnionBuilder {
-		constructor(options) {
-			super(options);
-			this._offsets = new DataBufferBuilder(Int32Array);
-		}
-		/** @ignore */
-		setValue(index, value, childTypeId) {
-			const id = this._typeIds.set(index, childTypeId).buffer[index];
-			const child = this.getChildAt(this.type.typeIdToChildIndex[id]);
-			const denseIndex = this._offsets.set(index, child.length).buffer[index];
-			child === null || child === void 0 || child.set(denseIndex, value);
-			this.length = Math.max(index + 1, this.length);
-		}
-	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/utf8.mjs
-var Utf8Builder;
-var init_utf8 = __esm({ "node_modules/apache-arrow/builder/utf8.mjs"() {
-	init_utf8$2();
-	init_binary();
-	init_buffer();
-	init_builder$2();
-	Utf8Builder = class extends VariableWidthBuilder {
-		constructor(opts) {
-			super(opts);
-			this._values = new BufferBuilder(Uint8Array);
-		}
-		get byteLength() {
-			let size = this._pendingLength + this.length * 4;
-			this._offsets && (size += this._offsets.byteLength);
-			this._values && (size += this._values.byteLength);
-			this._nulls && (size += this._nulls.byteLength);
-			return size;
-		}
-		setValue(index, value) {
-			return super.setValue(index, encodeUtf8(value));
-		}
-		_flushPending(pending, pendingLength) {}
-	};
-	Utf8Builder.prototype._flushPending = BinaryBuilder.prototype._flushPending;
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/largeutf8.mjs
-var LargeUtf8Builder;
-var init_largeutf8 = __esm({ "node_modules/apache-arrow/builder/largeutf8.mjs"() {
-	init_utf8$2();
-	init_buffer();
-	init_builder$2();
-	init_largebinary();
-	LargeUtf8Builder = class extends VariableWidthBuilder {
-		constructor(opts) {
-			super(opts);
-			this._values = new BufferBuilder(Uint8Array);
-		}
-		get byteLength() {
-			let size = this._pendingLength + this.length * 4;
-			this._offsets && (size += this._offsets.byteLength);
-			this._values && (size += this._values.byteLength);
-			this._nulls && (size += this._nulls.byteLength);
-			return size;
-		}
-		setValue(index, value) {
-			return super.setValue(index, encodeUtf8(value));
-		}
-		_flushPending(pending, pendingLength) {}
-	};
-	LargeUtf8Builder.prototype._flushPending = LargeBinaryBuilder.prototype._flushPending;
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/binaryview.mjs
-var BinaryViewBuilder;
-var init_binaryview = __esm({ "node_modules/apache-arrow/builder/binaryview.mjs"() {
-	init_type();
-	init_builder$2();
-	init_buffer();
-	init_buffer$2();
-	init_data();
-	BinaryViewBuilder = class extends Builder {
-		constructor(opts) {
-			super(opts);
-			this._variadicBuffers = [];
-			this._currentBuffer = null;
-			this._currentBufferIndex = 0;
-			this._currentBufferOffset = 0;
-			this._bufferSize = 32 * 1024 * 1024;
-			this._views = new BufferBuilder(Uint8Array);
-		}
-		get byteLength() {
-			let size = 0;
-			this._views && (size += this._views.byteLength);
-			this._nulls && (size += this._nulls.byteLength);
-			for (const buffer of this._variadicBuffers) size += buffer.byteLength;
-			this._currentBuffer && (size += this._currentBuffer.byteLength);
-			return size;
-		}
-		setValue(index, value) {
-			return this.writeBinaryValue(index, this.encodeValue(value));
-		}
-		writeBinaryValue(index, data) {
-			const length = data.length;
-			const bytesNeeded = (index + 1) * BinaryView.ELEMENT_WIDTH;
-			const currentBytes = this._views.length;
-			if (bytesNeeded > currentBytes) this._views.reserve(bytesNeeded - currentBytes);
-			const viewBuffer = this._views.buffer;
-			const viewOffset = index * BinaryView.ELEMENT_WIDTH;
-			const view = new DataView(viewBuffer.buffer, viewBuffer.byteOffset + viewOffset, BinaryView.ELEMENT_WIDTH);
-			view.setInt32(BinaryView.LENGTH_OFFSET, length, true);
-			if (length <= BinaryView.INLINE_CAPACITY) {
-				viewBuffer.set(data, viewOffset + BinaryView.INLINE_OFFSET);
-				for (let i = length; i < BinaryView.INLINE_CAPACITY; i++) viewBuffer[viewOffset + BinaryView.INLINE_OFFSET + i] = 0;
-			} else {
-				const prefix = new DataView(data.buffer, data.byteOffset, Math.min(4, length));
-				view.setUint32(BinaryView.INLINE_OFFSET, prefix.getUint32(0, true), true);
-				if (!this._currentBuffer || this._currentBufferOffset + length > this._bufferSize) {
-					if (this._currentBuffer) this._variadicBuffers.push(this._currentBuffer.buffer.slice(0, this._currentBufferOffset));
-					this._currentBuffer = new BufferBuilder(Uint8Array);
-					this._currentBufferIndex = this._variadicBuffers.length;
-					this._currentBufferOffset = 0;
-				}
-				const bufferData = this._currentBuffer.reserve(length).buffer;
-				bufferData.set(data, this._currentBufferOffset);
-				view.setInt32(BinaryView.BUFFER_INDEX_OFFSET, this._currentBufferIndex, true);
-				view.setInt32(BinaryView.BUFFER_OFFSET_OFFSET, this._currentBufferOffset, true);
-				this._currentBufferOffset += length;
-			}
-			return this;
-		}
-		encodeValue(value) {
-			return toUint8Array(value);
-		}
-		setValid(index, isValid) {
-			const bytesNeeded = (index + 1) * BinaryView.ELEMENT_WIDTH;
-			const currentBytes = this._views.length;
-			if (bytesNeeded > currentBytes) this._views.reserve(bytesNeeded - currentBytes);
-			const result = super.setValid(index, isValid);
-			if (!result) {
-				const viewBuffer = this._views.buffer;
-				const viewOffset = index * BinaryView.ELEMENT_WIDTH;
-				for (let i = 0; i < BinaryView.ELEMENT_WIDTH; i++) viewBuffer[viewOffset + i] = 0;
-			}
-			return result;
-		}
-		clear() {
-			this._variadicBuffers = [];
-			this._currentBuffer = null;
-			this._currentBufferIndex = 0;
-			this._currentBufferOffset = 0;
-			this._views.clear();
-			return super.clear();
-		}
-		flush() {
-			const { type, length, nullCount, _views, _nulls } = this;
-			if (this._currentBuffer && this._currentBufferOffset > 0) {
-				this._variadicBuffers.push(this._currentBuffer.buffer.slice(0, this._currentBufferOffset));
-				this._currentBuffer = null;
-				this._currentBufferOffset = 0;
-			}
-			const views = _views.flush(length * BinaryView.ELEMENT_WIDTH);
-			const nullBitmap = nullCount > 0 ? _nulls.flush(length) : void 0;
-			const variadicBuffers = this._variadicBuffers.slice();
-			this._variadicBuffers = [];
-			this._currentBufferIndex = 0;
-			this.clear();
-			const props = {
-				type,
-				length,
-				nullCount,
-				nullBitmap,
-				["views"]: views,
-				["variadicBuffers"]: variadicBuffers
-			};
-			return makeData(props);
-		}
-		finish() {
-			this.finished = true;
-			return this;
-		}
-	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/builder/utf8view.mjs
-var Utf8ViewBuilder;
-var init_utf8view = __esm({ "node_modules/apache-arrow/builder/utf8view.mjs"() {
-	init_binaryview();
-	init_utf8$2();
-	Utf8ViewBuilder = class extends BinaryViewBuilder {
-		constructor(opts) {
-			super(opts);
-		}
-		setValue(index, value) {
-			return this.writeBinaryValue(index, encodeUtf8(value));
-		}
-	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/visitor/builderctor.mjs
-var GetBuilderCtor, instance$4;
-var init_builderctor = __esm({ "node_modules/apache-arrow/visitor/builderctor.mjs"() {
-	init_visitor();
-	init_binary();
-	init_largebinary();
-	init_bool();
-	init_date();
-	init_decimal();
-	init_dictionary();
-	init_fixedsizebinary();
-	init_fixedsizelist();
-	init_float();
-	init_interval();
-	init_duration();
-	init_int();
-	init_list();
-	init_largelist();
-	init_map();
-	init_null();
-	init_struct();
-	init_timestamp();
-	init_time();
-	init_union();
-	init_utf8();
-	init_largeutf8();
-	init_binaryview();
-	init_utf8view();
-	GetBuilderCtor = class extends Visitor {
-		visitNull() {
-			return NullBuilder;
-		}
-		visitBool() {
-			return BoolBuilder;
-		}
-		visitInt() {
-			return IntBuilder;
-		}
-		visitInt8() {
-			return Int8Builder;
-		}
-		visitInt16() {
-			return Int16Builder;
-		}
-		visitInt32() {
-			return Int32Builder;
-		}
-		visitInt64() {
-			return Int64Builder;
-		}
-		visitUint8() {
-			return Uint8Builder;
-		}
-		visitUint16() {
-			return Uint16Builder;
-		}
-		visitUint32() {
-			return Uint32Builder;
-		}
-		visitUint64() {
-			return Uint64Builder;
-		}
-		visitFloat() {
-			return FloatBuilder;
-		}
-		visitFloat16() {
-			return Float16Builder;
-		}
-		visitFloat32() {
-			return Float32Builder;
-		}
-		visitFloat64() {
-			return Float64Builder;
-		}
-		visitUtf8() {
-			return Utf8Builder;
-		}
-		visitLargeUtf8() {
-			return LargeUtf8Builder;
-		}
-		visitBinary() {
-			return BinaryBuilder;
-		}
-		visitLargeBinary() {
-			return LargeBinaryBuilder;
-		}
-		visitFixedSizeBinary() {
-			return FixedSizeBinaryBuilder;
-		}
-		visitDate() {
-			return DateBuilder;
-		}
-		visitDateDay() {
-			return DateDayBuilder;
-		}
-		visitDateMillisecond() {
-			return DateMillisecondBuilder;
-		}
-		visitTimestamp() {
-			return TimestampBuilder;
-		}
-		visitTimestampSecond() {
-			return TimestampSecondBuilder;
-		}
-		visitTimestampMillisecond() {
-			return TimestampMillisecondBuilder;
-		}
-		visitTimestampMicrosecond() {
-			return TimestampMicrosecondBuilder;
-		}
-		visitTimestampNanosecond() {
-			return TimestampNanosecondBuilder;
-		}
-		visitTime() {
-			return TimeBuilder;
-		}
-		visitTimeSecond() {
-			return TimeSecondBuilder;
-		}
-		visitTimeMillisecond() {
-			return TimeMillisecondBuilder;
-		}
-		visitTimeMicrosecond() {
-			return TimeMicrosecondBuilder;
-		}
-		visitTimeNanosecond() {
-			return TimeNanosecondBuilder;
-		}
-		visitDecimal() {
-			return DecimalBuilder;
-		}
-		visitList() {
-			return ListBuilder;
-		}
-		visitLargeList() {
-			return LargeListBuilder;
-		}
-		visitStruct() {
-			return StructBuilder;
-		}
-		visitUnion() {
-			return UnionBuilder;
-		}
-		visitDenseUnion() {
-			return DenseUnionBuilder;
-		}
-		visitSparseUnion() {
-			return SparseUnionBuilder;
-		}
-		visitDictionary() {
-			return DictionaryBuilder;
-		}
-		visitInterval() {
-			return IntervalBuilder;
-		}
-		visitIntervalDayTime() {
-			return IntervalDayTimeBuilder;
-		}
-		visitIntervalYearMonth() {
-			return IntervalYearMonthBuilder;
-		}
-		visitIntervalMonthDayNano() {
-			return IntervalMonthDayNanoBuilder;
-		}
-		visitDuration() {
-			return DurationBuilder;
-		}
-		visitDurationSecond() {
-			return DurationSecondBuilder;
-		}
-		visitDurationMillisecond() {
-			return DurationMillisecondBuilder;
-		}
-		visitDurationMicrosecond() {
-			return DurationMicrosecondBuilder;
-		}
-		visitDurationNanosecond() {
-			return DurationNanosecondBuilder;
-		}
-		visitFixedSizeList() {
-			return FixedSizeListBuilder;
-		}
-		visitMap() {
-			return MapBuilder;
-		}
-		visitBinaryView() {
-			return BinaryViewBuilder;
-		}
-		visitUtf8View() {
-			return Utf8ViewBuilder;
-		}
-	};
-	instance$4 = new GetBuilderCtor();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/visitor/typecomparator.mjs
+}));
+// node_modules/apache-arrow/visitor/typecomparator.mjs
 function compareConstructor(type, other) {
 	return other instanceof type.constructor;
 }
@@ -10827,16 +8951,16 @@ function compareTime(type, other) {
 	return type === other || compareConstructor(type, other) && type.unit === other.unit && type.bitWidth === other.bitWidth;
 }
 function compareList(type, other) {
-	return type === other || compareConstructor(type, other) && type.children.length === other.children.length && instance$5.compareManyFields(type.children, other.children);
+	return type === other || compareConstructor(type, other) && type.children.length === other.children.length && instance.compareManyFields(type.children, other.children);
 }
 function compareStruct(type, other) {
-	return type === other || compareConstructor(type, other) && type.children.length === other.children.length && instance$5.compareManyFields(type.children, other.children);
+	return type === other || compareConstructor(type, other) && type.children.length === other.children.length && instance.compareManyFields(type.children, other.children);
 }
 function compareUnion(type, other) {
-	return type === other || compareConstructor(type, other) && type.mode === other.mode && type.typeIds.every((x, i) => x === other.typeIds[i]) && instance$5.compareManyFields(type.children, other.children);
+	return type === other || compareConstructor(type, other) && type.mode === other.mode && type.typeIds.every((x, i) => x === other.typeIds[i]) && instance.compareManyFields(type.children, other.children);
 }
 function compareDictionary(type, other) {
-	return type === other || compareConstructor(type, other) && type.id === other.id && type.isOrdered === other.isOrdered && instance$5.visit(type.indices, other.indices) && instance$5.visit(type.dictionary, other.dictionary);
+	return type === other || compareConstructor(type, other) && type.id === other.id && type.isOrdered === other.isOrdered && instance.visit(type.indices, other.indices) && instance.visit(type.dictionary, other.dictionary);
 }
 function compareInterval(type, other) {
 	return type === other || compareConstructor(type, other) && type.unit === other.unit;
@@ -10845,22 +8969,16 @@ function compareDuration(type, other) {
 	return type === other || compareConstructor(type, other) && type.unit === other.unit;
 }
 function compareFixedSizeList(type, other) {
-	return type === other || compareConstructor(type, other) && type.listSize === other.listSize && type.children.length === other.children.length && instance$5.compareManyFields(type.children, other.children);
+	return type === other || compareConstructor(type, other) && type.listSize === other.listSize && type.children.length === other.children.length && instance.compareManyFields(type.children, other.children);
 }
 function compareMap(type, other) {
-	return type === other || compareConstructor(type, other) && type.keysSorted === other.keysSorted && type.children.length === other.children.length && instance$5.compareManyFields(type.children, other.children);
+	return type === other || compareConstructor(type, other) && type.keysSorted === other.keysSorted && type.children.length === other.children.length && instance.compareManyFields(type.children, other.children);
 }
 function compareSchemas(schema, other) {
-	return instance$5.compareSchemas(schema, other);
+	return instance.compareSchemas(schema, other);
 }
-function compareFields(field, other) {
-	return instance$5.compareFields(field, other);
-}
-function compareTypes(type, other) {
-	return instance$5.visit(type, other);
-}
-var TypeComparator, instance$5;
-var init_typecomparator = __esm({ "node_modules/apache-arrow/visitor/typecomparator.mjs"() {
+var TypeComparator, instance;
+var init_typecomparator = __esmMin((() => {
 	init_visitor();
 	TypeComparator = class extends Visitor {
 		compareSchemas(schema, other) {
@@ -10927,40 +9045,9 @@ var init_typecomparator = __esm({ "node_modules/apache-arrow/visitor/typecompara
 	TypeComparator.prototype.visitDurationNanosecond = compareDuration;
 	TypeComparator.prototype.visitFixedSizeList = compareFixedSizeList;
 	TypeComparator.prototype.visitMap = compareMap;
-	instance$5 = new TypeComparator();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/factories.mjs
-function makeBuilder(options) {
-	const type = options.type;
-	const builder = new (instance$4.getVisitFn(type)())(options);
-	if (type.children && type.children.length > 0) {
-		const children = options["children"] || [];
-		const defaultOptions = { "nullValues": options["nullValues"] };
-		const getChildOptions = Array.isArray(children) ? (_, i) => children[i] || defaultOptions : ({ name }) => children[name] || defaultOptions;
-		for (const [index, field] of type.children.entries()) {
-			const { type: type$1 } = field;
-			const opts = getChildOptions(field, index);
-			builder.children.push(makeBuilder(Object.assign(Object.assign({}, opts), { type: type$1 })));
-		}
-	}
-	return builder;
-}
-var init_factories = __esm({ "node_modules/apache-arrow/factories.mjs"() {
-	init_modules();
-	init_schema();
-	init_type();
-	init_data();
-	init_vector();
-	init_builderctor();
-	init_table();
-	init_recordbatch();
-	init_typecomparator();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/util/recordbatch.mjs
+	instance = new TypeComparator();
+}));
+// node_modules/apache-arrow/util/recordbatch.mjs
 /** @ignore */
 function distributeVectorsIntoRecordBatches(schema, vecs) {
 	return uniformlyDistributeChunksAcrossRecordBatches(schema, vecs.map((v) => v.data.concat()));
@@ -10993,20 +9080,21 @@ function uniformlyDistributeChunksAcrossRecordBatches(schema, cols) {
 }
 /** @ignore */
 function distributeChildren(fields, batchLength, children, columns, memo) {
-	var _a$4;
+	var _a;
 	const nullBitmapSize = (batchLength + 63 & -64) >> 3;
 	for (let i = -1, n = columns.length; ++i < n;) {
 		const child = children[i];
 		const length = child === null || child === void 0 ? void 0 : child.length;
-		if (length >= batchLength) if (length === batchLength) children[i] = child;
-		else {
-			children[i] = child.slice(0, batchLength);
-			memo.numBatches = Math.max(memo.numBatches, columns[i].unshift(child.slice(batchLength, length - batchLength)));
-		}
-		else {
+		if (length >= batchLength) {
+			if (length === batchLength) children[i] = child;
+			else {
+				children[i] = child.slice(0, batchLength);
+				memo.numBatches = Math.max(memo.numBatches, columns[i].unshift(child.slice(batchLength, length - batchLength)));
+			}
+		} else {
 			const field = fields[i];
 			fields[i] = field.clone({ nullable: true });
-			children[i] = (_a$4 = child === null || child === void 0 ? void 0 : child._changeLengthAndBackfillNullBitmap(batchLength)) !== null && _a$4 !== void 0 ? _a$4 : makeData({
+			children[i] = (_a = child === null || child === void 0 ? void 0 : child._changeLengthAndBackfillNullBitmap(batchLength)) !== null && _a !== void 0 ? _a : makeData({
 				type: field.type,
 				length: batchLength,
 				nullCount: batchLength,
@@ -11016,19 +9104,16 @@ function distributeChildren(fields, batchLength, children, columns, memo) {
 	}
 	return children;
 }
-var init_recordbatch$1 = __esm({ "node_modules/apache-arrow/util/recordbatch.mjs"() {
+var init_recordbatch$1 = __esmMin((() => {
 	init_data();
 	init_type();
 	init_recordbatch();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/table.mjs
+}));
+// node_modules/apache-arrow/table.mjs
 var _a$1, kTableSymbol, Table;
-var init_table = __esm({ "node_modules/apache-arrow/table.mjs"() {
+var init_table = __esmMin((() => {
 	init_enum();
 	init_data();
-	init_factories();
 	init_vector();
 	init_schema();
 	init_type();
@@ -11051,7 +9136,7 @@ var init_table = __esm({ "node_modules/apache-arrow/table.mjs"() {
 			return (x === null || x === void 0 ? void 0 : x[kTableSymbol]) === true;
 		}
 		constructor(...args) {
-			var _b$1, _c$1;
+			var _b, _c;
 			if (args.length === 0) {
 				this.batches = [];
 				this.schema = new Schema([]);
@@ -11073,15 +9158,14 @@ var init_table = __esm({ "node_modules/apache-arrow/table.mjs"() {
 					else if (typeof x === "object") {
 						const keys = Object.keys(x);
 						const vecs = keys.map((k) => new Vector([x[k]]));
-						const batchSchema = schema !== null && schema !== void 0 ? schema : new Schema(keys.map((k, i) => new Field(String(k), vecs[i].type, vecs[i].nullable)));
-						const [, batches$1] = distributeVectorsIntoRecordBatches(batchSchema, vecs);
-						return batches$1.length === 0 ? [new RecordBatch(x)] : batches$1;
+						const [, batches] = distributeVectorsIntoRecordBatches(schema !== null && schema !== void 0 ? schema : new Schema(keys.map((k, i) => new Field(String(k), vecs[i].type, vecs[i].nullable))), vecs);
+						return batches.length === 0 ? [new RecordBatch(x)] : batches;
 					}
 				}
 				return [];
 			};
 			const batches = args.flatMap((v) => unwrap(v));
-			schema = (_c$1 = schema !== null && schema !== void 0 ? schema : (_b$1 = batches[0]) === null || _b$1 === void 0 ? void 0 : _b$1.schema) !== null && _c$1 !== void 0 ? _c$1 : new Schema([]);
+			schema = (_c = schema !== null && schema !== void 0 ? schema : (_b = batches[0]) === null || _b === void 0 ? void 0 : _b.schema) !== null && _c !== void 0 ? _c : new Schema([]);
 			if (!(schema instanceof Schema)) throw new TypeError("Table constructor expects a [Schema, RecordBatch[]] pair.");
 			for (const batch of batches) {
 				if (!(batch instanceof RecordBatch)) throw new TypeError("Table constructor expects a [Schema, RecordBatch[]] pair.");
@@ -11145,9 +9229,7 @@ var init_table = __esm({ "node_modules/apache-arrow/table.mjs"() {
 		* @param index The index of the element to write.
 		* @param value The value to set.
 		*/
-		set(index, value) {
-			return;
-		}
+		set(index, value) {}
 		/**
 		* Retrieve the index of the first occurrence of a value in an Vector.
 		*
@@ -11161,7 +9243,7 @@ var init_table = __esm({ "node_modules/apache-arrow/table.mjs"() {
 		* Iterator for rows in this Table.
 		*/
 		[Symbol.iterator]() {
-			if (this.batches.length > 0) return instance$3.visit(new Vector(this.data));
+			if (this.batches.length > 0) return instance$2.visit(new Vector(this.data));
 			return new Array(0)[Symbol.iterator]();
 		}
 		/**
@@ -11187,8 +9269,8 @@ var init_table = __esm({ "node_modules/apache-arrow/table.mjs"() {
 		*/
 		concat(...others) {
 			const schema = this.schema;
-			const data = this.data.concat(others.flatMap(({ data: data$1 }) => data$1));
-			return new Table(schema, data.map((data$1) => new RecordBatch(schema, data$1)));
+			const data = this.data.concat(others.flatMap(({ data }) => data));
+			return new Table(schema, data.map((data) => new RecordBatch(schema, data)));
 		}
 		/**
 		* Return a zero-copy sub-section of this Table.
@@ -11217,7 +9299,7 @@ var init_table = __esm({ "node_modules/apache-arrow/table.mjs"() {
 		*/
 		getChildAt(index) {
 			if (index > -1 && index < this.schema.fields.length) {
-				const data = this.data.map((data$1) => data$1.children[index]);
+				const data = this.data.map((data) => data.children[index]);
 				if (data.length === 0) {
 					const { type } = this.schema.fields[index];
 					const empty = makeData({
@@ -11238,8 +9320,8 @@ var init_table = __esm({ "node_modules/apache-arrow/table.mjs"() {
 		* @returns A new Table with the supplied child for the specified name.
 		*/
 		setChild(name, child) {
-			var _b$1;
-			return this.setChildAt((_b$1 = this.schema.fields) === null || _b$1 === void 0 ? void 0 : _b$1.findIndex((f) => f.name === name), child);
+			var _b;
+			return this.setChildAt((_b = this.schema.fields) === null || _b === void 0 ? void 0 : _b.findIndex((f) => f.name === name), child);
 		}
 		setChildAt(index, child) {
 			let schema = this.schema;
@@ -11264,7 +9346,7 @@ var init_table = __esm({ "node_modules/apache-arrow/table.mjs"() {
 		* @returns A new Table of columns matching the specified names.
 		*/
 		select(columnNames) {
-			const nameToIndex = this.schema.fields.reduce((m, f, i) => m.set(f.name, i), new Map());
+			const nameToIndex = this.schema.fields.reduce((m, f, i) => m.set(f.name, i), /* @__PURE__ */ new Map());
 			return this.selectAt(columnNames.map((columnName) => nameToIndex.get(columnName)).filter((x) => x > -1));
 		}
 		/**
@@ -11281,9 +9363,9 @@ var init_table = __esm({ "node_modules/apache-arrow/table.mjs"() {
 		assign(other) {
 			const fields = this.schema.fields;
 			const [indices, oldToNew] = other.schema.fields.reduce((memo, f2, newIdx) => {
-				const [indices$1, oldToNew$1] = memo;
+				const [indices, oldToNew] = memo;
 				const i = fields.findIndex((f) => f.name === f2.name);
-				~i ? oldToNew$1[i] = newIdx : indices$1.push(newIdx);
+				~i ? oldToNew[i] = newIdx : indices.push(newIdx);
 				return memo;
 			}, [[], []]);
 			const schema = this.schema.assign(other.schema);
@@ -11300,21 +9382,19 @@ var init_table = __esm({ "node_modules/apache-arrow/table.mjs"() {
 		proto[Symbol.isConcatSpreadable] = true;
 		proto[kTableSymbol] = true;
 		proto["isValid"] = wrapChunkedCall1(isChunkedValid);
-		proto["get"] = wrapChunkedCall1(instance.getVisitFn(Type.Struct));
-		proto["set"] = wrapChunkedCall2(instance$1.getVisitFn(Type.Struct));
-		proto["indexOf"] = wrapChunkedIndexOf(instance$2.getVisitFn(Type.Struct));
+		proto["get"] = wrapChunkedCall1(instance$4.getVisitFn(Type.Struct));
+		proto["set"] = wrapChunkedCall2(instance$5.getVisitFn(Type.Struct));
+		proto["indexOf"] = wrapChunkedIndexOf(instance$3.getVisitFn(Type.Struct));
 		return "Table";
 	})(Table.prototype);
-	Object.defineProperty(Table, Symbol.hasInstance, { value: function isTableInstance(instance$7) {
-		return Function.prototype[Symbol.hasInstance].call(this, instance$7) || this === Table && Table.isTable(instance$7);
+	Object.defineProperty(Table, Symbol.hasInstance, { value: function isTableInstance(instance) {
+		return Function.prototype[Symbol.hasInstance].call(this, instance) || this === Table && Table.isTable(instance);
 	} });
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/recordbatch.mjs
+}));
+// node_modules/apache-arrow/recordbatch.mjs
 /** @ignore */
 function ensureSameLengthData(schema, chunks, maxLength = chunks.reduce((max, col) => Math.max(max, col.length), 0)) {
-	var _b$1;
+	var _b;
 	const fields = [...schema.fields];
 	const children = [...chunks];
 	const nullBitmapSize = (maxLength + 63 & -64) >> 3;
@@ -11322,7 +9402,7 @@ function ensureSameLengthData(schema, chunks, maxLength = chunks.reduce((max, co
 		const chunk = chunks[idx];
 		if (!chunk || chunk.length !== maxLength) {
 			fields[idx] = field.clone({ nullable: true });
-			children[idx] = (_b$1 = chunk === null || chunk === void 0 ? void 0 : chunk._changeLengthAndBackfillNullBitmap(maxLength)) !== null && _b$1 !== void 0 ? _b$1 : makeData({
+			children[idx] = (_b = chunk === null || chunk === void 0 ? void 0 : chunk._changeLengthAndBackfillNullBitmap(maxLength)) !== null && _b !== void 0 ? _b : makeData({
 				type: field.type,
 				length: maxLength,
 				nullCount: maxLength,
@@ -11337,12 +9417,12 @@ function ensureSameLengthData(schema, chunks, maxLength = chunks.reduce((max, co
 	})];
 }
 /** @ignore */
-function collectDictionaries(fields, children, dictionaries = new Map()) {
-	var _b$1, _c$1;
-	if (((_b$1 = fields === null || fields === void 0 ? void 0 : fields.length) !== null && _b$1 !== void 0 ? _b$1 : 0) > 0 && (fields === null || fields === void 0 ? void 0 : fields.length) === (children === null || children === void 0 ? void 0 : children.length)) for (let i = -1, n = fields.length; ++i < n;) {
+function collectDictionaries(fields, children, dictionaries = /* @__PURE__ */ new Map()) {
+	var _b, _c;
+	if (((_b = fields === null || fields === void 0 ? void 0 : fields.length) !== null && _b !== void 0 ? _b : 0) > 0 && (fields === null || fields === void 0 ? void 0 : fields.length) === (children === null || children === void 0 ? void 0 : children.length)) for (let i = -1, n = fields.length; ++i < n;) {
 		const { type } = fields[i];
 		const data = children[i];
-		for (const next of [data, ...((_c$1 = data === null || data === void 0 ? void 0 : data.dictionary) === null || _c$1 === void 0 ? void 0 : _c$1.data) || []]) collectDictionaries(type.children, next === null || next === void 0 ? void 0 : next.children, dictionaries);
+		for (const next of [data, ...((_c = data === null || data === void 0 ? void 0 : data.dictionary) === null || _c === void 0 ? void 0 : _c.data) || []]) collectDictionaries(type.children, next === null || next === void 0 ? void 0 : next.children, dictionaries);
 		if (DataType.isDictionary(type)) {
 			const { id } = type;
 			if (!dictionaries.has(id)) {
@@ -11353,7 +9433,7 @@ function collectDictionaries(fields, children, dictionaries = new Map()) {
 	return dictionaries;
 }
 var _a, kRecordBatchSymbol, RecordBatch, _InternalEmptyPlaceholderRecordBatch;
-var init_recordbatch = __esm({ "node_modules/apache-arrow/recordbatch.mjs"() {
+var init_recordbatch = __esmMin((() => {
 	init_data();
 	init_table();
 	init_vector();
@@ -11376,7 +9456,7 @@ var init_recordbatch = __esm({ "node_modules/apache-arrow/recordbatch.mjs"() {
 		constructor(...args) {
 			switch (args.length) {
 				case 3:
-				case 2: {
+				case 2:
 					[this.schema] = args;
 					if (!(this.schema instanceof Schema)) throw new TypeError("RecordBatch constructor expects a [Schema, Data] pair.");
 					[, this.data = makeData({
@@ -11386,11 +9466,10 @@ var init_recordbatch = __esm({ "node_modules/apache-arrow/recordbatch.mjs"() {
 							type: f.type,
 							nullCount: 0
 						}))
-					}), this._metadata = new Map()] = args;
+					}), this._metadata = /* @__PURE__ */ new Map()] = args;
 					if (!(this.data instanceof Data)) throw new TypeError("RecordBatch constructor expects a [Schema, Data] pair.");
 					[this.schema, this.data] = ensureSameLengthData(this.schema, this.data.children, this.data.length);
 					break;
-				}
 				case 1: {
 					const [obj] = args;
 					const { fields, children, length } = Object.keys(obj).reduce((memo, name, i) => {
@@ -11415,7 +9494,7 @@ var init_recordbatch = __esm({ "node_modules/apache-arrow/recordbatch.mjs"() {
 						nullCount: 0
 					});
 					[this.schema, this.data] = ensureSameLengthData(schema, data.children, length);
-					this._metadata = new Map();
+					this._metadata = /* @__PURE__ */ new Map();
 					break;
 				}
 				default: throw new TypeError("RecordBatch constructor expects an Object mapping names to child Data, or a [Schema, Data] pair.");
@@ -11460,7 +9539,7 @@ var init_recordbatch = __esm({ "node_modules/apache-arrow/recordbatch.mjs"() {
 		* @param index The index of the row to read.
 		*/
 		get(index) {
-			return instance.visit(this.data, index);
+			return instance$4.visit(this.data, index);
 		}
 		/**
 		* Get a row value by position.
@@ -11475,7 +9554,7 @@ var init_recordbatch = __esm({ "node_modules/apache-arrow/recordbatch.mjs"() {
 		* @param value The value to set.
 		*/
 		set(index, value) {
-			return instance$1.visit(this.data, index, value);
+			return instance$5.visit(this.data, index, value);
 		}
 		/**
 		* Retrieve the index of the first occurrence of a row in an RecordBatch.
@@ -11483,13 +9562,13 @@ var init_recordbatch = __esm({ "node_modules/apache-arrow/recordbatch.mjs"() {
 		* @param offset The index at which to begin the search. If offset is omitted, the search starts at index 0.
 		*/
 		indexOf(element, offset) {
-			return instance$2.visit(this.data, element, offset);
+			return instance$3.visit(this.data, element, offset);
 		}
 		/**
 		* Iterator for rows in this RecordBatch.
 		*/
 		[Symbol.iterator]() {
-			return instance$3.visit(new Vector([this.data]));
+			return instance$2.visit(new Vector([this.data]));
 		}
 		/**
 		* Return a JavaScript Array of the RecordBatch rows.
@@ -11519,8 +9598,8 @@ var init_recordbatch = __esm({ "node_modules/apache-arrow/recordbatch.mjs"() {
 		* @param name The name of the child to retrieve.
 		*/
 		getChild(name) {
-			var _b$1;
-			return this.getChildAt((_b$1 = this.schema.fields) === null || _b$1 === void 0 ? void 0 : _b$1.findIndex((f) => f.name === name));
+			var _b;
+			return this.getChildAt((_b = this.schema.fields) === null || _b === void 0 ? void 0 : _b.findIndex((f) => f.name === name));
 		}
 		/**
 		* Returns a child Vector by index, or null if this Vector has no child at the supplied index.
@@ -11536,8 +9615,8 @@ var init_recordbatch = __esm({ "node_modules/apache-arrow/recordbatch.mjs"() {
 		* @returns A new RecordBatch with the new child for the specified name.
 		*/
 		setChild(name, child) {
-			var _b$1;
-			return this.setChildAt((_b$1 = this.schema.fields) === null || _b$1 === void 0 ? void 0 : _b$1.findIndex((f) => f.name === name), child);
+			var _b;
+			return this.setChildAt((_b = this.schema.fields) === null || _b === void 0 ? void 0 : _b.findIndex((f) => f.name === name), child);
 		}
 		setChildAt(index, child) {
 			let schema = this.schema;
@@ -11604,8 +9683,8 @@ var init_recordbatch = __esm({ "node_modules/apache-arrow/recordbatch.mjs"() {
 		proto[kRecordBatchSymbol] = true;
 		return "RecordBatch";
 	})(RecordBatch.prototype);
-	Object.defineProperty(RecordBatch, Symbol.hasInstance, { value: function isRecordBatchInstance(instance$7) {
-		return Function.prototype[Symbol.hasInstance].call(this, instance$7) || this === RecordBatch && RecordBatch.isRecordBatch(instance$7);
+	Object.defineProperty(RecordBatch, Symbol.hasInstance, { value: function isRecordBatchInstance(instance) {
+		return Function.prototype[Symbol.hasInstance].call(this, instance) || this === RecordBatch && RecordBatch.isRecordBatch(instance);
 	} });
 	_InternalEmptyPlaceholderRecordBatch = class extends RecordBatch {
 		constructor(schema, metadata) {
@@ -11616,26 +9695,25 @@ var init_recordbatch = __esm({ "node_modules/apache-arrow/recordbatch.mjs"() {
 				nullCount: 0,
 				children
 			});
-			super(schema, data, metadata || new Map());
+			super(schema, data, metadata || /* @__PURE__ */ new Map());
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/ipc/message.mjs
+}));
+// node_modules/apache-arrow/ipc/message.mjs
 /** @ignore */
 function checkForMagicArrowString(buffer, index = 0) {
 	for (let i = -1, n = MAGIC.length; ++i < n;) if (MAGIC[i] !== buffer[index + i]) return false;
 	return true;
 }
-var invalidMessageType, nullMessage, invalidMessageMetadata, invalidMessageBodyLength, MessageReader, AsyncMessageReader, JSONMessageReader, PADDING, MAGIC_STR, MAGIC, magicLength, magicAndPadding, magicX2AndPadding;
-var init_message = __esm({ "node_modules/apache-arrow/ipc/message.mjs"() {
-	init_modules();
+var import_flatbuffers$1, invalidMessageType, nullMessage, invalidMessageMetadata, invalidMessageBodyLength, MessageReader, AsyncMessageReader, JSONMessageReader, MAGIC_STR, MAGIC, magicLength, magicAndPadding, magicX2AndPadding;
+var init_message = __esmMin((() => {
+	init_tslib_es6();
 	init_enum();
+	import_flatbuffers$1 = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	init_message$1();
 	init_compat();
 	init_file();
-	init_buffer$2();
+	init_buffer$1();
 	init_stream();
 	init_interfaces();
 	invalidMessageType = (type) => `Expected ${MessageHeader[type]} Message in stream, but was null or length 0.`;
@@ -11669,7 +9747,7 @@ var init_message = __esm({ "node_modules/apache-arrow/ipc/message.mjs"() {
 			return r.value;
 		}
 		readMessageBody(bodyLength) {
-			if (bodyLength <= 0) return new Uint8Array(0);
+			if (bodyLength <= 0) return /* @__PURE__ */ new Uint8Array(0);
 			const buf = toUint8Array(this.source.read(bodyLength));
 			if (buf.byteLength < bodyLength) throw new Error(invalidMessageBodyLength(bodyLength, buf.byteLength));
 			return buf.byteOffset % 8 === 0 && buf.byteOffset + buf.byteLength <= buf.buffer.byteLength ? buf : buf.slice();
@@ -11682,8 +9760,8 @@ var init_message = __esm({ "node_modules/apache-arrow/ipc/message.mjs"() {
 			return schema;
 		}
 		readMetadataLength() {
-			const buf = this.source.read(PADDING);
-			const bb = buf && new import_flatbuffers.ByteBuffer(buf);
+			const buf = this.source.read(4);
+			const bb = buf && new import_flatbuffers$1.ByteBuffer(buf);
 			const len = (bb === null || bb === void 0 ? void 0 : bb.readInt32(0)) || 0;
 			return {
 				done: len === 0,
@@ -11736,7 +9814,7 @@ var init_message = __esm({ "node_modules/apache-arrow/ipc/message.mjs"() {
 		}
 		readMessageBody(bodyLength) {
 			return __awaiter(this, void 0, void 0, function* () {
-				if (bodyLength <= 0) return new Uint8Array(0);
+				if (bodyLength <= 0) return /* @__PURE__ */ new Uint8Array(0);
 				const buf = toUint8Array(yield this.source.read(bodyLength));
 				if (buf.byteLength < bodyLength) throw new Error(invalidMessageBodyLength(bodyLength, buf.byteLength));
 				return buf.byteOffset % 8 === 0 && buf.byteOffset + buf.byteLength <= buf.buffer.byteLength ? buf : buf.slice();
@@ -11753,8 +9831,8 @@ var init_message = __esm({ "node_modules/apache-arrow/ipc/message.mjs"() {
 		}
 		readMetadataLength() {
 			return __awaiter(this, void 0, void 0, function* () {
-				const buf = yield this.source.read(PADDING);
-				const bb = buf && new import_flatbuffers.ByteBuffer(buf);
+				const buf = yield this.source.read(4);
+				const bb = buf && new import_flatbuffers$1.ByteBuffer(buf);
 				const len = (bb === null || bb === void 0 ? void 0 : bb.readInt32(0)) || 0;
 				return {
 					done: len === 0,
@@ -11776,7 +9854,7 @@ var init_message = __esm({ "node_modules/apache-arrow/ipc/message.mjs"() {
 	};
 	JSONMessageReader = class extends MessageReader {
 		constructor(source) {
-			super(new Uint8Array(0));
+			super(/* @__PURE__ */ new Uint8Array(0));
 			this._schema = false;
 			this._body = [];
 			this._batchIndex = 0;
@@ -11787,28 +9865,25 @@ var init_message = __esm({ "node_modules/apache-arrow/ipc/message.mjs"() {
 			const { _json } = this;
 			if (!this._schema) {
 				this._schema = true;
-				const message = Message.fromJSON(_json.schema, MessageHeader.Schema);
 				return {
 					done: false,
-					value: message
+					value: Message.fromJSON(_json.schema, MessageHeader.Schema)
 				};
 			}
 			if (this._dictionaryIndex < _json.dictionaries.length) {
 				const batch = _json.dictionaries[this._dictionaryIndex++];
 				this._body = batch["data"]["columns"];
-				const message = Message.fromJSON(batch, MessageHeader.DictionaryBatch);
 				return {
 					done: false,
-					value: message
+					value: Message.fromJSON(batch, MessageHeader.DictionaryBatch)
 				};
 			}
 			if (this._batchIndex < _json.batches.length) {
 				const batch = _json.batches[this._batchIndex++];
 				this._body = batch["columns"];
-				const message = Message.fromJSON(batch, MessageHeader.RecordBatch);
 				return {
 					done: false,
-					value: message
+					value: Message.fromJSON(batch, MessageHeader.RecordBatch)
 				};
 			}
 			this._body = [];
@@ -11843,19 +9918,16 @@ var init_message = __esm({ "node_modules/apache-arrow/ipc/message.mjs"() {
 			return schema;
 		}
 	};
-	PADDING = 4;
 	MAGIC_STR = "ARROW1";
-	MAGIC = new Uint8Array(MAGIC_STR.length);
-	for (let i = 0; i < MAGIC_STR.length; i += 1) MAGIC[i] = MAGIC_STR.codePointAt(i);
+	MAGIC = /* @__PURE__ */ new Uint8Array(6);
+	for (let i = 0; i < 6; i += 1) MAGIC[i] = MAGIC_STR.codePointAt(i);
 	magicLength = MAGIC.length;
-	magicAndPadding = magicLength + PADDING;
-	magicX2AndPadding = magicLength * 2 + PADDING;
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/ipc/compression/validators.mjs
+	magicAndPadding = magicLength + 4;
+	magicX2AndPadding = magicLength * 2 + 4;
+}));
+// node_modules/apache-arrow/ipc/compression/validators.mjs
 var Lz4FrameValidator, ZstdValidator, compressionValidators;
-var init_validators = __esm({ "node_modules/apache-arrow/ipc/compression/validators.mjs"() {
+var init_validators = __esmMin((() => {
 	init_compression_type();
 	Lz4FrameValidator = class {
 		constructor() {
@@ -11891,9 +9963,7 @@ var init_validators = __esm({ "node_modules/apache-arrow/ipc/compression/validat
 			return this.LZ4_FRAME_MAGIC.every((byte, i) => buffer[i] === byte);
 		}
 		_hasValidVersion(buffer) {
-			const flg = buffer[4];
-			const versionBits = (flg & 192) >> 6;
-			return versionBits === 1;
+			return (buffer[4] & 192) >> 6 === 1;
 		}
 	};
 	ZstdValidator = class {
@@ -11934,12 +10004,10 @@ var init_validators = __esm({ "node_modules/apache-arrow/ipc/compression/validat
 		[CompressionType.LZ4_FRAME]: new Lz4FrameValidator(),
 		[CompressionType.ZSTD]: new ZstdValidator()
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/ipc/compression/registry.mjs
+}));
+// node_modules/apache-arrow/ipc/compression/registry.mjs
 var _CompressionRegistry, compressionRegistry;
-var init_registry = __esm({ "node_modules/apache-arrow/ipc/compression/registry.mjs"() {
+var init_registry = __esmMin((() => {
 	init_compression_type();
 	init_validators();
 	_CompressionRegistry = class {
@@ -11951,23 +10019,15 @@ var init_registry = __esm({ "node_modules/apache-arrow/ipc/compression/registry.
 			this.registry[compression] = codec;
 		}
 		get(compression) {
-			var _a$4;
-			return ((_a$4 = this.registry) === null || _a$4 === void 0 ? void 0 : _a$4[compression]) || null;
+			var _a;
+			return ((_a = this.registry) === null || _a === void 0 ? void 0 : _a[compression]) || null;
 		}
 	};
 	compressionRegistry = new _CompressionRegistry();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/ipc/compression/constants.mjs
-var LENGTH_NO_COMPRESSED_DATA, COMPRESS_LENGTH_PREFIX;
-var init_constants = __esm({ "node_modules/apache-arrow/ipc/compression/constants.mjs"() {
-	LENGTH_NO_COMPRESSED_DATA = -1;
-	COMPRESS_LENGTH_PREFIX = 8;
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/ipc/reader.mjs
+}));
+// node_modules/apache-arrow/ipc/compression/constants.mjs
+var init_constants = __esmMin((() => {}));
+// node_modules/apache-arrow/ipc/reader.mjs
 /** @ignore */
 function shouldAutoDestroy(self, options) {
 	return options && typeof options["autoDestroy"] === "boolean" ? options["autoDestroy"] : self["autoDestroy"];
@@ -12023,9 +10083,9 @@ function fromFileHandle(source) {
 		return new AsyncRecordBatchStreamReader(new AsyncRecordBatchStreamReaderImpl(file));
 	});
 }
-var RecordBatchReader, RecordBatchStreamReader, AsyncRecordBatchStreamReader, RecordBatchFileReader, AsyncRecordBatchFileReader, RecordBatchReaderImpl, RecordBatchStreamReaderImpl, AsyncRecordBatchStreamReaderImpl, RecordBatchFileReaderImpl, AsyncRecordBatchFileReaderImpl, RecordBatchJSONReaderImpl;
-var init_reader$2 = __esm({ "node_modules/apache-arrow/ipc/reader.mjs"() {
-	init_modules();
+var import_flatbuffers, RecordBatchReader, RecordBatchStreamReader, AsyncRecordBatchStreamReader, RecordBatchFileReader, AsyncRecordBatchFileReader, RecordBatchReaderImpl, RecordBatchStreamReaderImpl, AsyncRecordBatchStreamReaderImpl, RecordBatchFileReaderImpl, AsyncRecordBatchFileReaderImpl, RecordBatchJSONReaderImpl;
+var init_reader = __esmMin((() => {
+	init_tslib_es6();
 	init_data();
 	init_vector();
 	init_type();
@@ -12041,7 +10101,7 @@ var init_reader$2 = __esm({ "node_modules/apache-arrow/ipc/reader.mjs"() {
 	init_message();
 	init_compat();
 	init_registry();
-	init_bigint();
+	import_flatbuffers = /* @__PURE__ */ __toESM(require_flatbuffers(), 1);
 	init_constants();
 	RecordBatchReader = class RecordBatchReader extends ReadableInterop {
 		constructor(impl) {
@@ -12156,7 +10216,7 @@ var init_reader$2 = __esm({ "node_modules/apache-arrow/ipc/reader.mjs"() {
 			return this._impl[Symbol.iterator]();
 		}
 		[Symbol.asyncIterator]() {
-			return __asyncGenerator(this, arguments, function* _a$4() {
+			return __asyncGenerator(this, arguments, function* _a() {
 				yield __await(yield* __asyncDelegator(__asyncValues(this[Symbol.iterator]())));
 			});
 		}
@@ -12168,20 +10228,20 @@ var init_reader$2 = __esm({ "node_modules/apache-arrow/ipc/reader.mjs"() {
 		}
 		readAll() {
 			return __awaiter(this, void 0, void 0, function* () {
-				var _a$4, e_1, _b$1, _c$1;
+				var _a, e_1, _b, _c;
 				const batches = new Array();
 				try {
-					for (var _d$1 = true, _e$1 = __asyncValues(this), _f$1; _f$1 = yield _e$1.next(), _a$4 = _f$1.done, !_a$4; _d$1 = true) {
-						_c$1 = _f$1.value;
-						_d$1 = false;
-						const batch = _c$1;
+					for (var _d = true, _e = __asyncValues(this), _f; _f = yield _e.next(), _a = _f.done, !_a; _d = true) {
+						_c = _f.value;
+						_d = false;
+						const batch = _c;
 						batches.push(batch);
 					}
 				} catch (e_1_1) {
 					e_1 = { error: e_1_1 };
 				} finally {
 					try {
-						if (!_d$1 && !_a$4 && (_b$1 = _e$1.return)) yield _b$1.call(_e$1);
+						if (!_d && !_a && (_b = _e.return)) yield _b.call(_e);
 					} finally {
 						if (e_1) throw e_1.error;
 					}
@@ -12215,7 +10275,7 @@ var init_reader$2 = __esm({ "node_modules/apache-arrow/ipc/reader.mjs"() {
 		get numRecordBatches() {
 			return this._recordBatchIndex;
 		}
-		constructor(dictionaries = new Map()) {
+		constructor(dictionaries = /* @__PURE__ */ new Map()) {
 			this.closed = false;
 			this.autoDestroy = true;
 			this._dictionaryIndex = 0;
@@ -12238,7 +10298,7 @@ var init_reader$2 = __esm({ "node_modules/apache-arrow/ipc/reader.mjs"() {
 			this._dictionaryIndex = 0;
 			this._recordBatchIndex = 0;
 			this.schema = schema;
-			this.dictionaries = new Map();
+			this.dictionaries = /* @__PURE__ */ new Map();
 			return this;
 		}
 		_loadRecordBatch(header, body, messageMetadata) {
@@ -12248,7 +10308,7 @@ var init_reader$2 = __esm({ "node_modules/apache-arrow/ipc/reader.mjs"() {
 				if ((codec === null || codec === void 0 ? void 0 : codec.decode) && typeof codec.decode === "function") {
 					const { decommpressedBody, buffers } = this._decompressBuffers(header, body, codec);
 					children = this._loadCompressedVectors(header, decommpressedBody, this.schema.fields);
-					header = new RecordBatch$2(header.length, header.nodes, buffers, null);
+					header = new RecordBatch$1(header.length, header.nodes, buffers, null);
 				} else throw new Error("Record batch is compressed but codec not found");
 			} else children = this._loadVectors(header, body, this.schema.fields);
 			const data = makeData({
@@ -12269,7 +10329,7 @@ var init_reader$2 = __esm({ "node_modules/apache-arrow/ipc/reader.mjs"() {
 				if ((codec === null || codec === void 0 ? void 0 : codec.decode) && typeof codec.decode === "function") {
 					const { decommpressedBody, buffers } = this._decompressBuffers(header.data, body, codec);
 					data = this._loadCompressedVectors(header.data, decommpressedBody, [type]);
-					header = new DictionaryBatch$1(new RecordBatch$2(header.data.length, header.data.nodes, buffers, null, header.data.variadicBufferCounts), id, isDelta);
+					header = new DictionaryBatch(new RecordBatch$1(header.data.length, header.data.nodes, buffers, null, header.data.variadicBufferCounts), id, isDelta);
 				} else throw new Error("Dictionary batch is compressed but codec not found");
 			} else data = this._loadVectors(header.data, body, [type]);
 			return (dictionary && isDelta ? dictionary.concat(new Vector(data)) : new Vector(data)).memoize();
@@ -12286,14 +10346,14 @@ var init_reader$2 = __esm({ "node_modules/apache-arrow/ipc/reader.mjs"() {
 			let currentOffset = 0;
 			for (const { offset, length } of header.buffers) {
 				if (length === 0) {
-					decompressedBuffers.push(new Uint8Array(0));
+					decompressedBuffers.push(/* @__PURE__ */ new Uint8Array(0));
 					newBufferRegions.push(new BufferRegion(currentOffset, 0));
 					continue;
 				}
 				const byteBuf = new import_flatbuffers.ByteBuffer(body.subarray(offset, offset + length));
 				const uncompressedLenth = bigIntToNumber(byteBuf.readInt64(0));
-				const bytes = byteBuf.bytes().subarray(COMPRESS_LENGTH_PREFIX);
-				const decompressed = uncompressedLenth === LENGTH_NO_COMPRESSED_DATA ? bytes : codec.decode(bytes);
+				const bytes = byteBuf.bytes().subarray(8);
+				const decompressed = uncompressedLenth === -1 ? bytes : codec.decode(bytes);
 				decompressedBuffers.push(decompressed);
 				const padding = (currentOffset + 7 & -8) - currentOffset;
 				currentOffset += padding;
@@ -12351,10 +10411,9 @@ var init_reader$2 = __esm({ "node_modules/apache-arrow/ipc/reader.mjs"() {
 				this._recordBatchIndex++;
 				const header = message.header();
 				const buffer = reader.readMessageBody(message.bodyLength);
-				const recordBatch = this._loadRecordBatch(header, buffer, message.metadata);
 				return {
 					done: false,
-					value: recordBatch
+					value: this._loadRecordBatch(header, buffer, message.metadata)
 				};
 			} else if (message.isDictionaryBatch()) {
 				this._dictionaryIndex++;
@@ -12430,10 +10489,9 @@ var init_reader$2 = __esm({ "node_modules/apache-arrow/ipc/reader.mjs"() {
 					this._recordBatchIndex++;
 					const header = message.header();
 					const buffer = yield reader.readMessageBody(message.bodyLength);
-					const recordBatch = this._loadRecordBatch(header, buffer, message.metadata);
 					return {
 						done: false,
-						value: recordBatch
+						value: this._loadRecordBatch(header, buffer, message.metadata)
 					};
 				} else if (message.isDictionaryBatch()) {
 					this._dictionaryIndex++;
@@ -12485,24 +10543,23 @@ var init_reader$2 = __esm({ "node_modules/apache-arrow/ipc/reader.mjs"() {
 			return super.open(options);
 		}
 		readRecordBatch(index) {
-			var _a$4;
+			var _a;
 			if (this.closed) return null;
 			if (!this._footer) this.open();
-			const block = (_a$4 = this._footer) === null || _a$4 === void 0 ? void 0 : _a$4.getRecordBatch(index);
+			const block = (_a = this._footer) === null || _a === void 0 ? void 0 : _a.getRecordBatch(index);
 			if (block && this._handle.seek(block.offset)) {
 				const message = this._reader.readMessage(MessageHeader.RecordBatch);
 				if (message === null || message === void 0 ? void 0 : message.isRecordBatch()) {
 					const header = message.header();
 					const buffer = this._reader.readMessageBody(message.bodyLength);
-					const recordBatch = this._loadRecordBatch(header, buffer, message.metadata);
-					return recordBatch;
+					return this._loadRecordBatch(header, buffer, message.metadata);
 				}
 			}
 			return null;
 		}
 		_readDictionaryBatch(index) {
-			var _a$4;
-			const block = (_a$4 = this._footer) === null || _a$4 === void 0 ? void 0 : _a$4.getDictionaryBatch(index);
+			var _a;
+			const block = (_a = this._footer) === null || _a === void 0 ? void 0 : _a.getDictionaryBatch(index);
 			if (block && this._handle.seek(block.offset)) {
 				const message = this._reader.readMessage(MessageHeader.DictionaryBatch);
 				if (message === null || message === void 0 ? void 0 : message.isDictionaryBatch()) {
@@ -12521,10 +10578,10 @@ var init_reader$2 = __esm({ "node_modules/apache-arrow/ipc/reader.mjs"() {
 			return Footer_.decode(buffer);
 		}
 		_readNextMessageAndValidate(type) {
-			var _a$4;
+			var _a;
 			if (!this._footer) this.open();
 			if (this._footer && this._recordBatchIndex < this.numRecordBatches) {
-				const block = (_a$4 = this._footer) === null || _a$4 === void 0 ? void 0 : _a$4.getRecordBatch(this._recordBatchIndex);
+				const block = (_a = this._footer) === null || _a === void 0 ? void 0 : _a.getRecordBatch(this._recordBatchIndex);
 				if (block && this._handle.seek(block.offset)) return this._reader.readMessage(type);
 			}
 			return null;
@@ -12563,17 +10620,16 @@ var init_reader$2 = __esm({ "node_modules/apache-arrow/ipc/reader.mjs"() {
 		}
 		readRecordBatch(index) {
 			return __awaiter(this, void 0, void 0, function* () {
-				var _a$4;
+				var _a;
 				if (this.closed) return null;
 				if (!this._footer) yield this.open();
-				const block = (_a$4 = this._footer) === null || _a$4 === void 0 ? void 0 : _a$4.getRecordBatch(index);
+				const block = (_a = this._footer) === null || _a === void 0 ? void 0 : _a.getRecordBatch(index);
 				if (block && (yield this._handle.seek(block.offset))) {
 					const message = yield this._reader.readMessage(MessageHeader.RecordBatch);
 					if (message === null || message === void 0 ? void 0 : message.isRecordBatch()) {
 						const header = message.header();
 						const buffer = yield this._reader.readMessageBody(message.bodyLength);
-						const recordBatch = this._loadRecordBatch(header, buffer, message.metadata);
-						return recordBatch;
+						return this._loadRecordBatch(header, buffer, message.metadata);
 					}
 				}
 				return null;
@@ -12581,8 +10637,8 @@ var init_reader$2 = __esm({ "node_modules/apache-arrow/ipc/reader.mjs"() {
 		}
 		_readDictionaryBatch(index) {
 			return __awaiter(this, void 0, void 0, function* () {
-				var _a$4;
-				const block = (_a$4 = this._footer) === null || _a$4 === void 0 ? void 0 : _a$4.getDictionaryBatch(index);
+				var _a;
+				const block = (_a = this._footer) === null || _a === void 0 ? void 0 : _a.getDictionaryBatch(index);
 				if (block && (yield this._handle.seek(block.offset))) {
 					const message = yield this._reader.readMessage(MessageHeader.DictionaryBatch);
 					if (message === null || message === void 0 ? void 0 : message.isDictionaryBatch()) {
@@ -12623,1136 +10679,21 @@ var init_reader$2 = __esm({ "node_modules/apache-arrow/ipc/reader.mjs"() {
 			return new JSONVectorLoader(body, header.nodes, header.buffers, this.dictionaries, this.schema.metadataVersion, header.variadicBufferCounts).visitMany(types);
 		}
 	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/visitor/vectorassembler.mjs
-/** @ignore */
-function addBuffer(values) {
-	const byteLength = values.byteLength + 7 & -8;
-	this.buffers.push(values);
-	this.bufferRegions.push(new BufferRegion(this._byteLength, byteLength));
-	this._byteLength += byteLength;
-	return this;
-}
-/** @ignore */
-function assembleUnion(data) {
-	var _a$4;
-	const { type, length, typeIds, valueOffsets } = data;
-	addBuffer.call(this, typeIds);
-	if (type.mode === UnionMode.Sparse) return assembleNestedVector.call(this, data);
-	else if (type.mode === UnionMode.Dense) if (data.offset <= 0) {
-		addBuffer.call(this, valueOffsets);
-		return assembleNestedVector.call(this, data);
-	} else {
-		const shiftedOffsets = new Int32Array(length);
-		const childOffsets = Object.create(null);
-		const childLengths = Object.create(null);
-		for (let typeId, shift, index = -1; ++index < length;) {
-			if ((typeId = typeIds[index]) === void 0) continue;
-			if ((shift = childOffsets[typeId]) === void 0) shift = childOffsets[typeId] = valueOffsets[index];
-			shiftedOffsets[index] = valueOffsets[index] - shift;
-			childLengths[typeId] = ((_a$4 = childLengths[typeId]) !== null && _a$4 !== void 0 ? _a$4 : 0) + 1;
-		}
-		addBuffer.call(this, shiftedOffsets);
-		this.visitMany(data.children.map((child, childIndex) => {
-			const typeId = type.typeIds[childIndex];
-			const childOffset = childOffsets[typeId];
-			const childLength = childLengths[typeId];
-			return child.slice(childOffset, Math.min(length, childLength));
-		}));
-	}
-	return this;
-}
-/** @ignore */
-function assembleBoolVector(data) {
-	let values;
-	if (data.nullCount >= data.length) return addBuffer.call(this, new Uint8Array(data.length + 7 >> 3));
-	else if ((values = data.values) instanceof Uint8Array) return addBuffer.call(this, truncateBitmap(data.offset, data.length, values));
-	/* istanbul ignore next */
-	return addBuffer.call(this, packBools(data.values));
-}
-/** @ignore */
-function assembleFlatVector(data) {
-	return addBuffer.call(this, data.values.subarray(0, data.length * data.stride));
-}
-/** @ignore */
-function assembleFlatListVector(data) {
-	const { length, values, valueOffsets } = data;
-	const begin = bigIntToNumber(valueOffsets[0]);
-	const end = bigIntToNumber(valueOffsets[length]);
-	const byteLength = Math.min(end - begin, values.byteLength - begin);
-	addBuffer.call(this, rebaseValueOffsets(-begin, length + 1, valueOffsets));
-	addBuffer.call(this, values.subarray(begin, begin + byteLength));
-	return this;
-}
-/** @ignore */
-function assembleBinaryViewVector(data) {
-	const { offset, length, stride, values, variadicBuffers = [] } = data;
-	if (!values) throw new Error("BinaryView data is missing view buffer");
-	const start = offset * stride;
-	const end = start + length * stride;
-	addBuffer.call(this, values.subarray(start, end));
-	for (const buffer of variadicBuffers) addBuffer.call(this, buffer);
-	this._variadicBufferCounts.push(variadicBuffers.length);
-	return this;
-}
-/** @ignore */
-function assembleListVector(data) {
-	const { length, valueOffsets } = data;
-	if (valueOffsets) {
-		const begin = bigIntToNumber(valueOffsets[0]);
-		const end = bigIntToNumber(valueOffsets[length]);
-		addBuffer.call(this, rebaseValueOffsets(-begin, length + 1, valueOffsets));
-		return this.visit(data.children[0].slice(begin, end - begin));
-	}
-	return this.visit(data.children[0]);
-}
-/** @ignore */
-function assembleNestedVector(data) {
-	return this.visitMany(data.type.children.map((_, i) => data.children[i]).filter(Boolean))[0];
-}
-var VectorAssembler;
-var init_vectorassembler = __esm({ "node_modules/apache-arrow/visitor/vectorassembler.mjs"() {
-	init_vector();
-	init_visitor();
-	init_enum();
-	init_recordbatch();
-	init_buffer$2();
-	init_bit();
-	init_message$1();
-	init_type();
-	init_bigint();
-	VectorAssembler = class VectorAssembler extends Visitor {
-		/** @nocollapse */
-		static assemble(...args) {
-			const unwrap = (nodes) => nodes.flatMap((node) => Array.isArray(node) ? unwrap(node) : node instanceof RecordBatch ? node.data.children : node.data);
-			const assembler = new VectorAssembler();
-			assembler.visitMany(unwrap(args));
-			return assembler;
-		}
-		constructor() {
-			super();
-			this._byteLength = 0;
-			this._nodes = [];
-			this._buffers = [];
-			this._bufferRegions = [];
-			this._variadicBufferCounts = [];
-		}
-		visit(data) {
-			if (data instanceof Vector) {
-				this.visitMany(data.data);
-				return this;
-			}
-			const { type } = data;
-			if (!DataType.isDictionary(type)) {
-				const { length } = data;
-				if (length > 2147483647)
- /* istanbul ignore next */
-				throw new RangeError("Cannot write arrays larger than 2^31 - 1 in length");
-				if (DataType.isUnion(type)) this.nodes.push(new FieldNode(length, 0));
-				else {
-					const { nullCount } = data;
-					if (!DataType.isNull(type)) addBuffer.call(this, nullCount <= 0 ? new Uint8Array(0) : truncateBitmap(data.offset, length, data.nullBitmap));
-					this.nodes.push(new FieldNode(length, nullCount));
-				}
-			}
-			return super.visit(data);
-		}
-		visitNull(_null) {
-			return this;
-		}
-		visitDictionary(data) {
-			return this.visit(data.clone(data.type.indices));
-		}
-		get nodes() {
-			return this._nodes;
-		}
-		get buffers() {
-			return this._buffers;
-		}
-		get byteLength() {
-			return this._byteLength;
-		}
-		get bufferRegions() {
-			return this._bufferRegions;
-		}
-		get variadicBufferCounts() {
-			return this._variadicBufferCounts;
-		}
-	};
-	VectorAssembler.prototype.visitBool = assembleBoolVector;
-	VectorAssembler.prototype.visitInt = assembleFlatVector;
-	VectorAssembler.prototype.visitFloat = assembleFlatVector;
-	VectorAssembler.prototype.visitUtf8 = assembleFlatListVector;
-	VectorAssembler.prototype.visitLargeUtf8 = assembleFlatListVector;
-	VectorAssembler.prototype.visitUtf8View = assembleBinaryViewVector;
-	VectorAssembler.prototype.visitBinary = assembleFlatListVector;
-	VectorAssembler.prototype.visitLargeBinary = assembleFlatListVector;
-	VectorAssembler.prototype.visitBinaryView = assembleBinaryViewVector;
-	VectorAssembler.prototype.visitFixedSizeBinary = assembleFlatVector;
-	VectorAssembler.prototype.visitDate = assembleFlatVector;
-	VectorAssembler.prototype.visitTimestamp = assembleFlatVector;
-	VectorAssembler.prototype.visitTime = assembleFlatVector;
-	VectorAssembler.prototype.visitDecimal = assembleFlatVector;
-	VectorAssembler.prototype.visitList = assembleListVector;
-	VectorAssembler.prototype.visitLargeList = assembleListVector;
-	VectorAssembler.prototype.visitStruct = assembleNestedVector;
-	VectorAssembler.prototype.visitUnion = assembleUnion;
-	VectorAssembler.prototype.visitInterval = assembleFlatVector;
-	VectorAssembler.prototype.visitDuration = assembleFlatVector;
-	VectorAssembler.prototype.visitFixedSizeList = assembleListVector;
-	VectorAssembler.prototype.visitMap = assembleListVector;
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/visitor/jsontypeassembler.mjs
-var init_jsontypeassembler = __esm({ "node_modules/apache-arrow/visitor/jsontypeassembler.mjs"() {
-	init_visitor();
-	init_type$1();
-	init_enum();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/visitor/jsonvectorassembler.mjs
-var init_jsonvectorassembler = __esm({ "node_modules/apache-arrow/visitor/jsonvectorassembler.mjs"() {
-	init_bn();
-	init_vector();
-	init_visitor();
-	init_enum();
-	init_bit();
-	init_interval$1();
-	init_type();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/ipc/writer.mjs
-/** @ignore */
-function writeAll(writer, input) {
-	let chunks = input;
-	if (input instanceof Table) {
-		chunks = input.batches;
-		writer.reset(void 0, input.schema);
-	}
-	for (const batch of chunks) writer.write(batch);
-	return writer.finish();
-}
-/** @ignore */
-function writeAllAsync(writer, batches) {
-	return __awaiter(this, void 0, void 0, function* () {
-		var _a$4, batches_1, batches_1_1;
-		var _b$1, e_1, _c$1, _d$1;
-		try {
-			for (_a$4 = true, batches_1 = __asyncValues(batches); batches_1_1 = yield batches_1.next(), _b$1 = batches_1_1.done, !_b$1; _a$4 = true) {
-				_d$1 = batches_1_1.value;
-				_a$4 = false;
-				const batch = _d$1;
-				writer.write(batch);
-			}
-		} catch (e_1_1) {
-			e_1 = { error: e_1_1 };
-		} finally {
-			try {
-				if (!_a$4 && !_b$1 && (_c$1 = batches_1.return)) yield _c$1.call(batches_1);
-			} finally {
-				if (e_1) throw e_1.error;
-			}
-		}
-		return writer.finish();
-	});
-}
-var RecordBatchWriter, RecordBatchStreamWriter, RecordBatchFileWriter;
-var init_writer$2 = __esm({ "node_modules/apache-arrow/ipc/writer.mjs"() {
-	init_modules();
-	init_table();
-	init_message();
-	init_vector();
-	init_type();
-	init_message$1();
-	init_file$1();
-	init_enum();
-	init_typecomparator();
-	init_stream();
-	init_vectorassembler();
-	init_jsontypeassembler();
-	init_jsonvectorassembler();
-	init_buffer$2();
-	init_recordbatch();
-	init_interfaces();
-	init_compat();
-	init_compression_type();
-	init_registry();
-	init_constants();
-	RecordBatchWriter = class extends ReadableInterop {
-		/** @nocollapse */
-		static throughNode(options) {
-			throw new Error(`"throughNode" not available in this environment`);
-		}
-		/** @nocollapse */
-		static throughDOM(writableStrategy, readableStrategy) {
-			throw new Error(`"throughDOM" not available in this environment`);
-		}
-		constructor(options) {
-			super();
-			this._position = 0;
-			this._started = false;
-			this._compression = null;
-			this._sink = new AsyncByteQueue();
-			this._schema = null;
-			this._dictionaryBlocks = [];
-			this._recordBatchBlocks = [];
-			this._seenDictionaries = new Map();
-			this._dictionaryDeltaOffsets = new Map();
-			isObject(options) || (options = {
-				autoDestroy: true,
-				writeLegacyIpcFormat: false,
-				compressionType: null
-			});
-			this._autoDestroy = typeof options.autoDestroy === "boolean" ? options.autoDestroy : true;
-			this._writeLegacyIpcFormat = typeof options.writeLegacyIpcFormat === "boolean" ? options.writeLegacyIpcFormat : false;
-			if (options.compressionType != null) {
-				if (this._writeLegacyIpcFormat) throw new Error("Legacy IPC format does not support columnar compression. Use modern IPC format (writeLegacyIpcFormat=false).");
-				if (Object.values(CompressionType).includes(options.compressionType)) this._compression = new BodyCompression$1(options.compressionType);
-				else {
-					const validCompressionTypes = Object.values(CompressionType).filter((v) => typeof v === "string");
-					throw new Error(`Unsupported compressionType: ${options.compressionType} Available types: ${validCompressionTypes.join(", ")}`);
-				}
-			} else this._compression = null;
-		}
-		toString(sync = false) {
-			return this._sink.toString(sync);
-		}
-		toUint8Array(sync = false) {
-			return this._sink.toUint8Array(sync);
-		}
-		writeAll(input) {
-			if (isPromise(input)) return input.then((x) => this.writeAll(x));
-			else if (isAsyncIterable(input)) return writeAllAsync(this, input);
-			return writeAll(this, input);
-		}
-		get closed() {
-			return this._sink.closed;
-		}
-		[Symbol.asyncIterator]() {
-			return this._sink[Symbol.asyncIterator]();
-		}
-		toDOMStream(options) {
-			return this._sink.toDOMStream(options);
-		}
-		toNodeStream(options) {
-			return this._sink.toNodeStream(options);
-		}
-		close() {
-			return this.reset()._sink.close();
-		}
-		abort(reason) {
-			return this.reset()._sink.abort(reason);
-		}
-		finish() {
-			this._autoDestroy ? this.close() : this.reset(this._sink, this._schema);
-			return this;
-		}
-		reset(sink = this._sink, schema = null) {
-			if (sink === this._sink || sink instanceof AsyncByteQueue) this._sink = sink;
-			else {
-				this._sink = new AsyncByteQueue();
-				if (sink && isWritableDOMStream(sink)) this.toDOMStream({ type: "bytes" }).pipeTo(sink);
-				else if (sink && isWritableNodeStream(sink)) this.toNodeStream({ objectMode: false }).pipe(sink);
-			}
-			if (this._started && this._schema) this._writeFooter(this._schema);
-			this._started = false;
-			this._dictionaryBlocks = [];
-			this._recordBatchBlocks = [];
-			this._seenDictionaries = new Map();
-			this._dictionaryDeltaOffsets = new Map();
-			if (!schema || !compareSchemas(schema, this._schema)) if (schema == null) {
-				this._position = 0;
-				this._schema = null;
-			} else {
-				this._started = true;
-				this._schema = schema;
-				this._writeSchema(schema);
-			}
-			return this;
-		}
-		write(payload) {
-			let schema = null;
-			if (!this._sink) throw new Error(`RecordBatchWriter is closed`);
-			else if (payload == null) return this.finish() && void 0;
-			else if (payload instanceof Table && !(schema = payload.schema)) return this.finish() && void 0;
-			else if (payload instanceof RecordBatch && !(schema = payload.schema)) return this.finish() && void 0;
-			if (schema && !compareSchemas(schema, this._schema)) {
-				if (this._started && this._autoDestroy) return this.close();
-				this.reset(this._sink, schema);
-			}
-			if (payload instanceof RecordBatch) {
-				if (!(payload instanceof _InternalEmptyPlaceholderRecordBatch)) this._writeRecordBatch(payload);
-			} else if (payload instanceof Table) this.writeAll(payload.batches);
-			else if (isIterable(payload)) this.writeAll(payload);
-		}
-		_writeMessage(message, alignment = 8) {
-			const a = alignment - 1;
-			const buffer = Message.encode(message);
-			const flatbufferSize = buffer.byteLength;
-			const prefixSize = !this._writeLegacyIpcFormat ? 8 : 4;
-			const alignedSize = flatbufferSize + prefixSize + a & ~a;
-			const nPaddingBytes = alignedSize - flatbufferSize - prefixSize;
-			if (message.headerType === MessageHeader.RecordBatch) this._recordBatchBlocks.push(new FileBlock(alignedSize, message.bodyLength, this._position));
-			else if (message.headerType === MessageHeader.DictionaryBatch) this._dictionaryBlocks.push(new FileBlock(alignedSize, message.bodyLength, this._position));
-			if (!this._writeLegacyIpcFormat) this._write(Int32Array.of(-1));
-			this._write(Int32Array.of(alignedSize - prefixSize));
-			if (flatbufferSize > 0) this._write(buffer);
-			return this._writePadding(nPaddingBytes);
-		}
-		_write(chunk) {
-			if (this._started) {
-				const buffer = toUint8Array(chunk);
-				if (buffer && buffer.byteLength > 0) {
-					this._sink.write(buffer);
-					this._position += buffer.byteLength;
-				}
-			}
-			return this;
-		}
-		_writeSchema(schema) {
-			return this._writeMessage(Message.from(schema));
-		}
-		_writeFooter(schema) {
-			return this._writeLegacyIpcFormat ? this._write(Int32Array.of(0)) : this._write(Int32Array.of(-1, 0));
-		}
-		_writeMagic() {
-			return this._write(MAGIC);
-		}
-		_writePadding(nBytes) {
-			return nBytes > 0 ? this._write(new Uint8Array(nBytes)) : this;
-		}
-		_writeRecordBatch(batch) {
-			const { byteLength, nodes, bufferRegions, buffers, variadicBufferCounts } = this._assembleRecordBatch(batch);
-			const recordBatch = new RecordBatch$2(batch.numRows, nodes, bufferRegions, this._compression, variadicBufferCounts, batch.metadata);
-			const message = Message.from(recordBatch, byteLength);
-			return this._writeDictionaries(batch)._writeMessage(message)._writeBodyBuffers(buffers);
-		}
-		_assembleRecordBatch(batch) {
-			let { byteLength, nodes, bufferRegions, buffers, variadicBufferCounts } = VectorAssembler.assemble(batch);
-			if (this._compression != null) ({byteLength, bufferRegions, buffers} = this._compressBodyBuffers(buffers));
-			return {
-				byteLength,
-				nodes,
-				bufferRegions,
-				buffers,
-				variadicBufferCounts
-			};
-		}
-		_compressBodyBuffers(buffers) {
-			const codec = compressionRegistry.get(this._compression.type);
-			if (!(codec === null || codec === void 0 ? void 0 : codec.encode) || typeof codec.encode !== "function") throw new Error(`Codec for compression type "${CompressionType[this._compression.type]}" has invalid encode method`);
-			let currentOffset = 0;
-			const compressedBuffers = [];
-			const bufferRegions = [];
-			for (const buffer of buffers) {
-				const byteBuf = toUint8Array(buffer);
-				if (byteBuf.length === 0) {
-					compressedBuffers.push(new Uint8Array(0), new Uint8Array(0));
-					bufferRegions.push(new BufferRegion(currentOffset, 0));
-					continue;
-				}
-				const compressed = codec.encode(byteBuf);
-				const isCompressionEffective = compressed.length < byteBuf.length;
-				const finalBuffer = isCompressionEffective ? compressed : byteBuf;
-				const byteLength = isCompressionEffective ? finalBuffer.length : LENGTH_NO_COMPRESSED_DATA;
-				const lengthPrefix = new import_flatbuffers.ByteBuffer(new Uint8Array(COMPRESS_LENGTH_PREFIX));
-				lengthPrefix.writeInt64(0, BigInt(byteLength));
-				compressedBuffers.push(lengthPrefix.bytes(), new Uint8Array(finalBuffer));
-				const padding = (currentOffset + 7 & -8) - currentOffset;
-				currentOffset += padding;
-				const fullBodyLength = COMPRESS_LENGTH_PREFIX + finalBuffer.length;
-				bufferRegions.push(new BufferRegion(currentOffset, fullBodyLength));
-				currentOffset += fullBodyLength;
-			}
-			const finalPadding = (currentOffset + 7 & -8) - currentOffset;
-			currentOffset += finalPadding;
-			return {
-				byteLength: currentOffset,
-				bufferRegions,
-				buffers: compressedBuffers
-			};
-		}
-		_writeDictionaryBatch(dictionary, id, isDelta = false) {
-			const { byteLength, nodes, bufferRegions, buffers, variadicBufferCounts } = this._assembleRecordBatch(new Vector([dictionary]));
-			const recordBatch = new RecordBatch$2(dictionary.length, nodes, bufferRegions, this._compression, variadicBufferCounts);
-			const dictionaryBatch = new DictionaryBatch$1(recordBatch, id, isDelta);
-			const message = Message.from(dictionaryBatch, byteLength);
-			return this._writeMessage(message)._writeBodyBuffers(buffers);
-		}
-		_writeBodyBuffers(buffers) {
-			const bufGroupSize = this._compression != null ? 2 : 1;
-			const bufs = new Array(bufGroupSize);
-			for (let i = 0; i < buffers.length; i += bufGroupSize) {
-				let size = 0;
-				for (let j = -1; ++j < bufGroupSize;) {
-					bufs[j] = buffers[i + j];
-					size += bufs[j].byteLength;
-				}
-				if (size === 0) continue;
-				for (const buf of bufs) this._write(buf);
-				const padding = (size + 7 & -8) - size;
-				if (padding > 0) this._writePadding(padding);
-			}
-			return this;
-		}
-		_writeDictionaries(batch) {
-			var _a$4, _b$1;
-			for (const [id, dictionary] of batch.dictionaries) {
-				const chunks = (_a$4 = dictionary === null || dictionary === void 0 ? void 0 : dictionary.data) !== null && _a$4 !== void 0 ? _a$4 : [];
-				const prevDictionary = this._seenDictionaries.get(id);
-				const offset = (_b$1 = this._dictionaryDeltaOffsets.get(id)) !== null && _b$1 !== void 0 ? _b$1 : 0;
-				if (!prevDictionary || prevDictionary.data[0] !== chunks[0]) for (const [index, chunk] of chunks.entries()) this._writeDictionaryBatch(chunk, id, index > 0);
-				else if (offset < chunks.length) for (const chunk of chunks.slice(offset)) this._writeDictionaryBatch(chunk, id, true);
-				this._seenDictionaries.set(id, dictionary);
-				this._dictionaryDeltaOffsets.set(id, chunks.length);
-			}
-			return this;
-		}
-	};
-	RecordBatchStreamWriter = class RecordBatchStreamWriter extends RecordBatchWriter {
-		/** @nocollapse */
-		static writeAll(input, options) {
-			const writer = new RecordBatchStreamWriter(options);
-			if (isPromise(input)) return input.then((x) => writer.writeAll(x));
-			else if (isAsyncIterable(input)) return writeAllAsync(writer, input);
-			return writeAll(writer, input);
-		}
-	};
-	RecordBatchFileWriter = class RecordBatchFileWriter extends RecordBatchWriter {
-		/** @nocollapse */
-		static writeAll(input, options) {
-			const writer = new RecordBatchFileWriter(options);
-			if (isPromise(input)) return input.then((x) => writer.writeAll(x));
-			else if (isAsyncIterable(input)) return writeAllAsync(writer, input);
-			return writeAll(writer, input);
-		}
-		constructor(options) {
-			super(options);
-			this._autoDestroy = true;
-			this._writeLegacyIpcFormat = false;
-		}
-		_writeSchema(schema) {
-			return this._writeMagic()._writePadding(2);
-		}
-		_writeDictionaryBatch(dictionary, id, isDelta = false) {
-			if (!isDelta && this._seenDictionaries.has(id)) throw new Error("The Arrow File format does not support replacement dictionaries. ");
-			return super._writeDictionaryBatch(dictionary, id, isDelta);
-		}
-		_writeFooter(schema) {
-			const buffer = Footer_.encode(new Footer_(schema, MetadataVersion.V5, this._recordBatchBlocks, this._dictionaryBlocks));
-			return super._writeFooter(schema)._write(buffer)._write(Int32Array.of(buffer.byteLength))._writeMagic();
-		}
-	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/io/node/iterable.mjs
-/** @ignore */
-function toNodeStream(source, options) {
-	if (isAsyncIterable(source)) return new AsyncIterableReadable(source[Symbol.asyncIterator](), options);
-	if (isIterable(source)) return new IterableReadable(source[Symbol.iterator](), options);
-	/* istanbul ignore next */
-	throw new Error(`toNodeStream() must be called with an Iterable or AsyncIterable`);
-}
-var IterableReadable, AsyncIterableReadable;
-var init_iterable$1 = __esm({ "node_modules/apache-arrow/io/node/iterable.mjs"() {
-	init_modules();
-	init_compat();
-	IterableReadable = class extends Readable {
-		constructor(it, options) {
-			super(options);
-			this._iterator = it;
-			this._pulling = false;
-			this._bytesMode = !options || !options.objectMode;
-		}
-		_read(size) {
-			const it = this._iterator;
-			if (it && !this._pulling && (this._pulling = true)) this._pulling = this._pull(size, it);
-		}
-		_destroy(e, cb) {
-			const it = this._iterator;
-			let fn;
-			it && (fn = e != null && it.throw || it.return);
-			fn === null || fn === void 0 || fn.call(it, e);
-			cb && cb(null);
-		}
-		_pull(size, it) {
-			const bm = this._bytesMode;
-			let r = null;
-			while (this.readable && !(r = it.next(bm ? size : null)).done) {
-				if (size != null) size -= bm && ArrayBuffer.isView(r.value) ? r.value.byteLength : 1;
-				if (!this.push(r.value) || size <= 0) break;
-			}
-			if (((r === null || r === void 0 ? void 0 : r.done) || !this.readable) && (this.push(null) || true)) it.return && it.return();
-			return !this.readable;
-		}
-	};
-	AsyncIterableReadable = class extends Readable {
-		constructor(it, options) {
-			super(options);
-			this._iterator = it;
-			this._pulling = false;
-			this._bytesMode = !options || !options.objectMode;
-		}
-		_read(size) {
-			const it = this._iterator;
-			if (it && !this._pulling && (this._pulling = true)) __awaiter(this, void 0, void 0, function* () {
-				return this._pulling = yield this._pull(size, it);
-			});
-		}
-		_destroy(e, cb) {
-			const it = this._iterator;
-			let fn;
-			it && (fn = e != null && it.throw || it.return);
-			!(fn === null || fn === void 0) && fn.call(it, e).then(() => cb && cb(null)) || cb && cb(null);
-		}
-		_pull(size, it) {
-			return __awaiter(this, void 0, void 0, function* () {
-				const bm = this._bytesMode;
-				let r = null;
-				while (this.readable && !(r = yield it.next(bm ? size : null)).done) {
-					if (size != null) size -= bm && ArrayBuffer.isView(r.value) ? r.value.byteLength : 1;
-					if (!this.push(r.value) || size <= 0) break;
-				}
-				if (((r === null || r === void 0 ? void 0 : r.done) || !this.readable) && (this.push(null) || true)) it.return && it.return();
-				return !this.readable;
-			});
-		}
-	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/io/node/builder.mjs
-/** @ignore */
-function builderThroughNodeStream(options) {
-	return new BuilderDuplex(makeBuilder(options), options);
-}
-var BuilderDuplex, builderLength, builderByteLength;
-var init_builder$1 = __esm({ "node_modules/apache-arrow/io/node/builder.mjs"() {
-	init_factories();
-	BuilderDuplex = class extends Duplex {
-		constructor(builder, options) {
-			const { queueingStrategy = "count", autoDestroy = true } = options;
-			const { highWaterMark = queueingStrategy !== "bytes" ? 1e3 : Math.pow(2, 14) } = options;
-			super({
-				autoDestroy,
-				highWaterMark: 1,
-				allowHalfOpen: true,
-				writableObjectMode: true,
-				readableObjectMode: true
-			});
-			this._numChunks = 0;
-			this._finished = false;
-			this._builder = builder;
-			this._desiredSize = highWaterMark;
-			this._getSize = queueingStrategy !== "bytes" ? builderLength : builderByteLength;
-		}
-		_read(size) {
-			this._maybeFlush(this._builder, this._desiredSize = size);
-		}
-		_final(cb) {
-			this._maybeFlush(this._builder.finish(), this._desiredSize);
-			cb && cb();
-		}
-		_write(value, _, cb) {
-			const result = this._maybeFlush(this._builder.append(value), this._desiredSize);
-			cb && cb();
-			return result;
-		}
-		_destroy(err, cb) {
-			this._builder.clear();
-			cb && cb(err);
-		}
-		_maybeFlush(builder, size) {
-			if (this._getSize(builder) >= size) ++this._numChunks && this.push(builder.toVector());
-			if (builder.finished) {
-				if (builder.length > 0 || this._numChunks === 0) ++this._numChunks && this.push(builder.toVector());
-				if (!this._finished && (this._finished = true)) this.push(null);
-				return false;
-			}
-			return this._getSize(builder) < this.writableHighWaterMark;
-		}
-	};
-	builderLength = (builder) => builder.length;
-	builderByteLength = (builder) => builder.byteLength;
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/io/node/reader.mjs
-/** @ignore */
-function recordBatchReaderThroughNodeStream(options) {
-	return new RecordBatchReaderDuplex(options);
-}
-var RecordBatchReaderDuplex;
-var init_reader$1 = __esm({ "node_modules/apache-arrow/io/node/reader.mjs"() {
-	init_modules();
-	init_stream();
-	init_reader$2();
-	RecordBatchReaderDuplex = class extends Duplex {
-		constructor(options) {
-			super(Object.assign(Object.assign({ allowHalfOpen: false }, options), {
-				readableObjectMode: true,
-				writableObjectMode: false
-			}));
-			this._pulling = false;
-			this._autoDestroy = true;
-			this._reader = null;
-			this._pulling = false;
-			this._asyncQueue = new AsyncByteQueue();
-			this._autoDestroy = options && typeof options.autoDestroy === "boolean" ? options.autoDestroy : true;
-		}
-		_final(cb) {
-			const aq = this._asyncQueue;
-			aq === null || aq === void 0 || aq.close();
-			cb && cb();
-		}
-		_write(x, _, cb) {
-			const aq = this._asyncQueue;
-			aq === null || aq === void 0 || aq.write(x);
-			cb && cb();
-			return true;
-		}
-		_read(size) {
-			const aq = this._asyncQueue;
-			if (aq && !this._pulling && (this._pulling = true)) __awaiter(this, void 0, void 0, function* () {
-				if (!this._reader) this._reader = yield this._open(aq);
-				this._pulling = yield this._pull(size, this._reader);
-			});
-		}
-		_destroy(err, cb) {
-			const aq = this._asyncQueue;
-			if (aq) err ? aq.abort(err) : aq.close();
-			cb(this._asyncQueue = this._reader = null);
-		}
-		_open(source) {
-			return __awaiter(this, void 0, void 0, function* () {
-				return yield (yield RecordBatchReader.from(source)).open({ autoDestroy: this._autoDestroy });
-			});
-		}
-		_pull(size, reader) {
-			return __awaiter(this, void 0, void 0, function* () {
-				let r = null;
-				while (this.readable && !(r = yield reader.next()).done) if (!this.push(r.value) || size != null && --size <= 0) break;
-				if (!this.readable || (r === null || r === void 0 ? void 0 : r.done) && (reader.autoDestroy || (yield reader.reset().open()).closed)) {
-					this.push(null);
-					yield reader.cancel();
-				}
-				return !this.readable;
-			});
-		}
-	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/io/node/writer.mjs
-/** @ignore */
-function recordBatchWriterThroughNodeStream(options) {
-	return new RecordBatchWriterDuplex(new this(options));
-}
-var RecordBatchWriterDuplex;
-var init_writer$1 = __esm({ "node_modules/apache-arrow/io/node/writer.mjs"() {
-	init_modules();
-	init_stream();
-	RecordBatchWriterDuplex = class extends Duplex {
-		constructor(writer, options) {
-			super(Object.assign(Object.assign({ allowHalfOpen: false }, options), {
-				writableObjectMode: true,
-				readableObjectMode: false
-			}));
-			this._pulling = false;
-			this._writer = writer;
-			this._reader = new AsyncByteStream(writer);
-		}
-		_final(cb) {
-			const writer = this._writer;
-			writer === null || writer === void 0 || writer.close();
-			cb && cb();
-		}
-		_write(x, _, cb) {
-			const writer = this._writer;
-			writer === null || writer === void 0 || writer.write(x);
-			cb && cb();
-			return true;
-		}
-		_read(size) {
-			const it = this._reader;
-			if (it && !this._pulling && (this._pulling = true)) __awaiter(this, void 0, void 0, function* () {
-				return this._pulling = yield this._pull(size, it);
-			});
-		}
-		_destroy(err, cb) {
-			const writer = this._writer;
-			if (writer) err ? writer.abort(err) : writer.close();
-			cb(this._reader = this._writer = null);
-		}
-		_pull(size, reader) {
-			return __awaiter(this, void 0, void 0, function* () {
-				let r = null;
-				while (this.readable && !(r = yield reader.next(size || null)).done) {
-					if (size != null && r.value) size -= r.value.byteLength;
-					if (!this.push(r.value) || size <= 0) break;
-				}
-				if ((r === null || r === void 0 ? void 0 : r.done) || !this.readable) {
-					this.push(null);
-					yield reader.cancel();
-				}
-				return !this.readable;
-			});
-		}
-	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/io/whatwg/iterable.mjs
-/** @ignore */
-function toDOMStream(source, options) {
-	if (isAsyncIterable(source)) return asyncIterableAsReadableDOMStream(source, options);
-	if (isIterable(source)) return iterableAsReadableDOMStream(source, options);
-	/* istanbul ignore next */
-	throw new Error(`toDOMStream() must be called with an Iterable or AsyncIterable`);
-}
-/** @ignore */
-function iterableAsReadableDOMStream(source, options) {
-	let it = null;
-	const bm = (options === null || options === void 0 ? void 0 : options.type) === "bytes" || false;
-	const hwm = (options === null || options === void 0 ? void 0 : options.highWaterMark) || Math.pow(2, 24);
-	return new ReadableStream(Object.assign(Object.assign({}, options), {
-		start(controller) {
-			next(controller, it || (it = source[Symbol.iterator]()));
-		},
-		pull(controller) {
-			it ? next(controller, it) : controller.close();
-		},
-		cancel() {
-			!(it === null || it === void 0) && it.return && it.return();
-			it = null;
-		}
-	}), Object.assign({ highWaterMark: bm ? hwm : void 0 }, options));
-	function next(controller, it$1) {
-		let buf;
-		let r = null;
-		let size = controller.desiredSize || null;
-		while (!(r = it$1.next(bm ? size : null)).done) {
-			if (ArrayBuffer.isView(r.value) && (buf = toUint8Array(r.value))) {
-				size != null && bm && (size = size - buf.byteLength + 1);
-				r.value = buf;
-			}
-			controller.enqueue(r.value);
-			if (size != null && --size <= 0) return;
-		}
-		controller.close();
-	}
-}
-/** @ignore */
-function asyncIterableAsReadableDOMStream(source, options) {
-	let it = null;
-	const bm = (options === null || options === void 0 ? void 0 : options.type) === "bytes" || false;
-	const hwm = (options === null || options === void 0 ? void 0 : options.highWaterMark) || Math.pow(2, 24);
-	return new ReadableStream(Object.assign(Object.assign({}, options), {
-		start(controller) {
-			return __awaiter(this, void 0, void 0, function* () {
-				yield next(controller, it || (it = source[Symbol.asyncIterator]()));
-			});
-		},
-		pull(controller) {
-			return __awaiter(this, void 0, void 0, function* () {
-				it ? yield next(controller, it) : controller.close();
-			});
-		},
-		cancel() {
-			return __awaiter(this, void 0, void 0, function* () {
-				!(it === null || it === void 0) && it.return && (yield it.return());
-				it = null;
-			});
-		}
-	}), Object.assign({ highWaterMark: bm ? hwm : void 0 }, options));
-	function next(controller, it$1) {
-		return __awaiter(this, void 0, void 0, function* () {
-			let buf;
-			let r = null;
-			let size = controller.desiredSize || null;
-			while (!(r = yield it$1.next(bm ? size : null)).done) {
-				if (ArrayBuffer.isView(r.value) && (buf = toUint8Array(r.value))) {
-					size != null && bm && (size = size - buf.byteLength + 1);
-					r.value = buf;
-				}
-				controller.enqueue(r.value);
-				if (size != null && --size <= 0) return;
-			}
-			controller.close();
-		});
-	}
-}
-var init_iterable = __esm({ "node_modules/apache-arrow/io/whatwg/iterable.mjs"() {
-	init_modules();
-	init_buffer$2();
-	init_compat();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/io/whatwg/builder.mjs
-/** @ignore */
-function builderThroughDOMStream(options) {
-	return new BuilderTransform(options);
-}
-var BuilderTransform, chunkLength, chunkByteLength;
-var init_builder = __esm({ "node_modules/apache-arrow/io/whatwg/builder.mjs"() {
-	init_modules();
-	init_factories();
-	BuilderTransform = class {
-		constructor(options) {
-			this._numChunks = 0;
-			this._finished = false;
-			this._bufferedSize = 0;
-			const { ["readableStrategy"]: readableStrategy, ["writableStrategy"]: writableStrategy, ["queueingStrategy"]: queueingStrategy = "count" } = options, builderOptions = __rest(options, [
-				"readableStrategy",
-				"writableStrategy",
-				"queueingStrategy"
-			]);
-			this._controller = null;
-			this._builder = makeBuilder(builderOptions);
-			this._getSize = queueingStrategy !== "bytes" ? chunkLength : chunkByteLength;
-			const { ["highWaterMark"]: readableHighWaterMark = queueingStrategy === "bytes" ? Math.pow(2, 14) : 1e3 } = Object.assign({}, readableStrategy);
-			const { ["highWaterMark"]: writableHighWaterMark = queueingStrategy === "bytes" ? Math.pow(2, 14) : 1e3 } = Object.assign({}, writableStrategy);
-			this["readable"] = new ReadableStream({
-				["cancel"]: () => {
-					this._builder.clear();
-				},
-				["pull"]: (c) => {
-					this._maybeFlush(this._builder, this._controller = c);
-				},
-				["start"]: (c) => {
-					this._maybeFlush(this._builder, this._controller = c);
-				}
-			}, {
-				"highWaterMark": readableHighWaterMark,
-				"size": queueingStrategy !== "bytes" ? chunkLength : chunkByteLength
-			});
-			this["writable"] = new WritableStream({
-				["abort"]: () => {
-					this._builder.clear();
-				},
-				["write"]: () => {
-					this._maybeFlush(this._builder, this._controller);
-				},
-				["close"]: () => {
-					this._maybeFlush(this._builder.finish(), this._controller);
-				}
-			}, {
-				"highWaterMark": writableHighWaterMark,
-				"size": (value) => this._writeValueAndReturnChunkSize(value)
-			});
-		}
-		_writeValueAndReturnChunkSize(value) {
-			const bufferedSize = this._bufferedSize;
-			this._bufferedSize = this._getSize(this._builder.append(value));
-			return this._bufferedSize - bufferedSize;
-		}
-		_maybeFlush(builder, controller) {
-			if (controller == null) return;
-			if (this._bufferedSize >= controller.desiredSize) ++this._numChunks && this._enqueue(controller, builder.toVector());
-			if (builder.finished) {
-				if (builder.length > 0 || this._numChunks === 0) ++this._numChunks && this._enqueue(controller, builder.toVector());
-				if (!this._finished && (this._finished = true)) this._enqueue(controller, null);
-			}
-		}
-		_enqueue(controller, chunk) {
-			this._bufferedSize = 0;
-			this._controller = null;
-			chunk == null ? controller.close() : controller.enqueue(chunk);
-		}
-	};
-	chunkLength = (chunk) => {
-		var _a$4;
-		return (_a$4 = chunk === null || chunk === void 0 ? void 0 : chunk.length) !== null && _a$4 !== void 0 ? _a$4 : 0;
-	};
-	chunkByteLength = (chunk) => {
-		var _a$4;
-		return (_a$4 = chunk === null || chunk === void 0 ? void 0 : chunk.byteLength) !== null && _a$4 !== void 0 ? _a$4 : 0;
-	};
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/io/whatwg/reader.mjs
-/** @ignore */
-function recordBatchReaderThroughDOMStream(writableStrategy, readableStrategy) {
-	const queue = new AsyncByteQueue();
-	let reader = null;
-	const readable = new ReadableStream({
-		cancel() {
-			return __awaiter(this, void 0, void 0, function* () {
-				yield queue.close();
-			});
-		},
-		start(controller) {
-			return __awaiter(this, void 0, void 0, function* () {
-				yield next(controller, reader || (reader = yield open()));
-			});
-		},
-		pull(controller) {
-			return __awaiter(this, void 0, void 0, function* () {
-				reader ? yield next(controller, reader) : controller.close();
-			});
-		}
-	});
-	return {
-		writable: new WritableStream(queue, Object.assign({ "highWaterMark": Math.pow(2, 14) }, writableStrategy)),
-		readable
-	};
-	function open() {
-		return __awaiter(this, void 0, void 0, function* () {
-			return yield (yield RecordBatchReader.from(queue)).open(readableStrategy);
-		});
-	}
-	function next(controller, reader$1) {
-		return __awaiter(this, void 0, void 0, function* () {
-			let size = controller.desiredSize;
-			let r = null;
-			while (!(r = yield reader$1.next()).done) {
-				controller.enqueue(r.value);
-				if (size != null && --size <= 0) return;
-			}
-			controller.close();
-		});
-	}
-}
-var init_reader = __esm({ "node_modules/apache-arrow/io/whatwg/reader.mjs"() {
-	init_modules();
-	init_stream();
-	init_reader$2();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/io/whatwg/writer.mjs
-/** @ignore */
-function recordBatchWriterThroughDOMStream(writableStrategy, readableStrategy) {
-	const writer = new this(writableStrategy);
-	const reader = new AsyncByteStream(writer);
-	const readable = new ReadableStream({
-		cancel() {
-			return __awaiter(this, void 0, void 0, function* () {
-				yield reader.cancel();
-			});
-		},
-		pull(controller) {
-			return __awaiter(this, void 0, void 0, function* () {
-				yield next(controller);
-			});
-		},
-		start(controller) {
-			return __awaiter(this, void 0, void 0, function* () {
-				yield next(controller);
-			});
-		}
-	}, Object.assign({ "highWaterMark": Math.pow(2, 14) }, readableStrategy));
-	return {
-		writable: new WritableStream(writer, writableStrategy),
-		readable
-	};
-	function next(controller) {
-		return __awaiter(this, void 0, void 0, function* () {
-			let buf = null;
-			let size = controller.desiredSize;
-			while (buf = yield reader.read(size || null)) {
-				controller.enqueue(buf);
-				if (size != null && (size -= buf.byteLength) <= 0) return;
-			}
-			controller.close();
-		});
-	}
-}
-var init_writer = __esm({ "node_modules/apache-arrow/io/whatwg/writer.mjs"() {
-	init_modules();
-	init_stream();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/ipc/serialization.mjs
+}));
+// node_modules/apache-arrow/ipc/serialization.mjs
 function tableFromIPC(input) {
 	const reader = RecordBatchReader.from(input);
-	if (isPromise(reader)) return reader.then((reader$1) => tableFromIPC(reader$1));
+	if (isPromise(reader)) return reader.then((reader) => tableFromIPC(reader));
 	if (reader.isAsync()) return reader.readAll().then((xs) => new Table(xs));
 	return new Table(reader.readAll());
 }
-var init_serialization = __esm({ "node_modules/apache-arrow/ipc/serialization.mjs"() {
+var init_serialization = __esmMin((() => {
 	init_table();
 	init_compat();
-	init_reader$2();
-	init_writer$2();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/util/typecheck.mjs
-var typecheck_exports = {};
-__export(typecheck_exports, {
-	isArrowData: () => isArrowData,
-	isArrowDataType: () => isArrowDataType,
-	isArrowField: () => isArrowField,
-	isArrowRecordBatch: () => isArrowRecordBatch,
-	isArrowSchema: () => isArrowSchema,
-	isArrowTable: () => isArrowTable,
-	isArrowVector: () => isArrowVector
-});
-/**
-* Check if a value is an Arrow Schema from any version of the library.
-*/
-function isArrowSchema(x) {
-	return Schema.isSchema(x);
-}
-/**
-* Check if a value is an Arrow Field from any version of the library.
-*/
-function isArrowField(x) {
-	return Field.isField(x);
-}
-/**
-* Check if a value is an Arrow DataType from any version of the library.
-*/
-function isArrowDataType(x) {
-	return DataType.isDataType(x);
-}
-/**
-* Check if a value is an Arrow Data from any version of the library.
-*/
-function isArrowData(x) {
-	return Data.isData(x);
-}
-/**
-* Check if a value is an Arrow Vector from any version of the library.
-*/
-function isArrowVector(x) {
-	return Vector.isVector(x);
-}
-/**
-* Check if a value is an Arrow RecordBatch from any version of the library.
-*/
-function isArrowRecordBatch(x) {
-	return RecordBatch.isRecordBatch(x);
-}
-/**
-* Check if a value is an Arrow Table from any version of the library.
-*/
-function isArrowTable(x) {
-	return Table.isTable(x);
-}
-var init_typecheck = __esm({ "node_modules/apache-arrow/util/typecheck.mjs"() {
-	init_schema();
-	init_type();
-	init_data();
-	init_vector();
-	init_recordbatch();
-	init_table();
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/Arrow.mjs
-var util;
-var init_Arrow = __esm({ "node_modules/apache-arrow/Arrow.mjs"() {
+	init_reader();
+}));
+// node_modules/apache-arrow/Arrow.mjs
+var init_Arrow = __esmMin((() => {
 	init_message_header();
 	init_compression_type();
 	init_enum();
@@ -13762,99 +10703,34 @@ var init_Arrow = __esm({ "node_modules/apache-arrow/Arrow.mjs"() {
 	init_vector();
 	init_visitor();
 	init_schema();
-	init_map$1();
-	init_struct$1();
-	init_builder$2();
-	init_factories();
-	init_bool();
-	init_null();
-	init_date();
-	init_decimal();
-	init_dictionary();
-	init_fixedsizebinary();
-	init_float();
-	init_int();
-	init_time();
-	init_timestamp();
-	init_interval();
-	init_duration();
-	init_utf8();
-	init_utf8view();
-	init_largeutf8();
-	init_binary();
-	init_binaryview();
-	init_largebinary();
-	init_list();
-	init_largelist();
-	init_fixedsizelist();
 	init_map();
 	init_struct();
-	init_union();
+	init_pretty();
+	init_buffer$1();
+	init_set();
+	init_math();
+	init_utf8$1();
+	init_recordbatch();
+	init_typecomparator();
 	init_stream();
-	init_reader$2();
-	init_writer$2();
-	init_serialization();
-	init_registry();
+	init_reader();
 	init_message();
 	init_message$1();
-	init_recordbatch();
-	init_typecheck();
-	init_bn();
-	init_int$1();
+	init_file$1();
 	init_bit();
-	init_math();
-	init_buffer$2();
-	init_vector$1();
-	init_pretty();
-	init_interval$1();
-	init_typecomparator();
-	util = Object.assign(Object.assign(Object.assign(Object.assign(Object.assign(Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({}, bn_exports), int_exports), bit_exports), math_exports), buffer_exports), vector_exports), pretty_exports), interval_exports), typecheck_exports), {
-		compareSchemas,
-		compareFields,
-		compareTypes
-	});
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/Arrow.dom.mjs
-var init_Arrow_dom = __esm({ "node_modules/apache-arrow/Arrow.dom.mjs"() {
-	init_adapters();
-	init_builder$2();
-	init_reader$2();
-	init_writer$2();
-	init_iterable();
-	init_builder();
-	init_reader();
-	init_writer();
+	init_type$1();
+	init_bn();
+	init_interfaces();
+	init_compat();
+	init_registry();
+	init_constants();
+	init_serialization();
+}));
+// node_modules/apache-arrow/Arrow.dom.mjs
+var init_Arrow_dom = __esmMin((() => {
 	init_Arrow();
-	adapters_default.toDOMStream = toDOMStream;
-	Builder["throughDOM"] = builderThroughDOMStream;
-	RecordBatchReader["throughDOM"] = recordBatchReaderThroughDOMStream;
-	RecordBatchFileReader["throughDOM"] = recordBatchReaderThroughDOMStream;
-	RecordBatchStreamReader["throughDOM"] = recordBatchReaderThroughDOMStream;
-	RecordBatchWriter["throughDOM"] = recordBatchWriterThroughDOMStream;
-	RecordBatchFileWriter["throughDOM"] = recordBatchWriterThroughDOMStream;
-	RecordBatchStreamWriter["throughDOM"] = recordBatchWriterThroughDOMStream;
-} });
-
-//#endregion
-//#region node_modules/apache-arrow/Arrow.node.mjs
-var init_Arrow_node = __esm({ "node_modules/apache-arrow/Arrow.node.mjs"() {
-	init_adapters();
-	init_builder$2();
-	init_reader$2();
-	init_writer$2();
-	init_iterable$1();
-	init_builder$1();
-	init_reader$1();
-	init_writer$1();
+}));
+__esmMin((() => {
 	init_Arrow_dom();
-	adapters_default.toNodeStream = toNodeStream;
-	Builder["throughNode"] = builderThroughNodeStream;
-	RecordBatchReader["throughNode"] = recordBatchReaderThroughNodeStream;
-	RecordBatchWriter["throughNode"] = recordBatchWriterThroughNodeStream;
-} });
-
-//#endregion
-init_Arrow_node();
+}))();
 export { tableFromIPC };

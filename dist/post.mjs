@@ -1,9 +1,8 @@
-import { import_core } from "./src-BKLdP3Nw.mjs";
-import { saveCache } from "./cache-CcsMCtnj.mjs";
-import "./tslib-DL9u4tx0.mjs";
 import process from "node:process";
-
-//#region src/post.ts
+import { f as __toESM, n as require_core } from "./src-168cefc0.mjs";
+import { n as saveCache } from "./cache-011d8147.mjs";
+// src/post.ts
+var import_core = /* @__PURE__ */ __toESM(require_core(), 1);
 async function main() {
 	try {
 		await saveCache();
@@ -13,5 +12,4 @@ async function main() {
 	}
 }
 main();
-
-//#endregion
+export {};
